@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-16",
+  "project": "PiDSH-Nexus",
+  "remote": {
+    "repository": "https://github.com/lachowkinman-bot/PiDSH-Nexus",
+    "branch": "master",
+    "baseCommit": "d9b3349e8b7a5265341a8eba839a0f30a89362db",
+    "baseDate": "2026-10-11",
+    "historyPolicy": "backfill on top of existing history; no force push and no history rewrite",
+    "trackedFilesAtBase": 1551,
+    "remoteOnlyFilesRestored": 7
+  },
+  "cleanup": {
+    "quarantinedItems": 138,
+    "quarantineRemovedAfterVerification": true,
+    "categories": [
+      "legacy installers",
+      "legacy release tar archives",
+      "old .dsh-home profile rollback copies",
+      "temporary .work caches and diagnostics",
+      "stale build target",
+      "duplicate planning document",
+      "temporary DSH drop/cache state",
+      "zero-byte junk file"
+    ],
+    "retainedRequired": [
+      "offline-3.0/runtime-web.zip",
+      "offline/node",
+      "installer-output/UniversalWorkbench-Setup.exe",
+      "packs/support-source-pack/support-source-pack.7z",
+      "current .dsh-home",
+      "runtime node_modules",
+      "current workspace/user data",
+      "config/model-provider.json (local only, ignored)"
+    ],
+    "neverCommit": [
+      "credentials and model-provider.json",
+      ".env*",
+      ".dsh-home*",
+      "raw logs and temporary QA data",
+      "large installers/release archives",
+      "inputs and third-party support archive"
+    ]
+  },
+  "runtimeBaselines": {
+    "workspaceOffline": {
+      "dsh": "0.2.0-rc.2",
+      "cordis": "4.0.4"
+    },
+    "installed": {
+      "dsh": "0.3.0-rc.2",
+      "cordis": "4.2.0",
+      "node": "26.15.0"
+    }
+  },
+  "fixes": [
+    {
+      "id": "client-api-method",
+      "file": "workbench-ui-plugin/lib/client-v4.js",
+      "summary": "Choose POST whenever an API call supplies a request body; keep GET for bodyless calls. Fixes custom/state favorite/enable writes that were sent as GET."
+    },
+    {
+      "id": "notes-canonical-key",
+      "file": "workbench-ui-plugin/lib/index.js",
+      "summary": "Normalize bare workbench ids to pids:<domain> for custom/notes reads and writes while keeping strict state validation."
+    },
+    {
+      "id": "smoke-direct-node",
+      "file": "scripts/4.0-smoke-runtime.ps1",
+      "summary": "Launch the profile DSH server directly with hidden node.exe; reserve cmd.exe wrapper only for legacy dsh.cmd fallback."
+    },
+    {
+      "id": "verify-app-dsh03-cookie",
+      "file": "scripts/verify-app.mjs",
+      "summary": "Obtain the DSH 0.3 session cookie from the token URL and send it on API requests; retain ?token= fallback for DSH 0.2."
+    },
+    {
+      "id": "verify-ui-welcome-prompt",
+      "file": "scripts/verify-workbench-ui-v4.mjs",
+      "summary": "Dismiss the DSH 0.3 preview notice by clicking its visible Continue button."
+    }
+  ],
+  "verification": {
+    "workspaceOfflineDsh02": {
+      "init": {
+        "ok": true,
+        "bundlesLoaded": 56
+      },
+      "runAccess": true,
+      "verifyApp": {
+        "passed": 45,
+        "total": 45
+      },
+      "workbenchUiV4": {
+        "passed": 43,
+        "total": 43
+      },
+      "shellStrict": {
+        "passed": 109,
+        "total": 109,
+        "modules": 11,
+        "controls": 781,
+        "unknown": 0
+      },
+      "shellWrites": {
+        "passed": 15,
+        "total": 15
+      },
+      "deliveryUi": {
+        "passed": 23,
+        "total": 23
+      },
+      "runtimeCapabilities": {
+        "local": 145,
+        "live": 0,
+        "blockedExternal": 20,
+        "notApplicable": 8,
+        "fail": 0
+      },
+      "gate40Verify": {
+        "passed": 32,
+        "total": 32
+      },
+      "workflowContracts": {
+        "passed": 549,
+        "total": 549
+      },
+      "workflowDelivery": {
+        "passed": 546,
+        "total": 546
+      },
+      "deliveryMatrix": {
+        "passed": 117,
+        "total": 117,
+        "artifacts": 91
+      },
+      "workflowPlatform": {
+        "passed": 19,
+        "total": 19,
+        "workflows": 78
+      },
+      "domainDesign": {
+        "passed": 21,
+        "total": 21
+      },
+      "customFixtures": {
+        "passed": 10,
+        "total": 10
+      },
+      "runtimeSmoke": {
+        "appPageStatus": 200,
+        "appPageBytes": 446688
+      },
+      "buildApp": {
+        "exitCode": 0,
+        "appHtmlSha256": "080c319aa98ab9d1f522ad670f13560af6adb29935194d75205d726aa0c93404"
+      }
+    },
+    "installedDsh03IsolatedQa": {
+      "runAccess": true,
+      "verifyApp": {
+        "passed": 45,
+        "total": 45
+      },
+      "workbenchUiV4": {
+        "passed": 43,
+        "total": 43
+      },
+      "testedWith": "DSH 0.3.0-rc.2 + Cordis 4.2.0 + Node 26.15.0; isolated QA data root; plugin linked to workspace source"
+    }
+  },
+  "evidencePolicy": {
+    "committed": [
+      "source and configuration templates",
+      "planning and architecture documents",
+      "legal/license/notice files",
+      "concise machine-readable verification summaries",
+      "progress and iteration ledger"
+    ],
+    "notCommitted": [
+      "raw browser screenshots",
+      "raw stdout/stderr/inno logs",
+      "temporary QA data roots",
+      "large binary installers and archives",
+      "secrets"
+    ],
+    "note": "GitHub records the work timeline and authored artifacts; it is not a substitute for an external encrypted backup of user data or legal originals."
+  },
+  "openItems": [
+    "Standalone DSH plugin packaging and installation remains the next development stage.",
+    "app.html build still embeds generated_at; PRD-01 byte-reproducible build requires a follow-up build fix.",
+    "Existing remote-history log files containing token-like URL strings require a dedicated history-sanitization and token-rotation decision; they were not copied by this closeout."
+  ]
+}
