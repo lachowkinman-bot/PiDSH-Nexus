@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "gate": "plugin-selection-verification",
+  "lock": "selection.lock",
+  "catalog": "manifests/plugin-catalog.json",
+  "selected": [],
+  "missing": [],
+  "unresolvedDependencies": [],
+  "unresolvedPeers": [],
+  "externalDependencies": [],
+  "policies": {
+    "selectedOnly": true,
+    "installAll": false
+  },
+  "ok": true,
+  "finishedAt": "2026-12-16T03:50:11.820Z"
+}

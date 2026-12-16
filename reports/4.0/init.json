@@ -1,0 +1,41 @@
+{
+    "schemaVersion":  "1.0",
+    "gate":  "init",
+    "root":  "F:\\Pi_DSH_workplace\\universal-workbench-4.0",
+    "dataRoot":  "C:\\Users\\Kinman\\AppData\\Local\\Temp\\pids-nexus-qa-20261216",
+    "dshHome":  "C:\\Users\\Kinman\\AppData\\Local\\Temp\\pids-nexus-qa-20261216\\dsh-home",
+    "steps":  [
+                  {
+                      "id":  "data-root",
+                      "status":  "PASS",
+                      "detail":  "C:\\Users\\Kinman\\AppData\\Local\\Temp\\pids-nexus-qa-20261216",
+                      "timestamp":  "2026-12-16T03:47:42.1267689Z"
+                  },
+                  {
+                      "id":  "workspace-seed",
+                      "status":  "PASS",
+                      "detail":  "copied dedicated seed workspace",
+                      "timestamp":  "2026-12-16T03:47:42.3506558Z"
+                  },
+                  {
+                      "id":  "model-config",
+                      "status":  "PASS",
+                      "detail":  "F:\\Pi_DSH_workplace\\universal-workbench-4.0\\config\\model-provider.json",
+                      "timestamp":  "2026-12-16T03:47:42.3626569Z"
+                  },
+                  {
+                      "id":  "runtime-install",
+                      "status":  "PASS",
+                      "detail":  "offline runtime install completed",
+                      "timestamp":  "2026-12-16T03:48:49.5433418Z"
+                  },
+                  {
+                      "id":  "runtime-profile-apply",
+                      "status":  "PASS",
+                      "detail":  "4.0 runtime bundles applied",
+                      "timestamp":  "2026-12-16T03:48:49.6241634Z"
+                  }
+              ],
+    "finishedAt":  "2026-12-16T03:48:49.6241634Z",
+    "ok":  true
+}

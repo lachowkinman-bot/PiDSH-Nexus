@@ -51,8 +51,10 @@ button { font: inherit; }
 .grid.k2 { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
 .kpi .v { font-size: 1.7em; font-weight: 700; color: var(--head); }
 .kpi .l { color: var(--muted); font-size: .9em; }
-.btn { border: 1px solid var(--line-c); background: var(--panel); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-.btn:hover { border-color: var(--p); color: var(--p); }
+.btn { border: 1px solid var(--line-c); background: var(--panel); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600; transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, transform .15s; }
+.btn:hover { border-color: var(--p); color: var(--p); box-shadow: var(--shadow); }
+.btn:active { transform: translateY(1px); }
+button:focus-visible, a:focus-visible { outline: 2px solid #93c5fd; outline-offset: 1px; }
 .btn.p { background: var(--p); border-color: var(--p); color: #fff; }
 .btn.p:hover { filter: brightness(1.06); color: #fff; }
 .btn.sm { padding: 3px 8px; font-size: .9em; }

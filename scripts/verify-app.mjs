@@ -19,13 +19,32 @@ const OUT = argOf('--out') || 'reports/app-verification.json';
 console.log(`# verify-app BASE=${BASE} OUT=${OUT}`);
 const results = [];
 const rec = (area, item, pass, note) => { results.push({ area, item, pass, note: String(note ?? '') }); console.log(`${pass ? 'PASS' : 'FAIL'}  ${area.padEnd(12)} ${item.padEnd(42)} ${note ?? ''}`); };
+// DSH 0.3 authenticates API requests by the session cookie set by the token URL;
+// DSH 0.2 accepted ?token= on each API URL. Prefer cookie auth and keep the old fallback.
+async function prepareAuthCookie() {
+  if (!URL_ARG) return '';
+  try {
+    const r = await fetch(URL_ARG, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
+    const headers = typeof r.headers.getSetCookie === 'function'
+      ? r.headers.getSetCookie()
+      : (r.headers.get('set-cookie') ? [r.headers.get('set-cookie')] : []);
+    return headers.map((value) => value.split(';')[0].trim()).filter(Boolean).join('; ');
+  } catch {
+    return '';
+  }
+}
+const AUTH_COOKIE = await prepareAuthCookie();
+const USE_TOKEN_QUERY = !AUTH_COOKIE;
 function endpoint(p) {
   const url = new URL(p, BASE);
-  if (TOKEN) url.searchParams.set('token', TOKEN);
+  if (USE_TOKEN_QUERY && TOKEN) url.searchParams.set('token', TOKEN);
   return url.toString();
 }
-const get = async (p) => { try { const r = await fetch(endpoint(p), { signal: AbortSignal.timeout(60000) }); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch { /* 非 JSON 端点 */ } return { code: r.status, json: j, text: t }; } catch (e) { return { code: 0, err: e.message, json: null, text: '' }; } };
-const post = async (p, body) => { try { const r = await fetch(endpoint(p), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(180000) }); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch { /* 非 JSON 端点 */ } return { code: r.status, json: j, text: t }; } catch (e) { return { code: 0, err: e.message, json: null, text: '' }; } };
+function withAuth(options = {}) {
+  return { ...options, headers: { ...(options.headers || {}), ...(AUTH_COOKIE ? { cookie: AUTH_COOKIE } : {}) } };
+}
+const get = async (p) => { try { const r = await fetch(endpoint(p), withAuth({ signal: AbortSignal.timeout(60000) })); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch { /* 非 JSON 端点 */ } return { code: r.status, json: j, text: t }; } catch (e) { return { code: 0, err: e.message, json: null, text: '' }; } };
+const post = async (p, body) => { try { const r = await fetch(endpoint(p), withAuth({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(180000) })); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch { /* 非 JSON 端点 */ } return { code: r.status, json: j, text: t }; } catch (e) { return { code: 0, err: e.message, json: null, text: '' }; } };
 
 // ① 壳健康 + 核心端点
 for (const [name, p, probe] of [

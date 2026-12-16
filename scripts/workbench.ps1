@@ -59,6 +59,162 @@ function Assert-UnderDshHome([string]$Path,[string]$DshHome){
   return $p
 }
 
+function Get-MissingRuntimeDependencies([string]$ProfileRoot,[string]$RuntimeManifest){
+  $liveFile = Join-Path $ProfileRoot 'package.json'
+  if (-not (Test-Path -LiteralPath $liveFile)) { return @('__profile-package.json-missing__') }
+  $engineEntry = Join-Path $ProfileRoot 'node_modules/@deepseek-ai/dsh/lib/bin.js'
+  if (-not (Test-Path -LiteralPath $engineEntry)) { return @('@deepseek-ai/dsh/lib/bin.js') }
+  if (-not (Test-Path -LiteralPath $RuntimeManifest)) { return @('__runtime-manifest-missing__') }
+  try {
+    $live = [IO.File]::ReadAllText($liveFile, (New-Object Text.UTF8Encoding($false))) | ConvertFrom-Json
+    $expected = [IO.File]::ReadAllText($RuntimeManifest, (New-Object Text.UTF8Encoding($false))) | ConvertFrom-Json
+    $compatFile = Join-Path $ProfileRoot 'compatibility.json'
+    if (Test-Path -LiteralPath $compatFile) {
+      [IO.File]::ReadAllText($compatFile, (New-Object Text.UTF8Encoding($false))) | ConvertFrom-Json | Out-Null
+    }
+    $liveDeps = @($live.dependencies.PSObject.Properties.Name)
+    $missing = @()
+    foreach ($dep in $expected.dependencies.PSObject.Properties) {
+      # 用户主动卸载的插件会从 live dependencies 移除；只修复“仍声明但目录缺失”的半损坏状态。
+      if ($liveDeps -notcontains $dep.Name) { continue }
+      $pkgFile = Join-Path (Join-Path $ProfileRoot ('node_modules\' + ($dep.Name -replace '/', '\'))) 'package.json'
+      if (-not (Test-Path -LiteralPath $pkgFile)) { $missing += $dep.Name }
+    }
+    return $missing
+  } catch {
+    return @('__profile-json-invalid__')
+  }
+}
+
+function Repair-ProfilePatch([string]$Root,[string]$DshHome){
+  $profile = Assert-UnderDshHome (Join-Path $DshHome 'profiles/web') $DshHome
+  $node = Join-Path $Root 'offline/node/node-v24.21.0-win-x64/node.exe'
+  $script = Join-Path $Root 'scripts/repair-profile-patch.mjs'
+  $factory = Join-Path $Root 'templates/runtime/cordis.patch.yml'
+  if (-not (Test-Path $node) -or -not (Test-Path $script) -or -not (Test-Path $factory)) { return 0 }
+  if (-not (Test-Path (Join-Path $profile 'package.json'))) { return 0 }
+  $output = & $node $script --profile $profile --factory $factory 2>&1
+  $rc = $LASTEXITCODE
+  if ($output) { Write-Host "[install] profile overlay: $output" }
+  return $rc
+}
+
+function Repair-ProfilePlugins([string]$Root,[string]$DshHome){
+  $profile = Assert-UnderDshHome (Join-Path $DshHome 'profiles/web') $DshHome
+  $node = Join-Path $Root 'offline/node/node-v24.21.0-win-x64/node.exe'
+  $script = Join-Path $Root 'scripts/repair-profile-plugins.mjs'
+  if (-not (Test-Path -LiteralPath $node) -or -not (Test-Path -LiteralPath $script)) { return 1 }
+  if (-not (Test-Path -LiteralPath (Join-Path $profile 'package.json'))) { return 0 }
+  $output = & $node $script --root $Root --profile $profile 2>&1
+  $rc = $LASTEXITCODE
+  if ($output) {
+    foreach ($line in @($output)) { Write-Host "[install] plugin compatibility: $line" }
+  }
+  return $rc
+}
+
+function Ensure-DirectoryJunction([string]$Source,[string]$Destination,[string]$Label){
+  $sourcePath = [IO.Path]::GetFullPath($Source)
+  $destinationPath = [IO.Path]::GetFullPath($Destination)
+  if (-not (Test-Path -LiteralPath $sourcePath)) { throw "缺少${Label}源目录：$sourcePath" }
+  if (Test-Path -LiteralPath $destinationPath) {
+    $item = Get-Item -LiteralPath $destinationPath -Force
+    $target = if ($item.LinkType -eq 'Junction' -and $item.Target) { [IO.Path]::GetFullPath("$($item.Target)") } else { '' }
+    if ($target -ieq $sourcePath) { return }
+    $backup = "$destinationPath.pre-link-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+    Move-Item -LiteralPath $destinationPath -Destination $backup
+  }
+  New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destinationPath) | Out-Null
+  New-Item -ItemType Junction -Path $destinationPath -Target $sourcePath | Out-Null
+  $created = Get-Item -LiteralPath $destinationPath -Force
+  if ($created.LinkType -ne 'Junction' -or ([IO.Path]::GetFullPath("$($created.Target)")) -ine $sourcePath) {
+    throw "${Label} junction 创建失败：$destinationPath"
+  }
+}
+
+function Remove-DirectoryEntry([string]$Path){
+  $item = Get-Item -LiteralPath $Path -Force
+  # Windows PowerShell expands -Recurse through junctions and can delete the link target.
+  # Remove a link itself without recursion; only a real copied directory is recursive.
+  if ($item.LinkType) {
+    Remove-Item -LiteralPath $Path -Force
+  } else {
+    Remove-Item -LiteralPath $Path -Recurse -Force
+  }
+}
+
+function Repair-PnpmState([string]$DshHome){
+  $profile = Assert-UnderDshHome (Join-Path $DshHome 'profiles/web') $DshHome
+  if (-not (Test-Path -LiteralPath (Join-Path $profile 'package.json'))) { return }
+  $npmrc = Join-Path $profile '.npmrc'
+  $lines = if (Test-Path -LiteralPath $npmrc) { @(Get-Content -LiteralPath $npmrc) } else { @() }
+  $lines = @($lines | Where-Object { $_ -notmatch '^\s*store-dir=' })
+  $lines += 'store-dir=../../.pnpm-store'
+  [IO.File]::WriteAllText($npmrc, (($lines -join "`n") + "`n"), (New-Object Text.UTF8Encoding($false)))
+
+  $modulesPath = Join-Path $profile 'node_modules/.modules.yaml'
+  if (-not (Test-Path -LiteralPath $modulesPath)) { return }
+  $state = Get-Content -LiteralPath $modulesPath -Raw | ConvertFrom-Json
+  if ($state.nodeLinker -ne 'hoisted') { throw 'pnpm nodeLinker 不是 hoisted' }
+  $state.storeDir = Join-Path $DshHome '.pnpm-store/v10'
+  $state.virtualStoreDir = Join-Path $profile 'node_modules/.pnpm'
+  [IO.File]::WriteAllText($modulesPath, ($state | ConvertTo-Json -Depth 20), (New-Object Text.UTF8Encoding($false)))
+}
+
+function Repair-ProfileDependencies([string]$Root,[string]$DshHome){
+  $profile = Assert-UnderDshHome (Join-Path $DshHome 'profiles/web') $DshHome
+  if (-not (Test-Path -LiteralPath (Join-Path $profile 'package.json'))) { return 1 }
+  Repair-PnpmState $DshHome
+  $dshDir = Join-Path $profile 'node_modules/@deepseek-ai/dsh'
+  $dshEntry = Join-Path $dshDir 'lib/bin.js'
+  if ((Test-Path -LiteralPath $dshDir) -and -not (Test-Path -LiteralPath $dshEntry)) {
+    Remove-Item -LiteralPath $dshDir -Recurse -Force
+  }
+  $bootDir = Join-Path $profile 'node_modules/@deepseek-ai/dsh-app-boot'
+  $bootEntry = Join-Path $bootDir 'lib/index.js'
+  if ((Test-Path -LiteralPath $bootDir) -and -not (Test-Path -LiteralPath $bootEntry)) {
+    Remove-Item -LiteralPath $bootDir -Recurse -Force
+  }
+  $portable = Join-Path $Root 'offline/node/node-v24.21.0-win-x64'
+  $pnpm = Join-Path $portable 'pnpm.cmd'
+  if (-not (Test-Path -LiteralPath $pnpm)) { return 1 }
+  $logDir = Join-Path $DshHome 'logs'
+  New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+  $log = Join-Path $logDir 'profile-repair.log'
+  $store = Join-Path $DshHome '.pnpm-store/v10'
+  $oldCi = $env:CI
+  $env:CI = 'true'
+  Push-Location $profile
+  try {
+    & $pnpm install --prod --ignore-scripts --no-frozen-lockfile --prefer-offline `
+      --config.node-linker=hoisted --config.auto-install-peers=false `
+      --config.strict-peer-dependencies=false "--config.store-dir=$store" *> $log
+    $rc = $LASTEXITCODE
+  } finally {
+    Pop-Location
+    if ($null -eq $oldCi) { Remove-Item Env:CI -ErrorAction SilentlyContinue } else { $env:CI = $oldCi }
+  }
+  Repair-PnpmState $DshHome
+  $entry = Join-Path $profile 'node_modules/@deepseek-ai/dsh/lib/bin.js'
+  if ($rc -eq 0 -and (Test-Path -LiteralPath $entry)) { return 0 }
+  if ($rc -eq 0) { return 2 }
+  return $rc
+}
+
+function Repair-RuntimeLinks([string]$Root,[string]$DshHome){
+  $dshRoot = [IO.Path]::GetFullPath($DshHome)
+  $pluginSource = [IO.Path]::GetFullPath((Join-Path $Root 'workbench-ui-plugin'))
+  $offline = Join-Path $dshRoot 'offline'
+  if (-not (Test-Path -LiteralPath (Join-Path $offline 'engines/deepseek-ai-dsh-0.2.0-rc.2.tgz'))) {
+    Ensure-DirectoryJunction (Join-Path $Root 'offline') $offline 'offline 资源'
+  }
+  Ensure-DirectoryJunction $pluginSource (Join-Path $dshRoot 'workbench-ui-plugin') 'workbench-ui-plugin 资源'
+  $profile = Assert-UnderDshHome (Join-Path $dshRoot 'profiles/web') $dshRoot
+  if (Test-Path -LiteralPath (Join-Path $profile 'package.json')) {
+    Ensure-DirectoryJunction $pluginSource (Join-Path $profile 'node_modules/@workbench/client-ui') 'profile 工作台插件'
+  }
+}
+
 # --- Runtime refresh: backup old profile -> extract to stage -> atomic swap -> merge preset patch (R9) ---
 function Invoke-RuntimeRefresh([string]$Archive,[string]$BuildId,[string]$DshHome,[string]$Root){
   $ErrorActionPreference = 'Continue'
@@ -69,16 +225,24 @@ function Invoke-RuntimeRefresh([string]$Archive,[string]$BuildId,[string]$DshHom
   & tar.exe -xf $Archive -C $stage
   if ($LASTEXITCODE -ne 0) { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue; return $LASTEXITCODE }
   $staged = Join-Path $stage 'profiles/web'
-  if (-not (Test-Path (Join-Path $staged 'package.json'))) {
+  $stagedOffline = Join-Path $stage 'offline'
+  if (-not (Test-Path (Join-Path $staged 'package.json')) -or
+      -not (Test-Path (Join-Path $stagedOffline 'engines/deepseek-ai-dsh-0.2.0-rc.2.tgz'))) {
     Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
     return 2
   }
-  $backup = Join-Path $Root ('.dsh-home.pre-r9-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+  $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+  $backup = Join-Path $Root ('.dsh-home.pre-r9-' + $stamp)
+  $offline = Assert-UnderDshHome (Join-Path $DshHome 'offline') $DshHome
+  $offlineBackup = Join-Path $Root ('.dsh-home.offline.pre-r9-' + $stamp)
   $hadProfile = Test-Path -LiteralPath $profile
+  $hadOffline = Test-Path -LiteralPath $offline
   if ($hadProfile) { Move-Item -LiteralPath $profile -Destination $backup }
+  if ($hadOffline) { Move-Item -LiteralPath $offline -Destination $offlineBackup }
   try {
     New-Item -ItemType Directory -Force -Path (Split-Path $profile) | Out-Null
     Move-Item -LiteralPath $staged -Destination $profile
+    Move-Item -LiteralPath $stagedOffline -Destination $offline
     $live = Join-Path $profile 'cordis.patch.yml'
     # 注：PS 5.1 的 Get-Content 对无 BOM UTF-8 中文会按 ANSI 读成乱码，Set-Content -Encoding UTF8 会写 BOM；
     # 本块统一用显式 UTF-8 无 BOM 读写（2026-10-11 实测：乱码+bom 会让 loader 报 "must be a top-level YAML array"）。
@@ -124,7 +288,9 @@ function Invoke-RuntimeRefresh([string]$Archive,[string]$BuildId,[string]$DshHom
     Write-Utf8NoBom (Join-Path $profile 'runtime-build.json') $marker
   } catch {
     if (Test-Path -LiteralPath $profile) { Remove-Item -LiteralPath $profile -Recurse -Force -ErrorAction SilentlyContinue }
+    if (Test-Path -LiteralPath $offline) { Remove-Item -LiteralPath $offline -Recurse -Force -ErrorAction SilentlyContinue }
     if ($hadProfile) { Move-Item -LiteralPath $backup -Destination $profile }
+    if ($hadOffline) { Move-Item -LiteralPath $offlineBackup -Destination $offline }
     Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
     return 3
   }
@@ -190,12 +356,28 @@ switch ($Cmd) {
   $runtimeBuildFile = Join-Path $Root 'offline-3.0/runtime-web.build-id'
   $runtimeMarker = Join-Path $profileWeb 'runtime-build.json'
   $runtimeEntry = Join-Path $profileWeb 'node_modules/@deepseek-ai/dsh/lib/bin.js'
+  $runtimeManifest = Join-Path $Root 'manifests/runtime-web.package.json'
   $expectedBuild = if (Test-Path $runtimeBuildFile) { (Get-Content -Raw $runtimeBuildFile).Trim() } else { '' }
   $installedBuild = if (Test-Path $runtimeMarker) {
     try { (Get-Content -Raw $runtimeMarker | ConvertFrom-Json).build_id } catch { '' }
   } else { '' }
-  $runtimeNeedsExtract = (-not (Test-Path $runtimeEntry)) -or ($expectedBuild -and $expectedBuild -ne $installedBuild)
+  $missingRuntimeDeps = @(Get-MissingRuntimeDependencies $profileWeb $runtimeManifest)
+  if (($missingRuntimeDeps.Count -gt 0 -or -not (Test-Path $runtimeEntry)) -and
+      $expectedBuild -and $expectedBuild -eq $installedBuild -and
+      (Test-Path (Join-Path $profileWeb 'package.json'))) {
+    Write-Host "[install] profile 依赖入口不完整，尝试保留插件并修复"
+    Repair-RuntimeLinks $Root $env:DSH_HOME
+    $repairExit = Repair-ProfileDependencies $Root $env:DSH_HOME
+    if ($repairExit -ne 0) { Write-Host "[install] 依赖修复失败 exit=$repairExit，执行 runtime 原子回退" }
+    $missingRuntimeDeps = @(Get-MissingRuntimeDependencies $profileWeb $runtimeManifest)
+  }
+  $runtimeNeedsExtract = (-not (Test-Path $runtimeEntry)) -or
+    ($expectedBuild -and $expectedBuild -ne $installedBuild) -or
+    ($missingRuntimeDeps.Count -gt 0)
   if ($runtimeNeedsExtract -and (Test-Path $runtimeArchive)) {
+    if ($missingRuntimeDeps.Count -gt 0) {
+      Write-Host "[install] runtime profile 缺少 $($missingRuntimeDeps.Count) 个已声明依赖，执行原子恢复"
+    }
     New-Item -ItemType Directory -Force -Path $env:DSH_HOME | Out-Null
     # R9: no longer extract over the live profile; backup + stage + atomic swap + merge, with rollback on failure
     $runtimeExtractExit = Invoke-RuntimeRefresh $runtimeArchive $expectedBuild $env:DSH_HOME $Root
@@ -203,6 +385,16 @@ switch ($Cmd) {
   $installedBuild = if (Test-Path $runtimeMarker) {
     try { (Get-Content -Raw $runtimeMarker | ConvertFrom-Json).build_id } catch { '' }
   } else { '' }
+  Repair-RuntimeLinks $Root $env:DSH_HOME
+  Repair-PnpmState $env:DSH_HOME
+  $pluginCompatExit = Repair-ProfilePlugins $Root $env:DSH_HOME
+  if ($pluginCompatExit -ne 0) {
+    # Compatibility shims are best-effort: keep installation state intact and
+    # let the app log the exact reason rather than failing the whole install.
+    Write-Host "[install] plugin compatibility repair failed exit=$pluginCompatExit"
+  }
+  $patchRepairExit = Repair-ProfilePatch $Root $env:DSH_HOME
+  if ($patchRepairExit -ne 0) { throw "profile overlay 健康检查失败 exit=$patchRepairExit" }
   $runtimeMode = (Test-Path $runtimeEntry) -and ((-not $expectedBuild) -or ($expectedBuild -eq $installedBuild))
   $log = @(); $work = if ($runtimeMode) { @() } else { Get-Rows | Where-Object { $_.tier -in @('P0','P1') -and $_.src -eq 'npm' } }
   if ($Tier -in 'P0','P1') { $work = $work | Where-Object tier -eq $Tier }
@@ -276,7 +468,7 @@ switch ($Cmd) {
       $log += 'workbench-client-ui,RUNTIME_BUNDLE'
       Add-Content -Encoding UTF8 $csv "@workbench/client-ui,runtime-bundle-junction,link-ok,0,$(Get-Date -Format s)"
     } elseif (Test-Path (Join-Path $wbPlugin 'package.json')) {
-      if ($linked) { Remove-Item -Recurse -Force -LiteralPath $linkedDir }
+      if ($linked) { Remove-DirectoryEntry $linkedDir }
       New-Item -ItemType Junction -Path $linkedDir -Target $wbPlugin | Out-Null
       $relinked = Test-Path (Join-Path $linkedDir 'package.json')
       $relinkTarget = ''
@@ -385,7 +577,16 @@ switch ($Cmd) {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $tauriBuilder
     if ($LASTEXITCODE -ne 0) { Write-Error "TAURI_BUILD_FAILED exit=$LASTEXITCODE"; exit $LASTEXITCODE }
   }
-  & cmd /c ("iscc scripts\installer\win\setup.iss") 2>&1 | Out-Null
+  $iscc = (Get-Command iscc.exe -ErrorAction SilentlyContinue).Source
+  if (-not $iscc) {
+    $iscc = @(
+      (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'),
+      (Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe'),
+      (Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe')
+    ) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+  }
+  if (-not $iscc) { Write-Error 'ISCC_MISSING：未找到 Inno Setup 6'; exit 1 }
+  & $iscc 'scripts\installer\win\setup.iss' 2>&1 | Out-Null
   "PACKAGE_WIN exit=$LASTEXITCODE（macOS 侧：bash scripts/installer/mac/build_dmg.sh，见 015 §10）"
 }
 

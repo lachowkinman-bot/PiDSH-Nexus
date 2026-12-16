@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-03T00:10:53.464Z",
+  "generated_at": "2026-12-16T03:45:59.006Z",
   "mode": "direct",
   "base": null,
   "domains": 13,
@@ -24,56 +24,56 @@
         "md": {
           "pass": true,
           "note": "3414 bytes",
-          "file": "deliverables/strat/20261003-000832061-db90a28a/report.md",
-          "sha256": "87cc7b625df23ed4b69899def104f913938bf8b11f959d9ad8f7fa4374027e66"
+          "file": "deliverables/strat/20261216-034247504-ccbd5807/report.md",
+          "sha256": "e8faf665bb29bc9da0d1410940d6e3ee4e311b52aa1a48055e9c47aa80e7c4bf"
         },
         "csv": {
           "pass": true,
           "note": "3164 bytes",
-          "file": "deliverables/strat/20261003-000832061-db90a28a/data.csv",
+          "file": "deliverables/strat/20261216-034247504-ccbd5807/data.csv",
           "sha256": "2c51ca7c80d09593a0cb04e52a61d44f9660167592da3ab196ce7a443166366b"
         },
         "html": {
           "pass": true,
           "note": "6533 bytes",
-          "file": "deliverables/strat/20261003-000832061-db90a28a/report.html",
-          "sha256": "466a32c33e1a43bb85a5ded6f2d091156b424efd7122ffdb2531ae0fe9f14b02"
+          "file": "deliverables/strat/20261216-034247504-ccbd5807/report.html",
+          "sha256": "32cafe5de36dd07ba3837fa2db744979332350e9f7e94e0f6e3bf9346701945e"
         },
         "xlsx": {
           "pass": true,
-          "note": "12037 bytes",
-          "file": "deliverables/strat/20261003-000832061-db90a28a/data.xlsx",
-          "sha256": "ae262b9b5e40aa17a183e6377f1e227f8299917682113b8be12c84a09f011d10"
+          "note": "12038 bytes",
+          "file": "deliverables/strat/20261216-034247504-ccbd5807/data.xlsx",
+          "sha256": "eebc32c07bff8a4426d4994745323f4dcd69084d0237772ad55175a6ab39688d"
         },
         "docx": {
           "pass": true,
-          "note": "9671 bytes",
-          "file": "deliverables/strat/20261003-000832061-db90a28a/report.docx",
-          "sha256": "3fb89e380af2827a77f89155809e55c3eebbef97b6c467c312a8b28cd05163e0"
+          "note": "9674 bytes",
+          "file": "deliverables/strat/20261216-034247504-ccbd5807/report.docx",
+          "sha256": "59f90f1515882ed8cc9dbdb6e0ba1e5b19e45c49faa3bba858026985d72fdb6f"
         },
         "pptx": {
           "pass": true,
           "note": "11786 bytes",
-          "file": "deliverables/strat/20261003-000832061-db90a28a/deck.pptx",
+          "file": "deliverables/strat/20261216-034247504-ccbd5807/deck.pptx",
           "sha256": "8558865466a276059e53a2a227e6ef3992576e861ba44f81df348582fc18f56d"
         },
         "pdf": {
           "pass": true,
-          "note": "87457 bytes pages=1",
-          "file": "deliverables/strat/20261003-000832061-db90a28a/report.pdf",
-          "sha256": "acb97594d05e8ac0c2f57d70154d437205139d39adff6fa32c8a17e3ad14cacd"
+          "note": "87446 bytes pages=1",
+          "file": "deliverables/strat/20261216-034247504-ccbd5807/report.pdf",
+          "sha256": "a508fda5abf0fc933a0b11aa7cdec2723bc9182c89eb67b5c30e33c8e95413c3"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-000832061-db90a28a",
+        "runId": "20261216-034247504-ccbd5807",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-000832061-db90a28a",
+        "run_id": "20261216-034247504-ccbd5807",
         "domain": "strat",
         "label": "战略 STRAT",
         "title": "战略执行与季度复盘交付包",
         "workflow_id": "strat.quarterly-review@1.0.0",
-        "generated_at": "2026-10-03T00:08:32.061Z",
+        "generated_at": "2026-12-16T03:42:47.504Z",
         "formats": [
           "md",
           "csv",
@@ -100,74 +100,74 @@
             "sha256": "3a36983f47f28a5e07d45083077f3b0c5dddf74c8a983693ddbda95456423b0c"
           }
         ],
-        "content_digest": "87cc7b625df23ed4b69899def104f913938bf8b11f959d9ad8f7fa4374027e66",
+        "content_digest": "e8faf665bb29bc9da0d1410940d6e3ee4e311b52aa1a48055e9c47aa80e7c4bf",
         "artifacts": [
           {
-            "id": "deliverables/strat/20261003-000832061-db90a28a/report.md",
+            "id": "deliverables/strat/20261216-034247504-ccbd5807/report.md",
             "format": "md",
-            "file": "deliverables/strat/20261003-000832061-db90a28a/report.md",
+            "file": "deliverables/strat/20261216-034247504-ccbd5807/report.md",
             "bytes": 3414,
-            "sha256": "87cc7b625df23ed4b69899def104f913938bf8b11f959d9ad8f7fa4374027e66",
+            "sha256": "e8faf665bb29bc9da0d1410940d6e3ee4e311b52aa1a48055e9c47aa80e7c4bf",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261003-000832061-db90a28a%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261216-034247504-ccbd5807%2Freport.md"
           },
           {
-            "id": "deliverables/strat/20261003-000832061-db90a28a/data.csv",
+            "id": "deliverables/strat/20261216-034247504-ccbd5807/data.csv",
             "format": "csv",
-            "file": "deliverables/strat/20261003-000832061-db90a28a/data.csv",
+            "file": "deliverables/strat/20261216-034247504-ccbd5807/data.csv",
             "bytes": 3164,
             "sha256": "2c51ca7c80d09593a0cb04e52a61d44f9660167592da3ab196ce7a443166366b",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261003-000832061-db90a28a%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261216-034247504-ccbd5807%2Fdata.csv"
           },
           {
-            "id": "deliverables/strat/20261003-000832061-db90a28a/report.html",
+            "id": "deliverables/strat/20261216-034247504-ccbd5807/report.html",
             "format": "html",
-            "file": "deliverables/strat/20261003-000832061-db90a28a/report.html",
+            "file": "deliverables/strat/20261216-034247504-ccbd5807/report.html",
             "bytes": 6533,
-            "sha256": "466a32c33e1a43bb85a5ded6f2d091156b424efd7122ffdb2531ae0fe9f14b02",
+            "sha256": "32cafe5de36dd07ba3837fa2db744979332350e9f7e94e0f6e3bf9346701945e",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261003-000832061-db90a28a%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261216-034247504-ccbd5807%2Freport.html"
           },
           {
-            "id": "deliverables/strat/20261003-000832061-db90a28a/data.xlsx",
+            "id": "deliverables/strat/20261216-034247504-ccbd5807/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/strat/20261003-000832061-db90a28a/data.xlsx",
-            "bytes": 12037,
-            "sha256": "ae262b9b5e40aa17a183e6377f1e227f8299917682113b8be12c84a09f011d10",
+            "file": "deliverables/strat/20261216-034247504-ccbd5807/data.xlsx",
+            "bytes": 12038,
+            "sha256": "eebc32c07bff8a4426d4994745323f4dcd69084d0237772ad55175a6ab39688d",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261003-000832061-db90a28a%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261216-034247504-ccbd5807%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/strat/20261003-000832061-db90a28a/report.docx",
+            "id": "deliverables/strat/20261216-034247504-ccbd5807/report.docx",
             "format": "docx",
-            "file": "deliverables/strat/20261003-000832061-db90a28a/report.docx",
-            "bytes": 9671,
-            "sha256": "3fb89e380af2827a77f89155809e55c3eebbef97b6c467c312a8b28cd05163e0",
+            "file": "deliverables/strat/20261216-034247504-ccbd5807/report.docx",
+            "bytes": 9674,
+            "sha256": "59f90f1515882ed8cc9dbdb6e0ba1e5b19e45c49faa3bba858026985d72fdb6f",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261003-000832061-db90a28a%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261216-034247504-ccbd5807%2Freport.docx"
           },
           {
-            "id": "deliverables/strat/20261003-000832061-db90a28a/deck.pptx",
+            "id": "deliverables/strat/20261216-034247504-ccbd5807/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/strat/20261003-000832061-db90a28a/deck.pptx",
+            "file": "deliverables/strat/20261216-034247504-ccbd5807/deck.pptx",
             "bytes": 11786,
             "sha256": "8558865466a276059e53a2a227e6ef3992576e861ba44f81df348582fc18f56d",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261003-000832061-db90a28a%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261216-034247504-ccbd5807%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/strat/20261003-000832061-db90a28a/report.pdf",
+            "id": "deliverables/strat/20261216-034247504-ccbd5807/report.pdf",
             "format": "pdf",
-            "file": "deliverables/strat/20261003-000832061-db90a28a/report.pdf",
-            "bytes": 87457,
-            "sha256": "acb97594d05e8ac0c2f57d70154d437205139d39adff6fa32c8a17e3ad14cacd",
+            "file": "deliverables/strat/20261216-034247504-ccbd5807/report.pdf",
+            "bytes": 87446,
+            "sha256": "a508fda5abf0fc933a0b11aa7cdec2723bc9182c89eb67b5c30e33c8e95413c3",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261003-000832061-db90a28a%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fstrat%2F20261216-034247504-ccbd5807%2Freport.pdf"
           }
         ],
-        "path": "deliverables/strat/20261003-000832061-db90a28a",
-        "manifestPath": "deliverables/strat/20261003-000832061-db90a28a/manifest.json"
+        "path": "deliverables/strat/20261216-034247504-ccbd5807",
+        "manifestPath": "deliverables/strat/20261216-034247504-ccbd5807/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {
@@ -184,56 +184,56 @@
         "md": {
           "pass": true,
           "note": "2338 bytes",
-          "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/report.md",
-          "sha256": "d4bc44b6cfa18f9f593283465bb233306eed80e881e4f29e48f53a4ad3e577c3"
+          "file": "deliverables/mkt-on/20261216-034304414-7b28b491/report.md",
+          "sha256": "1e56a97c396e3e7ae7f7f9165dddcabb10f9131b46065bf4c3a3630d2f66f2b8"
         },
         "csv": {
           "pass": true,
           "note": "826 bytes",
-          "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/data.csv",
+          "file": "deliverables/mkt-on/20261216-034304414-7b28b491/data.csv",
           "sha256": "848fcf56dc0159c73ec4b2405e84b45e16fc71c25aa26dd0a79da17db932bc6b"
         },
         "html": {
           "pass": true,
           "note": "4933 bytes",
-          "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/report.html",
-          "sha256": "8385563dc250729c8523651d1f906ef54cfb8301bc2405e66ea5bf6004480e32"
+          "file": "deliverables/mkt-on/20261216-034304414-7b28b491/report.html",
+          "sha256": "53f6aa077f79ece486f3ba9271433532c60418daee8a2b05fe2cce1823a7b37a"
         },
         "xlsx": {
           "pass": true,
-          "note": "10698 bytes",
-          "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/data.xlsx",
-          "sha256": "73d25794845262b4a50308f74ad636d6416335e5d75224748e855a9c44590372"
+          "note": "10699 bytes",
+          "file": "deliverables/mkt-on/20261216-034304414-7b28b491/data.xlsx",
+          "sha256": "5498a6b26cee0f563c27e7ab15b6451adce311ebea035525080c4e528c38d13c"
         },
         "docx": {
           "pass": true,
-          "note": "9164 bytes",
-          "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/report.docx",
-          "sha256": "fc21762464accb92dcaf5c713e8b5d697eb2d273521c879c0522f6993c68f541"
+          "note": "9165 bytes",
+          "file": "deliverables/mkt-on/20261216-034304414-7b28b491/report.docx",
+          "sha256": "4044cb920fdccfd76831f88608848a0e00add88e7568d7dc9147ae25130383bd"
         },
         "pptx": {
           "pass": true,
           "note": "11865 bytes",
-          "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/deck.pptx",
+          "file": "deliverables/mkt-on/20261216-034304414-7b28b491/deck.pptx",
           "sha256": "ad72317719f00f0eb6d9e4a0d7a682c75b58324de3bce4e8c96896fba49b2c33"
         },
         "pdf": {
           "pass": true,
-          "note": "79050 bytes pages=1",
-          "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/report.pdf",
-          "sha256": "5aa55cbdab2ba1b681d0e39bac06c24311db794ce059d5124059d9c9ab094c2f"
+          "note": "79042 bytes pages=1",
+          "file": "deliverables/mkt-on/20261216-034304414-7b28b491/report.pdf",
+          "sha256": "8888979d1323e740385ef629e771547d19b32ef17dde065feb76bc5fed887900"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-000844306-bd0ca678",
+        "runId": "20261216-034304414-7b28b491",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-000844306-bd0ca678",
+        "run_id": "20261216-034304414-7b28b491",
         "domain": "mkt-on",
         "label": "营销（线上）MKT-ON",
         "title": "线上营销投放与内容运营交付包",
         "workflow_id": "mkt-on.campaign-report@1.0.0",
-        "generated_at": "2026-10-03T00:08:44.306Z",
+        "generated_at": "2026-12-16T03:43:04.414Z",
         "formats": [
           "md",
           "csv",
@@ -260,74 +260,74 @@
             "sha256": "8f53359ca305b54d95df41a01480c42bd5b74022fd35da0687d0f16cd6acbaf0"
           }
         ],
-        "content_digest": "d4bc44b6cfa18f9f593283465bb233306eed80e881e4f29e48f53a4ad3e577c3",
+        "content_digest": "1e56a97c396e3e7ae7f7f9165dddcabb10f9131b46065bf4c3a3630d2f66f2b8",
         "artifacts": [
           {
-            "id": "deliverables/mkt-on/20261003-000844306-bd0ca678/report.md",
+            "id": "deliverables/mkt-on/20261216-034304414-7b28b491/report.md",
             "format": "md",
-            "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/report.md",
+            "file": "deliverables/mkt-on/20261216-034304414-7b28b491/report.md",
             "bytes": 2338,
-            "sha256": "d4bc44b6cfa18f9f593283465bb233306eed80e881e4f29e48f53a4ad3e577c3",
+            "sha256": "1e56a97c396e3e7ae7f7f9165dddcabb10f9131b46065bf4c3a3630d2f66f2b8",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261003-000844306-bd0ca678%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261216-034304414-7b28b491%2Freport.md"
           },
           {
-            "id": "deliverables/mkt-on/20261003-000844306-bd0ca678/data.csv",
+            "id": "deliverables/mkt-on/20261216-034304414-7b28b491/data.csv",
             "format": "csv",
-            "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/data.csv",
+            "file": "deliverables/mkt-on/20261216-034304414-7b28b491/data.csv",
             "bytes": 826,
             "sha256": "848fcf56dc0159c73ec4b2405e84b45e16fc71c25aa26dd0a79da17db932bc6b",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261003-000844306-bd0ca678%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261216-034304414-7b28b491%2Fdata.csv"
           },
           {
-            "id": "deliverables/mkt-on/20261003-000844306-bd0ca678/report.html",
+            "id": "deliverables/mkt-on/20261216-034304414-7b28b491/report.html",
             "format": "html",
-            "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/report.html",
+            "file": "deliverables/mkt-on/20261216-034304414-7b28b491/report.html",
             "bytes": 4933,
-            "sha256": "8385563dc250729c8523651d1f906ef54cfb8301bc2405e66ea5bf6004480e32",
+            "sha256": "53f6aa077f79ece486f3ba9271433532c60418daee8a2b05fe2cce1823a7b37a",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261003-000844306-bd0ca678%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261216-034304414-7b28b491%2Freport.html"
           },
           {
-            "id": "deliverables/mkt-on/20261003-000844306-bd0ca678/data.xlsx",
+            "id": "deliverables/mkt-on/20261216-034304414-7b28b491/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/data.xlsx",
-            "bytes": 10698,
-            "sha256": "73d25794845262b4a50308f74ad636d6416335e5d75224748e855a9c44590372",
+            "file": "deliverables/mkt-on/20261216-034304414-7b28b491/data.xlsx",
+            "bytes": 10699,
+            "sha256": "5498a6b26cee0f563c27e7ab15b6451adce311ebea035525080c4e528c38d13c",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261003-000844306-bd0ca678%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261216-034304414-7b28b491%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/mkt-on/20261003-000844306-bd0ca678/report.docx",
+            "id": "deliverables/mkt-on/20261216-034304414-7b28b491/report.docx",
             "format": "docx",
-            "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/report.docx",
-            "bytes": 9164,
-            "sha256": "fc21762464accb92dcaf5c713e8b5d697eb2d273521c879c0522f6993c68f541",
+            "file": "deliverables/mkt-on/20261216-034304414-7b28b491/report.docx",
+            "bytes": 9165,
+            "sha256": "4044cb920fdccfd76831f88608848a0e00add88e7568d7dc9147ae25130383bd",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261003-000844306-bd0ca678%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261216-034304414-7b28b491%2Freport.docx"
           },
           {
-            "id": "deliverables/mkt-on/20261003-000844306-bd0ca678/deck.pptx",
+            "id": "deliverables/mkt-on/20261216-034304414-7b28b491/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/deck.pptx",
+            "file": "deliverables/mkt-on/20261216-034304414-7b28b491/deck.pptx",
             "bytes": 11865,
             "sha256": "ad72317719f00f0eb6d9e4a0d7a682c75b58324de3bce4e8c96896fba49b2c33",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261003-000844306-bd0ca678%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261216-034304414-7b28b491%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/mkt-on/20261003-000844306-bd0ca678/report.pdf",
+            "id": "deliverables/mkt-on/20261216-034304414-7b28b491/report.pdf",
             "format": "pdf",
-            "file": "deliverables/mkt-on/20261003-000844306-bd0ca678/report.pdf",
-            "bytes": 79050,
-            "sha256": "5aa55cbdab2ba1b681d0e39bac06c24311db794ce059d5124059d9c9ab094c2f",
+            "file": "deliverables/mkt-on/20261216-034304414-7b28b491/report.pdf",
+            "bytes": 79042,
+            "sha256": "8888979d1323e740385ef629e771547d19b32ef17dde065feb76bc5fed887900",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261003-000844306-bd0ca678%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-on%2F20261216-034304414-7b28b491%2Freport.pdf"
           }
         ],
-        "path": "deliverables/mkt-on/20261003-000844306-bd0ca678",
-        "manifestPath": "deliverables/mkt-on/20261003-000844306-bd0ca678/manifest.json"
+        "path": "deliverables/mkt-on/20261216-034304414-7b28b491",
+        "manifestPath": "deliverables/mkt-on/20261216-034304414-7b28b491/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {
@@ -344,56 +344,56 @@
         "md": {
           "pass": true,
           "note": "3746 bytes",
-          "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/report.md",
-          "sha256": "c859aa08b675a6dd444e6a731cbd0cf4f8af1f04f6192aa828689870f6c6044d"
+          "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/report.md",
+          "sha256": "ebb49869a9c009c79e6ba5c6b3b167e60925360babd0b1a4078e43ae43966f78"
         },
         "csv": {
           "pass": true,
           "note": "3374 bytes",
-          "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/data.csv",
+          "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/data.csv",
           "sha256": "cb6ab8ead2e5c62400a65e77afd4b858111b730fdd1d1424bd4beac25d0c6161"
         },
         "html": {
           "pass": true,
           "note": "7109 bytes",
-          "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/report.html",
-          "sha256": "b4e35450dc295869c8d76bc0939d3ff7ac35683f1deeb4a853be616a3b8e3c00"
+          "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/report.html",
+          "sha256": "6c263933dabab367d0755ce3939bb5ead94eae5ebff0aefa317959c3853ff0dc"
         },
         "xlsx": {
           "pass": true,
-          "note": "12219 bytes",
-          "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/data.xlsx",
-          "sha256": "2b0d8657ce8e80630ebe888e8b6e5f259efba917ebf2a80209f3dae2fad2d653"
+          "note": "12220 bytes",
+          "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/data.xlsx",
+          "sha256": "39aa3f68f6669872278bb44df521e09348d4ba0846b825aa8cf70634cc2b851f"
         },
         "docx": {
           "pass": true,
-          "note": "9951 bytes",
-          "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/report.docx",
-          "sha256": "1ab6178c7583b37e6c0887db70147fc01d8e4ba6d498758c7cebcad25c73ca05"
+          "note": "9949 bytes",
+          "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/report.docx",
+          "sha256": "b23161534735dea275d7b631cb90c843177be2ba4f73a261489ef9369f5f977b"
         },
         "pptx": {
           "pass": true,
           "note": "11866 bytes",
-          "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/deck.pptx",
+          "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/deck.pptx",
           "sha256": "8a74c167b5c78b6ea74679f2526680c68e0c4bf9d5643f4bc29f7d8bc4ed189f"
         },
         "pdf": {
           "pass": true,
-          "note": "90387 bytes pages=1",
-          "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/report.pdf",
-          "sha256": "9d932fc43d5556ac2af781401d2d9c65b363a2da5a950ecff62edf76a1c4cfd8"
+          "note": "90393 bytes pages=1",
+          "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/report.pdf",
+          "sha256": "66ba53cd868d7c4f432d4a08b5fa7c1e3314ecd4708d5edd3c3819f236c0a03c"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-000855128-1a09a1e4",
+        "runId": "20261216-034318777-3e1b6697",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-000855128-1a09a1e4",
+        "run_id": "20261216-034318777-3e1b6697",
         "domain": "mkt-off",
         "label": "营销（线下）MKT-OFF",
         "title": "线下活动与经销商运营交付包",
         "workflow_id": "mkt-off.event-roi@1.0.0",
-        "generated_at": "2026-10-03T00:08:55.128Z",
+        "generated_at": "2026-12-16T03:43:18.777Z",
         "formats": [
           "md",
           "csv",
@@ -420,74 +420,74 @@
             "sha256": "6e2249699b6ab40ec1b99e52a2579a9f2d1dd339f45d013d5dd94ac63f501a2c"
           }
         ],
-        "content_digest": "c859aa08b675a6dd444e6a731cbd0cf4f8af1f04f6192aa828689870f6c6044d",
+        "content_digest": "ebb49869a9c009c79e6ba5c6b3b167e60925360babd0b1a4078e43ae43966f78",
         "artifacts": [
           {
-            "id": "deliverables/mkt-off/20261003-000855128-1a09a1e4/report.md",
+            "id": "deliverables/mkt-off/20261216-034318777-3e1b6697/report.md",
             "format": "md",
-            "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/report.md",
+            "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/report.md",
             "bytes": 3746,
-            "sha256": "c859aa08b675a6dd444e6a731cbd0cf4f8af1f04f6192aa828689870f6c6044d",
+            "sha256": "ebb49869a9c009c79e6ba5c6b3b167e60925360babd0b1a4078e43ae43966f78",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261003-000855128-1a09a1e4%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261216-034318777-3e1b6697%2Freport.md"
           },
           {
-            "id": "deliverables/mkt-off/20261003-000855128-1a09a1e4/data.csv",
+            "id": "deliverables/mkt-off/20261216-034318777-3e1b6697/data.csv",
             "format": "csv",
-            "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/data.csv",
+            "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/data.csv",
             "bytes": 3374,
             "sha256": "cb6ab8ead2e5c62400a65e77afd4b858111b730fdd1d1424bd4beac25d0c6161",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261003-000855128-1a09a1e4%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261216-034318777-3e1b6697%2Fdata.csv"
           },
           {
-            "id": "deliverables/mkt-off/20261003-000855128-1a09a1e4/report.html",
+            "id": "deliverables/mkt-off/20261216-034318777-3e1b6697/report.html",
             "format": "html",
-            "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/report.html",
+            "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/report.html",
             "bytes": 7109,
-            "sha256": "b4e35450dc295869c8d76bc0939d3ff7ac35683f1deeb4a853be616a3b8e3c00",
+            "sha256": "6c263933dabab367d0755ce3939bb5ead94eae5ebff0aefa317959c3853ff0dc",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261003-000855128-1a09a1e4%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261216-034318777-3e1b6697%2Freport.html"
           },
           {
-            "id": "deliverables/mkt-off/20261003-000855128-1a09a1e4/data.xlsx",
+            "id": "deliverables/mkt-off/20261216-034318777-3e1b6697/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/data.xlsx",
-            "bytes": 12219,
-            "sha256": "2b0d8657ce8e80630ebe888e8b6e5f259efba917ebf2a80209f3dae2fad2d653",
+            "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/data.xlsx",
+            "bytes": 12220,
+            "sha256": "39aa3f68f6669872278bb44df521e09348d4ba0846b825aa8cf70634cc2b851f",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261003-000855128-1a09a1e4%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261216-034318777-3e1b6697%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/mkt-off/20261003-000855128-1a09a1e4/report.docx",
+            "id": "deliverables/mkt-off/20261216-034318777-3e1b6697/report.docx",
             "format": "docx",
-            "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/report.docx",
-            "bytes": 9951,
-            "sha256": "1ab6178c7583b37e6c0887db70147fc01d8e4ba6d498758c7cebcad25c73ca05",
+            "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/report.docx",
+            "bytes": 9949,
+            "sha256": "b23161534735dea275d7b631cb90c843177be2ba4f73a261489ef9369f5f977b",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261003-000855128-1a09a1e4%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261216-034318777-3e1b6697%2Freport.docx"
           },
           {
-            "id": "deliverables/mkt-off/20261003-000855128-1a09a1e4/deck.pptx",
+            "id": "deliverables/mkt-off/20261216-034318777-3e1b6697/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/deck.pptx",
+            "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/deck.pptx",
             "bytes": 11866,
             "sha256": "8a74c167b5c78b6ea74679f2526680c68e0c4bf9d5643f4bc29f7d8bc4ed189f",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261003-000855128-1a09a1e4%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261216-034318777-3e1b6697%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/mkt-off/20261003-000855128-1a09a1e4/report.pdf",
+            "id": "deliverables/mkt-off/20261216-034318777-3e1b6697/report.pdf",
             "format": "pdf",
-            "file": "deliverables/mkt-off/20261003-000855128-1a09a1e4/report.pdf",
-            "bytes": 90387,
-            "sha256": "9d932fc43d5556ac2af781401d2d9c65b363a2da5a950ecff62edf76a1c4cfd8",
+            "file": "deliverables/mkt-off/20261216-034318777-3e1b6697/report.pdf",
+            "bytes": 90393,
+            "sha256": "66ba53cd868d7c4f432d4a08b5fa7c1e3314ecd4708d5edd3c3819f236c0a03c",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261003-000855128-1a09a1e4%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fmkt-off%2F20261216-034318777-3e1b6697%2Freport.pdf"
           }
         ],
-        "path": "deliverables/mkt-off/20261003-000855128-1a09a1e4",
-        "manifestPath": "deliverables/mkt-off/20261003-000855128-1a09a1e4/manifest.json"
+        "path": "deliverables/mkt-off/20261216-034318777-3e1b6697",
+        "manifestPath": "deliverables/mkt-off/20261216-034318777-3e1b6697/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {
@@ -504,56 +504,56 @@
         "md": {
           "pass": true,
           "note": "3827 bytes",
-          "file": "deliverables/sales/20261003-000906019-a13481ef/report.md",
-          "sha256": "c4e82748620de553f8235f65f5b4b0ad0161f65fec3cc1845f3215fb18e3ee31"
+          "file": "deliverables/sales/20261216-034332558-716556d0/report.md",
+          "sha256": "c8e727d66fdce3ba79bd17484199ba678cd350cdab882c29bb04b6c7783539ca"
         },
         "csv": {
           "pass": true,
           "note": "4332 bytes",
-          "file": "deliverables/sales/20261003-000906019-a13481ef/data.csv",
+          "file": "deliverables/sales/20261216-034332558-716556d0/data.csv",
           "sha256": "5dd7d15a89e6382f2b3417bc170bd9da8580d32777c12a200affc24447c312e2"
         },
         "html": {
           "pass": true,
           "note": "7077 bytes",
-          "file": "deliverables/sales/20261003-000906019-a13481ef/report.html",
-          "sha256": "3f0eb214f2c6d75a6fd3398dbe5a4b8212fe3e7386360f5a75f1c11c5932df9d"
+          "file": "deliverables/sales/20261216-034332558-716556d0/report.html",
+          "sha256": "55cffeca4da22fae8e399bee7e527391534011c5e5579a5d0fb5d083aab7f131"
         },
         "xlsx": {
           "pass": true,
           "note": "13406 bytes",
-          "file": "deliverables/sales/20261003-000906019-a13481ef/data.xlsx",
-          "sha256": "588f094e43c276953f6944ad524dca6fdb59f6b635a893854715033f2749b360"
+          "file": "deliverables/sales/20261216-034332558-716556d0/data.xlsx",
+          "sha256": "8b0dfe1efc9ca2bc0306d382538337894a073ef6a5195efa7b701eb9dc1d1360"
         },
         "docx": {
           "pass": true,
-          "note": "9959 bytes",
-          "file": "deliverables/sales/20261003-000906019-a13481ef/report.docx",
-          "sha256": "556f1a5d283f41353b3f14195258a93e2e3bd7d4095c4eb19b11c6b722a7ab77"
+          "note": "9962 bytes",
+          "file": "deliverables/sales/20261216-034332558-716556d0/report.docx",
+          "sha256": "1f7f844b1ded1c1edb9b82f266189ed7e8332e8dbf9b866306521eaa4f910267"
         },
         "pptx": {
           "pass": true,
           "note": "11819 bytes",
-          "file": "deliverables/sales/20261003-000906019-a13481ef/deck.pptx",
+          "file": "deliverables/sales/20261216-034332558-716556d0/deck.pptx",
           "sha256": "713145ec13e628d0e99bf611aeaaa35bcd153896d6db53e89b9f7fae0cb24e00"
         },
         "pdf": {
           "pass": true,
-          "note": "100419 bytes pages=1",
-          "file": "deliverables/sales/20261003-000906019-a13481ef/report.pdf",
-          "sha256": "da00a677d6d9a6afd68fb2426f03edba00b14eab611c050c4e8fc489110d5a78"
+          "note": "100425 bytes pages=1",
+          "file": "deliverables/sales/20261216-034332558-716556d0/report.pdf",
+          "sha256": "3eca7c85582d5cfbae270d7c7410f11f0fc5519b661ea0a57a93ca763a6bb341"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-000906019-a13481ef",
+        "runId": "20261216-034332558-716556d0",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-000906019-a13481ef",
+        "run_id": "20261216-034332558-716556d0",
         "domain": "sales",
         "label": "销售 SALES",
         "title": "销售管道与报价审批交付包",
         "workflow_id": "sales.pipeline-report@1.0.0",
-        "generated_at": "2026-10-03T00:09:06.019Z",
+        "generated_at": "2026-12-16T03:43:32.558Z",
         "formats": [
           "md",
           "csv",
@@ -580,74 +580,74 @@
             "sha256": "d1ff2ad0e8d8c251b80e6110807e2a928156ad61e49791ad70d88a76ecb61428"
           }
         ],
-        "content_digest": "c4e82748620de553f8235f65f5b4b0ad0161f65fec3cc1845f3215fb18e3ee31",
+        "content_digest": "c8e727d66fdce3ba79bd17484199ba678cd350cdab882c29bb04b6c7783539ca",
         "artifacts": [
           {
-            "id": "deliverables/sales/20261003-000906019-a13481ef/report.md",
+            "id": "deliverables/sales/20261216-034332558-716556d0/report.md",
             "format": "md",
-            "file": "deliverables/sales/20261003-000906019-a13481ef/report.md",
+            "file": "deliverables/sales/20261216-034332558-716556d0/report.md",
             "bytes": 3827,
-            "sha256": "c4e82748620de553f8235f65f5b4b0ad0161f65fec3cc1845f3215fb18e3ee31",
+            "sha256": "c8e727d66fdce3ba79bd17484199ba678cd350cdab882c29bb04b6c7783539ca",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261003-000906019-a13481ef%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261216-034332558-716556d0%2Freport.md"
           },
           {
-            "id": "deliverables/sales/20261003-000906019-a13481ef/data.csv",
+            "id": "deliverables/sales/20261216-034332558-716556d0/data.csv",
             "format": "csv",
-            "file": "deliverables/sales/20261003-000906019-a13481ef/data.csv",
+            "file": "deliverables/sales/20261216-034332558-716556d0/data.csv",
             "bytes": 4332,
             "sha256": "5dd7d15a89e6382f2b3417bc170bd9da8580d32777c12a200affc24447c312e2",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261003-000906019-a13481ef%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261216-034332558-716556d0%2Fdata.csv"
           },
           {
-            "id": "deliverables/sales/20261003-000906019-a13481ef/report.html",
+            "id": "deliverables/sales/20261216-034332558-716556d0/report.html",
             "format": "html",
-            "file": "deliverables/sales/20261003-000906019-a13481ef/report.html",
+            "file": "deliverables/sales/20261216-034332558-716556d0/report.html",
             "bytes": 7077,
-            "sha256": "3f0eb214f2c6d75a6fd3398dbe5a4b8212fe3e7386360f5a75f1c11c5932df9d",
+            "sha256": "55cffeca4da22fae8e399bee7e527391534011c5e5579a5d0fb5d083aab7f131",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261003-000906019-a13481ef%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261216-034332558-716556d0%2Freport.html"
           },
           {
-            "id": "deliverables/sales/20261003-000906019-a13481ef/data.xlsx",
+            "id": "deliverables/sales/20261216-034332558-716556d0/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/sales/20261003-000906019-a13481ef/data.xlsx",
+            "file": "deliverables/sales/20261216-034332558-716556d0/data.xlsx",
             "bytes": 13406,
-            "sha256": "588f094e43c276953f6944ad524dca6fdb59f6b635a893854715033f2749b360",
+            "sha256": "8b0dfe1efc9ca2bc0306d382538337894a073ef6a5195efa7b701eb9dc1d1360",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261003-000906019-a13481ef%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261216-034332558-716556d0%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/sales/20261003-000906019-a13481ef/report.docx",
+            "id": "deliverables/sales/20261216-034332558-716556d0/report.docx",
             "format": "docx",
-            "file": "deliverables/sales/20261003-000906019-a13481ef/report.docx",
-            "bytes": 9959,
-            "sha256": "556f1a5d283f41353b3f14195258a93e2e3bd7d4095c4eb19b11c6b722a7ab77",
+            "file": "deliverables/sales/20261216-034332558-716556d0/report.docx",
+            "bytes": 9962,
+            "sha256": "1f7f844b1ded1c1edb9b82f266189ed7e8332e8dbf9b866306521eaa4f910267",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261003-000906019-a13481ef%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261216-034332558-716556d0%2Freport.docx"
           },
           {
-            "id": "deliverables/sales/20261003-000906019-a13481ef/deck.pptx",
+            "id": "deliverables/sales/20261216-034332558-716556d0/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/sales/20261003-000906019-a13481ef/deck.pptx",
+            "file": "deliverables/sales/20261216-034332558-716556d0/deck.pptx",
             "bytes": 11819,
             "sha256": "713145ec13e628d0e99bf611aeaaa35bcd153896d6db53e89b9f7fae0cb24e00",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261003-000906019-a13481ef%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261216-034332558-716556d0%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/sales/20261003-000906019-a13481ef/report.pdf",
+            "id": "deliverables/sales/20261216-034332558-716556d0/report.pdf",
             "format": "pdf",
-            "file": "deliverables/sales/20261003-000906019-a13481ef/report.pdf",
-            "bytes": 100419,
-            "sha256": "da00a677d6d9a6afd68fb2426f03edba00b14eab611c050c4e8fc489110d5a78",
+            "file": "deliverables/sales/20261216-034332558-716556d0/report.pdf",
+            "bytes": 100425,
+            "sha256": "3eca7c85582d5cfbae270d7c7410f11f0fc5519b661ea0a57a93ca763a6bb341",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261003-000906019-a13481ef%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fsales%2F20261216-034332558-716556d0%2Freport.pdf"
           }
         ],
-        "path": "deliverables/sales/20261003-000906019-a13481ef",
-        "manifestPath": "deliverables/sales/20261003-000906019-a13481ef/manifest.json"
+        "path": "deliverables/sales/20261216-034332558-716556d0",
+        "manifestPath": "deliverables/sales/20261216-034332558-716556d0/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {
@@ -664,56 +664,56 @@
         "md": {
           "pass": true,
           "note": "3173 bytes",
-          "file": "deliverables/fin/20261003-000916757-41abecc1/report.md",
-          "sha256": "078044e01dfb2c996f7cd991280114c443b2d896e968930fe31f04717e842bea"
+          "file": "deliverables/fin/20261216-034346593-bb47f50d/report.md",
+          "sha256": "9097ce010c2770fe2954eb05658ef7bf88b2a7e2da2221026a045c6a5d29843a"
         },
         "csv": {
           "pass": true,
           "note": "4584 bytes",
-          "file": "deliverables/fin/20261003-000916757-41abecc1/data.csv",
+          "file": "deliverables/fin/20261216-034346593-bb47f50d/data.csv",
           "sha256": "3715808c76f9c06a0407f993e7acee204457718abbf5899a8c06d2208aacee6a"
         },
         "html": {
           "pass": true,
           "note": "6092 bytes",
-          "file": "deliverables/fin/20261003-000916757-41abecc1/report.html",
-          "sha256": "e16ce580e0b6b4bc306645aaf0fd39973ad8d756a937abca28cf33d5bfc1fa7a"
+          "file": "deliverables/fin/20261216-034346593-bb47f50d/report.html",
+          "sha256": "fc1dffbc574e457e072c5dbae2a98d3bcc52f5efc7ef6f9438f3a92a79e65bc9"
         },
         "xlsx": {
           "pass": true,
-          "note": "11983 bytes",
-          "file": "deliverables/fin/20261003-000916757-41abecc1/data.xlsx",
-          "sha256": "ac634a797d7e33064d759e457f1ecde396413267ccdccdb191a94f37a359015a"
+          "note": "11984 bytes",
+          "file": "deliverables/fin/20261216-034346593-bb47f50d/data.xlsx",
+          "sha256": "c09f69b2e731ebe4388190fceb6ebaad360bbf91dcc08b966d3435a123206740"
         },
         "docx": {
           "pass": true,
-          "note": "9558 bytes",
-          "file": "deliverables/fin/20261003-000916757-41abecc1/report.docx",
-          "sha256": "0259157d848f6ec3a875382e7e43876dc42791da892c7c4bdb7692a7536d0cad"
+          "note": "9556 bytes",
+          "file": "deliverables/fin/20261216-034346593-bb47f50d/report.docx",
+          "sha256": "e31859376a7132f6d293e759bbec9cb25f67f38d90de51aed5a7d74b610450f4"
         },
         "pptx": {
           "pass": true,
           "note": "11804 bytes",
-          "file": "deliverables/fin/20261003-000916757-41abecc1/deck.pptx",
+          "file": "deliverables/fin/20261216-034346593-bb47f50d/deck.pptx",
           "sha256": "d46a701f9399e5640f937fb6e2f71931f0111c5102eb6da29a4e7fe33bc1c25b"
         },
         "pdf": {
           "pass": true,
-          "note": "88454 bytes pages=1",
-          "file": "deliverables/fin/20261003-000916757-41abecc1/report.pdf",
-          "sha256": "851298375fbdac8cd2b8371e0e0d027891591bc99445afebd81c1062de573458"
+          "note": "88465 bytes pages=1",
+          "file": "deliverables/fin/20261216-034346593-bb47f50d/report.pdf",
+          "sha256": "11285317c6a63e59788549bbef0f6d0e3a7f91be4ea5d82fa4ec2935ba7d1209"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-000916757-41abecc1",
+        "runId": "20261216-034346593-bb47f50d",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-000916757-41abecc1",
+        "run_id": "20261216-034346593-bb47f50d",
         "domain": "fin",
         "label": "财务 FIN",
         "title": "预算、报销与收入核对交付包",
         "workflow_id": "fin.monthly-report@1.0.0",
-        "generated_at": "2026-10-03T00:09:16.757Z",
+        "generated_at": "2026-12-16T03:43:46.593Z",
         "formats": [
           "md",
           "csv",
@@ -740,74 +740,74 @@
             "sha256": "9f9e2df647bfc87fb7f9d28e2746bbb98428885e07abc03fd35a302dc84b4439"
           }
         ],
-        "content_digest": "078044e01dfb2c996f7cd991280114c443b2d896e968930fe31f04717e842bea",
+        "content_digest": "9097ce010c2770fe2954eb05658ef7bf88b2a7e2da2221026a045c6a5d29843a",
         "artifacts": [
           {
-            "id": "deliverables/fin/20261003-000916757-41abecc1/report.md",
+            "id": "deliverables/fin/20261216-034346593-bb47f50d/report.md",
             "format": "md",
-            "file": "deliverables/fin/20261003-000916757-41abecc1/report.md",
+            "file": "deliverables/fin/20261216-034346593-bb47f50d/report.md",
             "bytes": 3173,
-            "sha256": "078044e01dfb2c996f7cd991280114c443b2d896e968930fe31f04717e842bea",
+            "sha256": "9097ce010c2770fe2954eb05658ef7bf88b2a7e2da2221026a045c6a5d29843a",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261003-000916757-41abecc1%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261216-034346593-bb47f50d%2Freport.md"
           },
           {
-            "id": "deliverables/fin/20261003-000916757-41abecc1/data.csv",
+            "id": "deliverables/fin/20261216-034346593-bb47f50d/data.csv",
             "format": "csv",
-            "file": "deliverables/fin/20261003-000916757-41abecc1/data.csv",
+            "file": "deliverables/fin/20261216-034346593-bb47f50d/data.csv",
             "bytes": 4584,
             "sha256": "3715808c76f9c06a0407f993e7acee204457718abbf5899a8c06d2208aacee6a",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261003-000916757-41abecc1%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261216-034346593-bb47f50d%2Fdata.csv"
           },
           {
-            "id": "deliverables/fin/20261003-000916757-41abecc1/report.html",
+            "id": "deliverables/fin/20261216-034346593-bb47f50d/report.html",
             "format": "html",
-            "file": "deliverables/fin/20261003-000916757-41abecc1/report.html",
+            "file": "deliverables/fin/20261216-034346593-bb47f50d/report.html",
             "bytes": 6092,
-            "sha256": "e16ce580e0b6b4bc306645aaf0fd39973ad8d756a937abca28cf33d5bfc1fa7a",
+            "sha256": "fc1dffbc574e457e072c5dbae2a98d3bcc52f5efc7ef6f9438f3a92a79e65bc9",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261003-000916757-41abecc1%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261216-034346593-bb47f50d%2Freport.html"
           },
           {
-            "id": "deliverables/fin/20261003-000916757-41abecc1/data.xlsx",
+            "id": "deliverables/fin/20261216-034346593-bb47f50d/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/fin/20261003-000916757-41abecc1/data.xlsx",
-            "bytes": 11983,
-            "sha256": "ac634a797d7e33064d759e457f1ecde396413267ccdccdb191a94f37a359015a",
+            "file": "deliverables/fin/20261216-034346593-bb47f50d/data.xlsx",
+            "bytes": 11984,
+            "sha256": "c09f69b2e731ebe4388190fceb6ebaad360bbf91dcc08b966d3435a123206740",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261003-000916757-41abecc1%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261216-034346593-bb47f50d%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/fin/20261003-000916757-41abecc1/report.docx",
+            "id": "deliverables/fin/20261216-034346593-bb47f50d/report.docx",
             "format": "docx",
-            "file": "deliverables/fin/20261003-000916757-41abecc1/report.docx",
-            "bytes": 9558,
-            "sha256": "0259157d848f6ec3a875382e7e43876dc42791da892c7c4bdb7692a7536d0cad",
+            "file": "deliverables/fin/20261216-034346593-bb47f50d/report.docx",
+            "bytes": 9556,
+            "sha256": "e31859376a7132f6d293e759bbec9cb25f67f38d90de51aed5a7d74b610450f4",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261003-000916757-41abecc1%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261216-034346593-bb47f50d%2Freport.docx"
           },
           {
-            "id": "deliverables/fin/20261003-000916757-41abecc1/deck.pptx",
+            "id": "deliverables/fin/20261216-034346593-bb47f50d/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/fin/20261003-000916757-41abecc1/deck.pptx",
+            "file": "deliverables/fin/20261216-034346593-bb47f50d/deck.pptx",
             "bytes": 11804,
             "sha256": "d46a701f9399e5640f937fb6e2f71931f0111c5102eb6da29a4e7fe33bc1c25b",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261003-000916757-41abecc1%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261216-034346593-bb47f50d%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/fin/20261003-000916757-41abecc1/report.pdf",
+            "id": "deliverables/fin/20261216-034346593-bb47f50d/report.pdf",
             "format": "pdf",
-            "file": "deliverables/fin/20261003-000916757-41abecc1/report.pdf",
-            "bytes": 88454,
-            "sha256": "851298375fbdac8cd2b8371e0e0d027891591bc99445afebd81c1062de573458",
+            "file": "deliverables/fin/20261216-034346593-bb47f50d/report.pdf",
+            "bytes": 88465,
+            "sha256": "11285317c6a63e59788549bbef0f6d0e3a7f91be4ea5d82fa4ec2935ba7d1209",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261003-000916757-41abecc1%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ffin%2F20261216-034346593-bb47f50d%2Freport.pdf"
           }
         ],
-        "path": "deliverables/fin/20261003-000916757-41abecc1",
-        "manifestPath": "deliverables/fin/20261003-000916757-41abecc1/manifest.json"
+        "path": "deliverables/fin/20261216-034346593-bb47f50d",
+        "manifestPath": "deliverables/fin/20261216-034346593-bb47f50d/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {
@@ -824,56 +824,56 @@
         "md": {
           "pass": true,
           "note": "2005 bytes",
-          "file": "deliverables/rec/20261003-000927426-7e1e8038/report.md",
-          "sha256": "7788f3864c95615a59a0a742635ee636a88e3fdf92e53ad15c1e121a82d063af"
+          "file": "deliverables/rec/20261216-034401049-8d3c9934/report.md",
+          "sha256": "a2e061d95d20ed8d1b45a85e0be5415203a201a94277386decd115a99087eff8"
         },
         "csv": {
           "pass": true,
           "note": "578 bytes",
-          "file": "deliverables/rec/20261003-000927426-7e1e8038/data.csv",
+          "file": "deliverables/rec/20261216-034401049-8d3c9934/data.csv",
           "sha256": "d0b10343d2acec15d802e5dd9d03c0d3effef4200d7243abac75673f99347ffc"
         },
         "html": {
           "pass": true,
           "note": "4372 bytes",
-          "file": "deliverables/rec/20261003-000927426-7e1e8038/report.html",
-          "sha256": "49791a1e46004864eb423d2a2c5dac5229fd6bde10521a566e82e781a7a1af7a"
+          "file": "deliverables/rec/20261216-034401049-8d3c9934/report.html",
+          "sha256": "6ce775ee1b3292413fc1897f380d0b5f2a200cd539fd78d1cbc542cbaf6611a2"
         },
         "xlsx": {
           "pass": true,
-          "note": "11020 bytes",
-          "file": "deliverables/rec/20261003-000927426-7e1e8038/data.xlsx",
-          "sha256": "943f2a3d97fbcf4d966a77c475099c8dab8fd08e01af80c6a2f2f31772fd75ff"
+          "note": "11021 bytes",
+          "file": "deliverables/rec/20261216-034401049-8d3c9934/data.xlsx",
+          "sha256": "e825b8711af8d2cc63724c643732dd7ad9cccb1b7e3adf3dd1cbccb3b61f7bd7"
         },
         "docx": {
           "pass": true,
-          "note": "8984 bytes",
-          "file": "deliverables/rec/20261003-000927426-7e1e8038/report.docx",
-          "sha256": "1111c9ba6f82668f40d16a6707c6008b5d933d162914f0001d4a06d2984c6ac6"
+          "note": "8983 bytes",
+          "file": "deliverables/rec/20261216-034401049-8d3c9934/report.docx",
+          "sha256": "9c571b1ecaf633a1e687edb60db602f01245a1b4bc5964c9a8838a990b712f8b"
         },
         "pptx": {
           "pass": true,
           "note": "11814 bytes",
-          "file": "deliverables/rec/20261003-000927426-7e1e8038/deck.pptx",
+          "file": "deliverables/rec/20261216-034401049-8d3c9934/deck.pptx",
           "sha256": "a5ed9fb6812756fcd767c62d269ee376300156edb57669ac9679885515634777"
         },
         "pdf": {
           "pass": true,
-          "note": "78196 bytes pages=1",
-          "file": "deliverables/rec/20261003-000927426-7e1e8038/report.pdf",
-          "sha256": "60c2e828c279a87f27750542bf3152589d51b1a44b23312f5b9c25a1aeba4645"
+          "note": "78090 bytes pages=1",
+          "file": "deliverables/rec/20261216-034401049-8d3c9934/report.pdf",
+          "sha256": "43b3a3d22c8f0f01df126ec48afca2f4ed761487fea4a13f1c9665d2e8dd0102"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-000927426-7e1e8038",
+        "runId": "20261216-034401049-8d3c9934",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-000927426-7e1e8038",
+        "run_id": "20261216-034401049-8d3c9934",
         "domain": "rec",
         "label": "招聘 REC",
         "title": "招聘漏斗与面试运营交付包",
         "workflow_id": "rec.funnel-weekly@1.0.0",
-        "generated_at": "2026-10-03T00:09:27.426Z",
+        "generated_at": "2026-12-16T03:44:01.049Z",
         "formats": [
           "md",
           "csv",
@@ -900,74 +900,74 @@
             "sha256": "4f9ea13cfe16aa20b60bc74ea41807e0d2be76079f4780ae1a2d29dba746b4b0"
           }
         ],
-        "content_digest": "7788f3864c95615a59a0a742635ee636a88e3fdf92e53ad15c1e121a82d063af",
+        "content_digest": "a2e061d95d20ed8d1b45a85e0be5415203a201a94277386decd115a99087eff8",
         "artifacts": [
           {
-            "id": "deliverables/rec/20261003-000927426-7e1e8038/report.md",
+            "id": "deliverables/rec/20261216-034401049-8d3c9934/report.md",
             "format": "md",
-            "file": "deliverables/rec/20261003-000927426-7e1e8038/report.md",
+            "file": "deliverables/rec/20261216-034401049-8d3c9934/report.md",
             "bytes": 2005,
-            "sha256": "7788f3864c95615a59a0a742635ee636a88e3fdf92e53ad15c1e121a82d063af",
+            "sha256": "a2e061d95d20ed8d1b45a85e0be5415203a201a94277386decd115a99087eff8",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261003-000927426-7e1e8038%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261216-034401049-8d3c9934%2Freport.md"
           },
           {
-            "id": "deliverables/rec/20261003-000927426-7e1e8038/data.csv",
+            "id": "deliverables/rec/20261216-034401049-8d3c9934/data.csv",
             "format": "csv",
-            "file": "deliverables/rec/20261003-000927426-7e1e8038/data.csv",
+            "file": "deliverables/rec/20261216-034401049-8d3c9934/data.csv",
             "bytes": 578,
             "sha256": "d0b10343d2acec15d802e5dd9d03c0d3effef4200d7243abac75673f99347ffc",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261003-000927426-7e1e8038%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261216-034401049-8d3c9934%2Fdata.csv"
           },
           {
-            "id": "deliverables/rec/20261003-000927426-7e1e8038/report.html",
+            "id": "deliverables/rec/20261216-034401049-8d3c9934/report.html",
             "format": "html",
-            "file": "deliverables/rec/20261003-000927426-7e1e8038/report.html",
+            "file": "deliverables/rec/20261216-034401049-8d3c9934/report.html",
             "bytes": 4372,
-            "sha256": "49791a1e46004864eb423d2a2c5dac5229fd6bde10521a566e82e781a7a1af7a",
+            "sha256": "6ce775ee1b3292413fc1897f380d0b5f2a200cd539fd78d1cbc542cbaf6611a2",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261003-000927426-7e1e8038%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261216-034401049-8d3c9934%2Freport.html"
           },
           {
-            "id": "deliverables/rec/20261003-000927426-7e1e8038/data.xlsx",
+            "id": "deliverables/rec/20261216-034401049-8d3c9934/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/rec/20261003-000927426-7e1e8038/data.xlsx",
-            "bytes": 11020,
-            "sha256": "943f2a3d97fbcf4d966a77c475099c8dab8fd08e01af80c6a2f2f31772fd75ff",
+            "file": "deliverables/rec/20261216-034401049-8d3c9934/data.xlsx",
+            "bytes": 11021,
+            "sha256": "e825b8711af8d2cc63724c643732dd7ad9cccb1b7e3adf3dd1cbccb3b61f7bd7",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261003-000927426-7e1e8038%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261216-034401049-8d3c9934%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/rec/20261003-000927426-7e1e8038/report.docx",
+            "id": "deliverables/rec/20261216-034401049-8d3c9934/report.docx",
             "format": "docx",
-            "file": "deliverables/rec/20261003-000927426-7e1e8038/report.docx",
-            "bytes": 8984,
-            "sha256": "1111c9ba6f82668f40d16a6707c6008b5d933d162914f0001d4a06d2984c6ac6",
+            "file": "deliverables/rec/20261216-034401049-8d3c9934/report.docx",
+            "bytes": 8983,
+            "sha256": "9c571b1ecaf633a1e687edb60db602f01245a1b4bc5964c9a8838a990b712f8b",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261003-000927426-7e1e8038%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261216-034401049-8d3c9934%2Freport.docx"
           },
           {
-            "id": "deliverables/rec/20261003-000927426-7e1e8038/deck.pptx",
+            "id": "deliverables/rec/20261216-034401049-8d3c9934/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/rec/20261003-000927426-7e1e8038/deck.pptx",
+            "file": "deliverables/rec/20261216-034401049-8d3c9934/deck.pptx",
             "bytes": 11814,
             "sha256": "a5ed9fb6812756fcd767c62d269ee376300156edb57669ac9679885515634777",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261003-000927426-7e1e8038%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261216-034401049-8d3c9934%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/rec/20261003-000927426-7e1e8038/report.pdf",
+            "id": "deliverables/rec/20261216-034401049-8d3c9934/report.pdf",
             "format": "pdf",
-            "file": "deliverables/rec/20261003-000927426-7e1e8038/report.pdf",
-            "bytes": 78196,
-            "sha256": "60c2e828c279a87f27750542bf3152589d51b1a44b23312f5b9c25a1aeba4645",
+            "file": "deliverables/rec/20261216-034401049-8d3c9934/report.pdf",
+            "bytes": 78090,
+            "sha256": "43b3a3d22c8f0f01df126ec48afca2f4ed761487fea4a13f1c9665d2e8dd0102",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261003-000927426-7e1e8038%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Frec%2F20261216-034401049-8d3c9934%2Freport.pdf"
           }
         ],
-        "path": "deliverables/rec/20261003-000927426-7e1e8038",
-        "manifestPath": "deliverables/rec/20261003-000927426-7e1e8038/manifest.json"
+        "path": "deliverables/rec/20261216-034401049-8d3c9934",
+        "manifestPath": "deliverables/rec/20261216-034401049-8d3c9934/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {
@@ -984,56 +984,56 @@
         "md": {
           "pass": true,
           "note": "2984 bytes",
-          "file": "deliverables/trn/20261003-000938301-938df76c/report.md",
-          "sha256": "63f36198c4b728d2fe17043a0e1013a279792605eed162779689513cdac95f69"
+          "file": "deliverables/trn/20261216-034415884-d3d558ab/report.md",
+          "sha256": "61487dd84447a5e4952add901cc7fde7121f76ab4a247aeee44cb67b060e7fbf"
         },
         "csv": {
           "pass": true,
           "note": "2688 bytes",
-          "file": "deliverables/trn/20261003-000938301-938df76c/data.csv",
+          "file": "deliverables/trn/20261216-034415884-d3d558ab/data.csv",
           "sha256": "c2ffe15ced4eb0d281b7e6f95917550e5ad6e11f31b73d9a01ecbd4225d1980b"
         },
         "html": {
           "pass": true,
           "note": "6023 bytes",
-          "file": "deliverables/trn/20261003-000938301-938df76c/report.html",
-          "sha256": "2fe4bb15f7912cbde6f295324ccc2f3b7128e046016474b485c3293123b9c3e5"
+          "file": "deliverables/trn/20261216-034415884-d3d558ab/report.html",
+          "sha256": "1216804b1ed369fcdac440c18f8d0dde0261e64829a0e99cf956f625e21ad887"
         },
         "xlsx": {
           "pass": true,
-          "note": "11963 bytes",
-          "file": "deliverables/trn/20261003-000938301-938df76c/data.xlsx",
-          "sha256": "61f5bd54814a8ecd0af2fdd8a45c686692d1bd3e1bfd1ba03def12c39e929fa7"
+          "note": "11964 bytes",
+          "file": "deliverables/trn/20261216-034415884-d3d558ab/data.xlsx",
+          "sha256": "4cf29b99eb6f52a991eb86fd92a80c5a01711b9d3eed4a733eecec98d631ad9e"
         },
         "docx": {
           "pass": true,
-          "note": "9703 bytes",
-          "file": "deliverables/trn/20261003-000938301-938df76c/report.docx",
-          "sha256": "4f9e1d42eac77dbfdf74f8f0a367eff78764746d8dfb3aa7837ba492ef044317"
+          "note": "9706 bytes",
+          "file": "deliverables/trn/20261216-034415884-d3d558ab/report.docx",
+          "sha256": "931b005122d881193549f694a2d6cb93d60d58e4b2738f777ed4077541a9357a"
         },
         "pptx": {
           "pass": true,
           "note": "11822 bytes",
-          "file": "deliverables/trn/20261003-000938301-938df76c/deck.pptx",
+          "file": "deliverables/trn/20261216-034415884-d3d558ab/deck.pptx",
           "sha256": "08b64864e0ea0ebdc8b2dd51757f177dc0530b9c77bfa4c9a57ce703a61f448c"
         },
         "pdf": {
           "pass": true,
-          "note": "88230 bytes pages=1",
-          "file": "deliverables/trn/20261003-000938301-938df76c/report.pdf",
-          "sha256": "880ce63bea6f44c21eed7540f31de8533a0171031d69e01ecb349ca049f83b32"
+          "note": "88238 bytes pages=1",
+          "file": "deliverables/trn/20261216-034415884-d3d558ab/report.pdf",
+          "sha256": "8f915fe097a311ed5a9321ac1b7a35765e3eeea56bb4712b7cb41a891049614f"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-000938301-938df76c",
+        "runId": "20261216-034415884-d3d558ab",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-000938301-938df76c",
+        "run_id": "20261216-034415884-d3d558ab",
         "domain": "trn",
         "label": "培训 TRN",
         "title": "培训计划与证书到期交付包",
         "workflow_id": "trn.hours-report@1.0.0",
-        "generated_at": "2026-10-03T00:09:38.301Z",
+        "generated_at": "2026-12-16T03:44:15.884Z",
         "formats": [
           "md",
           "csv",
@@ -1060,74 +1060,74 @@
             "sha256": "7b5f5f01cfe6a47bde3c7136981cc754875c9330d1e9d18998aa03607b1c474b"
           }
         ],
-        "content_digest": "63f36198c4b728d2fe17043a0e1013a279792605eed162779689513cdac95f69",
+        "content_digest": "61487dd84447a5e4952add901cc7fde7121f76ab4a247aeee44cb67b060e7fbf",
         "artifacts": [
           {
-            "id": "deliverables/trn/20261003-000938301-938df76c/report.md",
+            "id": "deliverables/trn/20261216-034415884-d3d558ab/report.md",
             "format": "md",
-            "file": "deliverables/trn/20261003-000938301-938df76c/report.md",
+            "file": "deliverables/trn/20261216-034415884-d3d558ab/report.md",
             "bytes": 2984,
-            "sha256": "63f36198c4b728d2fe17043a0e1013a279792605eed162779689513cdac95f69",
+            "sha256": "61487dd84447a5e4952add901cc7fde7121f76ab4a247aeee44cb67b060e7fbf",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261003-000938301-938df76c%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261216-034415884-d3d558ab%2Freport.md"
           },
           {
-            "id": "deliverables/trn/20261003-000938301-938df76c/data.csv",
+            "id": "deliverables/trn/20261216-034415884-d3d558ab/data.csv",
             "format": "csv",
-            "file": "deliverables/trn/20261003-000938301-938df76c/data.csv",
+            "file": "deliverables/trn/20261216-034415884-d3d558ab/data.csv",
             "bytes": 2688,
             "sha256": "c2ffe15ced4eb0d281b7e6f95917550e5ad6e11f31b73d9a01ecbd4225d1980b",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261003-000938301-938df76c%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261216-034415884-d3d558ab%2Fdata.csv"
           },
           {
-            "id": "deliverables/trn/20261003-000938301-938df76c/report.html",
+            "id": "deliverables/trn/20261216-034415884-d3d558ab/report.html",
             "format": "html",
-            "file": "deliverables/trn/20261003-000938301-938df76c/report.html",
+            "file": "deliverables/trn/20261216-034415884-d3d558ab/report.html",
             "bytes": 6023,
-            "sha256": "2fe4bb15f7912cbde6f295324ccc2f3b7128e046016474b485c3293123b9c3e5",
+            "sha256": "1216804b1ed369fcdac440c18f8d0dde0261e64829a0e99cf956f625e21ad887",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261003-000938301-938df76c%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261216-034415884-d3d558ab%2Freport.html"
           },
           {
-            "id": "deliverables/trn/20261003-000938301-938df76c/data.xlsx",
+            "id": "deliverables/trn/20261216-034415884-d3d558ab/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/trn/20261003-000938301-938df76c/data.xlsx",
-            "bytes": 11963,
-            "sha256": "61f5bd54814a8ecd0af2fdd8a45c686692d1bd3e1bfd1ba03def12c39e929fa7",
+            "file": "deliverables/trn/20261216-034415884-d3d558ab/data.xlsx",
+            "bytes": 11964,
+            "sha256": "4cf29b99eb6f52a991eb86fd92a80c5a01711b9d3eed4a733eecec98d631ad9e",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261003-000938301-938df76c%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261216-034415884-d3d558ab%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/trn/20261003-000938301-938df76c/report.docx",
+            "id": "deliverables/trn/20261216-034415884-d3d558ab/report.docx",
             "format": "docx",
-            "file": "deliverables/trn/20261003-000938301-938df76c/report.docx",
-            "bytes": 9703,
-            "sha256": "4f9e1d42eac77dbfdf74f8f0a367eff78764746d8dfb3aa7837ba492ef044317",
+            "file": "deliverables/trn/20261216-034415884-d3d558ab/report.docx",
+            "bytes": 9706,
+            "sha256": "931b005122d881193549f694a2d6cb93d60d58e4b2738f777ed4077541a9357a",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261003-000938301-938df76c%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261216-034415884-d3d558ab%2Freport.docx"
           },
           {
-            "id": "deliverables/trn/20261003-000938301-938df76c/deck.pptx",
+            "id": "deliverables/trn/20261216-034415884-d3d558ab/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/trn/20261003-000938301-938df76c/deck.pptx",
+            "file": "deliverables/trn/20261216-034415884-d3d558ab/deck.pptx",
             "bytes": 11822,
             "sha256": "08b64864e0ea0ebdc8b2dd51757f177dc0530b9c77bfa4c9a57ce703a61f448c",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261003-000938301-938df76c%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261216-034415884-d3d558ab%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/trn/20261003-000938301-938df76c/report.pdf",
+            "id": "deliverables/trn/20261216-034415884-d3d558ab/report.pdf",
             "format": "pdf",
-            "file": "deliverables/trn/20261003-000938301-938df76c/report.pdf",
-            "bytes": 88230,
-            "sha256": "880ce63bea6f44c21eed7540f31de8533a0171031d69e01ecb349ca049f83b32",
+            "file": "deliverables/trn/20261216-034415884-d3d558ab/report.pdf",
+            "bytes": 88238,
+            "sha256": "8f915fe097a311ed5a9321ac1b7a35765e3eeea56bb4712b7cb41a891049614f",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261003-000938301-938df76c%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Ftrn%2F20261216-034415884-d3d558ab%2Freport.pdf"
           }
         ],
-        "path": "deliverables/trn/20261003-000938301-938df76c",
-        "manifestPath": "deliverables/trn/20261003-000938301-938df76c/manifest.json"
+        "path": "deliverables/trn/20261216-034415884-d3d558ab",
+        "manifestPath": "deliverables/trn/20261216-034415884-d3d558ab/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {
@@ -1144,56 +1144,56 @@
         "md": {
           "pass": true,
           "note": "2657 bytes",
-          "file": "deliverables/prf/20261003-000949027-264c6ed7/report.md",
-          "sha256": "0a20a2f41a05a146cf4a1e4a6f6bffdd40f89ae633c2eb522c0d9b76dd86a400"
+          "file": "deliverables/prf/20261216-034435662-af20bc6b/report.md",
+          "sha256": "38179eb21f328d862a025f4778ca4f8e8565c64ba8c3a337a2f6692d56c95681"
         },
         "csv": {
           "pass": true,
           "note": "1735 bytes",
-          "file": "deliverables/prf/20261003-000949027-264c6ed7/data.csv",
+          "file": "deliverables/prf/20261216-034435662-af20bc6b/data.csv",
           "sha256": "8a831bbda594d5e2c4ff7df4ea3a46b154f3b6ef41a86b599874ca9f4460cf5e"
         },
         "html": {
           "pass": true,
           "note": "5407 bytes",
-          "file": "deliverables/prf/20261003-000949027-264c6ed7/report.html",
-          "sha256": "6dd9d7d6f649dd4cff0e5619ccb5e7f725520753ce1437001dab616ac5aed48c"
+          "file": "deliverables/prf/20261216-034435662-af20bc6b/report.html",
+          "sha256": "29683c627116e48ceb80dac198fcf91f20f324d2b412b72d4c03fcdbcd33105f"
         },
         "xlsx": {
           "pass": true,
-          "note": "10739 bytes",
-          "file": "deliverables/prf/20261003-000949027-264c6ed7/data.xlsx",
-          "sha256": "e224a70b33c1bd1e589d53f4cb4688c2116ddb2e89458350506bab17d01c22e4"
+          "note": "10740 bytes",
+          "file": "deliverables/prf/20261216-034435662-af20bc6b/data.xlsx",
+          "sha256": "844e5b4ae72118a8b63ebee30f3951b6c3d02e46a11625cdc74c3fbb5cd59505"
         },
         "docx": {
           "pass": true,
-          "note": "9314 bytes",
-          "file": "deliverables/prf/20261003-000949027-264c6ed7/report.docx",
-          "sha256": "c729702c44bd923922b2f28d9a60a8b14bb9a3bdfffea61a798881441afe7756"
+          "note": "9316 bytes",
+          "file": "deliverables/prf/20261216-034435662-af20bc6b/report.docx",
+          "sha256": "554f2d0d04ab249c06c1395cf34969046049828074aa02dcab7d2e592002e3d1"
         },
         "pptx": {
           "pass": true,
           "note": "11758 bytes",
-          "file": "deliverables/prf/20261003-000949027-264c6ed7/deck.pptx",
+          "file": "deliverables/prf/20261216-034435662-af20bc6b/deck.pptx",
           "sha256": "89c87ced3521ba47e80cd70a9bfcda329480735c414788a9d688e55bd7e13ab8"
         },
         "pdf": {
           "pass": true,
-          "note": "84373 bytes pages=1",
-          "file": "deliverables/prf/20261003-000949027-264c6ed7/report.pdf",
-          "sha256": "3bd7e73ae7d21e58ee5f9d2a61df76832db23baf627e79a796f8c6b54b75321a"
+          "note": "84367 bytes pages=1",
+          "file": "deliverables/prf/20261216-034435662-af20bc6b/report.pdf",
+          "sha256": "35b25f9abe6fb7fb3ca422d249731decf60480e0f7f438760e6649f53a7df4da"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-000949027-264c6ed7",
+        "runId": "20261216-034435662-af20bc6b",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-000949027-264c6ed7",
+        "run_id": "20261216-034435662-af20bc6b",
         "domain": "prf",
         "label": "绩效 PRF",
         "title": "绩效目标与校准交付包",
         "workflow_id": "prf.cascade-report@1.0.0",
-        "generated_at": "2026-10-03T00:09:49.027Z",
+        "generated_at": "2026-12-16T03:44:35.662Z",
         "formats": [
           "md",
           "csv",
@@ -1220,74 +1220,74 @@
             "sha256": "ae064df792689c8db989120a682fc6515dfb70dd640745cd0883bb6e327d2271"
           }
         ],
-        "content_digest": "0a20a2f41a05a146cf4a1e4a6f6bffdd40f89ae633c2eb522c0d9b76dd86a400",
+        "content_digest": "38179eb21f328d862a025f4778ca4f8e8565c64ba8c3a337a2f6692d56c95681",
         "artifacts": [
           {
-            "id": "deliverables/prf/20261003-000949027-264c6ed7/report.md",
+            "id": "deliverables/prf/20261216-034435662-af20bc6b/report.md",
             "format": "md",
-            "file": "deliverables/prf/20261003-000949027-264c6ed7/report.md",
+            "file": "deliverables/prf/20261216-034435662-af20bc6b/report.md",
             "bytes": 2657,
-            "sha256": "0a20a2f41a05a146cf4a1e4a6f6bffdd40f89ae633c2eb522c0d9b76dd86a400",
+            "sha256": "38179eb21f328d862a025f4778ca4f8e8565c64ba8c3a337a2f6692d56c95681",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261003-000949027-264c6ed7%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261216-034435662-af20bc6b%2Freport.md"
           },
           {
-            "id": "deliverables/prf/20261003-000949027-264c6ed7/data.csv",
+            "id": "deliverables/prf/20261216-034435662-af20bc6b/data.csv",
             "format": "csv",
-            "file": "deliverables/prf/20261003-000949027-264c6ed7/data.csv",
+            "file": "deliverables/prf/20261216-034435662-af20bc6b/data.csv",
             "bytes": 1735,
             "sha256": "8a831bbda594d5e2c4ff7df4ea3a46b154f3b6ef41a86b599874ca9f4460cf5e",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261003-000949027-264c6ed7%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261216-034435662-af20bc6b%2Fdata.csv"
           },
           {
-            "id": "deliverables/prf/20261003-000949027-264c6ed7/report.html",
+            "id": "deliverables/prf/20261216-034435662-af20bc6b/report.html",
             "format": "html",
-            "file": "deliverables/prf/20261003-000949027-264c6ed7/report.html",
+            "file": "deliverables/prf/20261216-034435662-af20bc6b/report.html",
             "bytes": 5407,
-            "sha256": "6dd9d7d6f649dd4cff0e5619ccb5e7f725520753ce1437001dab616ac5aed48c",
+            "sha256": "29683c627116e48ceb80dac198fcf91f20f324d2b412b72d4c03fcdbcd33105f",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261003-000949027-264c6ed7%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261216-034435662-af20bc6b%2Freport.html"
           },
           {
-            "id": "deliverables/prf/20261003-000949027-264c6ed7/data.xlsx",
+            "id": "deliverables/prf/20261216-034435662-af20bc6b/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/prf/20261003-000949027-264c6ed7/data.xlsx",
-            "bytes": 10739,
-            "sha256": "e224a70b33c1bd1e589d53f4cb4688c2116ddb2e89458350506bab17d01c22e4",
+            "file": "deliverables/prf/20261216-034435662-af20bc6b/data.xlsx",
+            "bytes": 10740,
+            "sha256": "844e5b4ae72118a8b63ebee30f3951b6c3d02e46a11625cdc74c3fbb5cd59505",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261003-000949027-264c6ed7%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261216-034435662-af20bc6b%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/prf/20261003-000949027-264c6ed7/report.docx",
+            "id": "deliverables/prf/20261216-034435662-af20bc6b/report.docx",
             "format": "docx",
-            "file": "deliverables/prf/20261003-000949027-264c6ed7/report.docx",
-            "bytes": 9314,
-            "sha256": "c729702c44bd923922b2f28d9a60a8b14bb9a3bdfffea61a798881441afe7756",
+            "file": "deliverables/prf/20261216-034435662-af20bc6b/report.docx",
+            "bytes": 9316,
+            "sha256": "554f2d0d04ab249c06c1395cf34969046049828074aa02dcab7d2e592002e3d1",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261003-000949027-264c6ed7%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261216-034435662-af20bc6b%2Freport.docx"
           },
           {
-            "id": "deliverables/prf/20261003-000949027-264c6ed7/deck.pptx",
+            "id": "deliverables/prf/20261216-034435662-af20bc6b/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/prf/20261003-000949027-264c6ed7/deck.pptx",
+            "file": "deliverables/prf/20261216-034435662-af20bc6b/deck.pptx",
             "bytes": 11758,
             "sha256": "89c87ced3521ba47e80cd70a9bfcda329480735c414788a9d688e55bd7e13ab8",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261003-000949027-264c6ed7%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261216-034435662-af20bc6b%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/prf/20261003-000949027-264c6ed7/report.pdf",
+            "id": "deliverables/prf/20261216-034435662-af20bc6b/report.pdf",
             "format": "pdf",
-            "file": "deliverables/prf/20261003-000949027-264c6ed7/report.pdf",
-            "bytes": 84373,
-            "sha256": "3bd7e73ae7d21e58ee5f9d2a61df76832db23baf627e79a796f8c6b54b75321a",
+            "file": "deliverables/prf/20261216-034435662-af20bc6b/report.pdf",
+            "bytes": 84367,
+            "sha256": "35b25f9abe6fb7fb3ca422d249731decf60480e0f7f438760e6649f53a7df4da",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261003-000949027-264c6ed7%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fprf%2F20261216-034435662-af20bc6b%2Freport.pdf"
           }
         ],
-        "path": "deliverables/prf/20261003-000949027-264c6ed7",
-        "manifestPath": "deliverables/prf/20261003-000949027-264c6ed7/manifest.json"
+        "path": "deliverables/prf/20261216-034435662-af20bc6b",
+        "manifestPath": "deliverables/prf/20261216-034435662-af20bc6b/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {
@@ -1304,56 +1304,56 @@
         "md": {
           "pass": true,
           "note": "1948 bytes",
-          "file": "deliverables/comp/20261003-000959705-6425b7b8/report.md",
-          "sha256": "dc8f56e74adc62137c55f92edc8bdf6644857d015c7417a8666bd8ba7e992c20"
+          "file": "deliverables/comp/20261216-034449489-abaf36c1/report.md",
+          "sha256": "ec0bb7dfe888c6bc4762b67fcf57f530810afc144b3891511cab831f99cf6185"
         },
         "csv": {
           "pass": true,
           "note": "424 bytes",
-          "file": "deliverables/comp/20261003-000959705-6425b7b8/data.csv",
+          "file": "deliverables/comp/20261216-034449489-abaf36c1/data.csv",
           "sha256": "fd81c71f1f91b9550c71a07e02d35e55b1a899d51e65dd5e0b4e65d82abe18ac"
         },
         "html": {
           "pass": true,
           "note": "4371 bytes",
-          "file": "deliverables/comp/20261003-000959705-6425b7b8/report.html",
-          "sha256": "3fca397ad0e15a5e32be096a4ae137bb86714695c7c1307dc50adda62ed00952"
+          "file": "deliverables/comp/20261216-034449489-abaf36c1/report.html",
+          "sha256": "0999d8fb44f3d43b17427696b53508ec1d185957e3a97343f4d9b9480df11bff"
         },
         "xlsx": {
           "pass": true,
-          "note": "10589 bytes",
-          "file": "deliverables/comp/20261003-000959705-6425b7b8/data.xlsx",
-          "sha256": "ed2fce2b01bad5bc06f02d978e0094173caaedbe25140b9364b017921d880051"
+          "note": "10590 bytes",
+          "file": "deliverables/comp/20261216-034449489-abaf36c1/data.xlsx",
+          "sha256": "912ca0955708acd5d8c6eabe531f061be16b4800055117d3e37dd40555a98b39"
         },
         "docx": {
           "pass": true,
-          "note": "8997 bytes",
-          "file": "deliverables/comp/20261003-000959705-6425b7b8/report.docx",
-          "sha256": "86ce8af2824c8c22b64eafb308d859425d7aa107e42b70a5ecd79c5df73e3eeb"
+          "note": "8998 bytes",
+          "file": "deliverables/comp/20261216-034449489-abaf36c1/report.docx",
+          "sha256": "01eb45ad52dcd8239dac4497c580464b93dfae809f882fb248f85ea9fef5ed4c"
         },
         "pptx": {
           "pass": true,
           "note": "11825 bytes",
-          "file": "deliverables/comp/20261003-000959705-6425b7b8/deck.pptx",
+          "file": "deliverables/comp/20261216-034449489-abaf36c1/deck.pptx",
           "sha256": "c4401abd82d3aa037b20418a7e367aea8f2c2d63cc895767e2af5362aae4af4a"
         },
         "pdf": {
           "pass": true,
-          "note": "75546 bytes pages=1",
-          "file": "deliverables/comp/20261003-000959705-6425b7b8/report.pdf",
-          "sha256": "4128217b20d75b3da7637d03a8c65256f6fdede9f69c905b561b0bd58cd53e3b"
+          "note": "75547 bytes pages=1",
+          "file": "deliverables/comp/20261216-034449489-abaf36c1/report.pdf",
+          "sha256": "5b745001baa35244e767ef83d33db955bc3e70d1ed60f73f81757e247cad5135"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-000959705-6425b7b8",
+        "runId": "20261216-034449489-abaf36c1",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-000959705-6425b7b8",
+        "run_id": "20261216-034449489-abaf36c1",
         "domain": "comp",
         "label": "薪酬 COMP",
         "title": "薪酬带宽与调薪审批交付包",
         "workflow_id": "comp.band-report@1.0.0",
-        "generated_at": "2026-10-03T00:09:59.705Z",
+        "generated_at": "2026-12-16T03:44:49.489Z",
         "formats": [
           "md",
           "csv",
@@ -1380,74 +1380,74 @@
             "sha256": "df0bad242dbb412aba94860bc1d4365f70b844cd148d6c75d034f12ef2b58a00"
           }
         ],
-        "content_digest": "dc8f56e74adc62137c55f92edc8bdf6644857d015c7417a8666bd8ba7e992c20",
+        "content_digest": "ec0bb7dfe888c6bc4762b67fcf57f530810afc144b3891511cab831f99cf6185",
         "artifacts": [
           {
-            "id": "deliverables/comp/20261003-000959705-6425b7b8/report.md",
+            "id": "deliverables/comp/20261216-034449489-abaf36c1/report.md",
             "format": "md",
-            "file": "deliverables/comp/20261003-000959705-6425b7b8/report.md",
+            "file": "deliverables/comp/20261216-034449489-abaf36c1/report.md",
             "bytes": 1948,
-            "sha256": "dc8f56e74adc62137c55f92edc8bdf6644857d015c7417a8666bd8ba7e992c20",
+            "sha256": "ec0bb7dfe888c6bc4762b67fcf57f530810afc144b3891511cab831f99cf6185",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261003-000959705-6425b7b8%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261216-034449489-abaf36c1%2Freport.md"
           },
           {
-            "id": "deliverables/comp/20261003-000959705-6425b7b8/data.csv",
+            "id": "deliverables/comp/20261216-034449489-abaf36c1/data.csv",
             "format": "csv",
-            "file": "deliverables/comp/20261003-000959705-6425b7b8/data.csv",
+            "file": "deliverables/comp/20261216-034449489-abaf36c1/data.csv",
             "bytes": 424,
             "sha256": "fd81c71f1f91b9550c71a07e02d35e55b1a899d51e65dd5e0b4e65d82abe18ac",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261003-000959705-6425b7b8%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261216-034449489-abaf36c1%2Fdata.csv"
           },
           {
-            "id": "deliverables/comp/20261003-000959705-6425b7b8/report.html",
+            "id": "deliverables/comp/20261216-034449489-abaf36c1/report.html",
             "format": "html",
-            "file": "deliverables/comp/20261003-000959705-6425b7b8/report.html",
+            "file": "deliverables/comp/20261216-034449489-abaf36c1/report.html",
             "bytes": 4371,
-            "sha256": "3fca397ad0e15a5e32be096a4ae137bb86714695c7c1307dc50adda62ed00952",
+            "sha256": "0999d8fb44f3d43b17427696b53508ec1d185957e3a97343f4d9b9480df11bff",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261003-000959705-6425b7b8%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261216-034449489-abaf36c1%2Freport.html"
           },
           {
-            "id": "deliverables/comp/20261003-000959705-6425b7b8/data.xlsx",
+            "id": "deliverables/comp/20261216-034449489-abaf36c1/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/comp/20261003-000959705-6425b7b8/data.xlsx",
-            "bytes": 10589,
-            "sha256": "ed2fce2b01bad5bc06f02d978e0094173caaedbe25140b9364b017921d880051",
+            "file": "deliverables/comp/20261216-034449489-abaf36c1/data.xlsx",
+            "bytes": 10590,
+            "sha256": "912ca0955708acd5d8c6eabe531f061be16b4800055117d3e37dd40555a98b39",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261003-000959705-6425b7b8%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261216-034449489-abaf36c1%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/comp/20261003-000959705-6425b7b8/report.docx",
+            "id": "deliverables/comp/20261216-034449489-abaf36c1/report.docx",
             "format": "docx",
-            "file": "deliverables/comp/20261003-000959705-6425b7b8/report.docx",
-            "bytes": 8997,
-            "sha256": "86ce8af2824c8c22b64eafb308d859425d7aa107e42b70a5ecd79c5df73e3eeb",
+            "file": "deliverables/comp/20261216-034449489-abaf36c1/report.docx",
+            "bytes": 8998,
+            "sha256": "01eb45ad52dcd8239dac4497c580464b93dfae809f882fb248f85ea9fef5ed4c",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261003-000959705-6425b7b8%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261216-034449489-abaf36c1%2Freport.docx"
           },
           {
-            "id": "deliverables/comp/20261003-000959705-6425b7b8/deck.pptx",
+            "id": "deliverables/comp/20261216-034449489-abaf36c1/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/comp/20261003-000959705-6425b7b8/deck.pptx",
+            "file": "deliverables/comp/20261216-034449489-abaf36c1/deck.pptx",
             "bytes": 11825,
             "sha256": "c4401abd82d3aa037b20418a7e367aea8f2c2d63cc895767e2af5362aae4af4a",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261003-000959705-6425b7b8%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261216-034449489-abaf36c1%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/comp/20261003-000959705-6425b7b8/report.pdf",
+            "id": "deliverables/comp/20261216-034449489-abaf36c1/report.pdf",
             "format": "pdf",
-            "file": "deliverables/comp/20261003-000959705-6425b7b8/report.pdf",
-            "bytes": 75546,
-            "sha256": "4128217b20d75b3da7637d03a8c65256f6fdede9f69c905b561b0bd58cd53e3b",
+            "file": "deliverables/comp/20261216-034449489-abaf36c1/report.pdf",
+            "bytes": 75547,
+            "sha256": "5b745001baa35244e767ef83d33db955bc3e70d1ed60f73f81757e247cad5135",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261003-000959705-6425b7b8%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcomp%2F20261216-034449489-abaf36c1%2Freport.pdf"
           }
         ],
-        "path": "deliverables/comp/20261003-000959705-6425b7b8",
-        "manifestPath": "deliverables/comp/20261003-000959705-6425b7b8/manifest.json"
+        "path": "deliverables/comp/20261216-034449489-abaf36c1",
+        "manifestPath": "deliverables/comp/20261216-034449489-abaf36c1/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {
@@ -1464,56 +1464,56 @@
         "md": {
           "pass": true,
           "note": "3696 bytes",
-          "file": "deliverables/ben/20261003-001010439-b153d076/report.md",
-          "sha256": "ab181faefe3045238fe72655afcc56f46b905ad3802b96cf5fa89d28037a2497"
+          "file": "deliverables/ben/20261216-034503222-8c95b746/report.md",
+          "sha256": "80467581f69c17f1ca2a6f6a16926963283860693fc0f7e443e5172b8edc94ec"
         },
         "csv": {
           "pass": true,
           "note": "2524 bytes",
-          "file": "deliverables/ben/20261003-001010439-b153d076/data.csv",
+          "file": "deliverables/ben/20261216-034503222-8c95b746/data.csv",
           "sha256": "8b0d8d8779961b416e0dfffa44e6296367b6d3560adaabc507ce4c58072c19eb"
         },
         "html": {
           "pass": true,
           "note": "6892 bytes",
-          "file": "deliverables/ben/20261003-001010439-b153d076/report.html",
-          "sha256": "d10751fac36ec280a5c0d2267ac408014333d5eabe3d033f172b058c4d654f92"
+          "file": "deliverables/ben/20261216-034503222-8c95b746/report.html",
+          "sha256": "38833a90ceb25d17e0b46875e55cd9851fa68d5c67ca3c6a882343d00264fe92"
         },
         "xlsx": {
           "pass": true,
-          "note": "11655 bytes",
-          "file": "deliverables/ben/20261003-001010439-b153d076/data.xlsx",
-          "sha256": "f7a4fabcf468f1b5da5dc46e0c1693eb0e277c8ed9403b2d3ca5adcb07252e0e"
+          "note": "11656 bytes",
+          "file": "deliverables/ben/20261216-034503222-8c95b746/data.xlsx",
+          "sha256": "e4306aee4ba2d266a1d75081b660e028e2741017c7c7c30a401d48da89395171"
         },
         "docx": {
           "pass": true,
-          "note": "9711 bytes",
-          "file": "deliverables/ben/20261003-001010439-b153d076/report.docx",
-          "sha256": "640510665bb143b0d96c8eca46d47c0342a126467569a7a1a7e68c81d3f01fc3"
+          "note": "9712 bytes",
+          "file": "deliverables/ben/20261216-034503222-8c95b746/report.docx",
+          "sha256": "f511c24941a29143ef23f22410ca4f54e24d201d0f2bc1fed37a501c95bb9add"
         },
         "pptx": {
           "pass": true,
           "note": "11849 bytes",
-          "file": "deliverables/ben/20261003-001010439-b153d076/deck.pptx",
+          "file": "deliverables/ben/20261216-034503222-8c95b746/deck.pptx",
           "sha256": "754f01eb0608221833359802aeb12d0617d4345422fdfa2e8b1d82f3a0883745"
         },
         "pdf": {
           "pass": true,
-          "note": "88398 bytes pages=1",
-          "file": "deliverables/ben/20261003-001010439-b153d076/report.pdf",
-          "sha256": "a04a93258e4b0edb4b28d8e2a0a902ad768e5c09149904c64524461813dff17c"
+          "note": "88383 bytes pages=1",
+          "file": "deliverables/ben/20261216-034503222-8c95b746/report.pdf",
+          "sha256": "90fb71a6659f4c19da3fda9ae442b8ef591dbe6196a8b503dcbdf36b31d3a30f"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-001010439-b153d076",
+        "runId": "20261216-034503222-8c95b746",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-001010439-b153d076",
+        "run_id": "20261216-034503222-8c95b746",
         "domain": "ben",
         "label": "福利 BEN",
         "title": "福利方案与积分使用交付包",
         "workflow_id": "ben.vendor-compare@1.0.0",
-        "generated_at": "2026-10-03T00:10:10.439Z",
+        "generated_at": "2026-12-16T03:45:03.222Z",
         "formats": [
           "md",
           "csv",
@@ -1540,74 +1540,74 @@
             "sha256": "6fca7355f9ce1a9efadf02fa62da2509b3b0984927be2e5ec377cd1f66823639"
           }
         ],
-        "content_digest": "ab181faefe3045238fe72655afcc56f46b905ad3802b96cf5fa89d28037a2497",
+        "content_digest": "80467581f69c17f1ca2a6f6a16926963283860693fc0f7e443e5172b8edc94ec",
         "artifacts": [
           {
-            "id": "deliverables/ben/20261003-001010439-b153d076/report.md",
+            "id": "deliverables/ben/20261216-034503222-8c95b746/report.md",
             "format": "md",
-            "file": "deliverables/ben/20261003-001010439-b153d076/report.md",
+            "file": "deliverables/ben/20261216-034503222-8c95b746/report.md",
             "bytes": 3696,
-            "sha256": "ab181faefe3045238fe72655afcc56f46b905ad3802b96cf5fa89d28037a2497",
+            "sha256": "80467581f69c17f1ca2a6f6a16926963283860693fc0f7e443e5172b8edc94ec",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261003-001010439-b153d076%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261216-034503222-8c95b746%2Freport.md"
           },
           {
-            "id": "deliverables/ben/20261003-001010439-b153d076/data.csv",
+            "id": "deliverables/ben/20261216-034503222-8c95b746/data.csv",
             "format": "csv",
-            "file": "deliverables/ben/20261003-001010439-b153d076/data.csv",
+            "file": "deliverables/ben/20261216-034503222-8c95b746/data.csv",
             "bytes": 2524,
             "sha256": "8b0d8d8779961b416e0dfffa44e6296367b6d3560adaabc507ce4c58072c19eb",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261003-001010439-b153d076%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261216-034503222-8c95b746%2Fdata.csv"
           },
           {
-            "id": "deliverables/ben/20261003-001010439-b153d076/report.html",
+            "id": "deliverables/ben/20261216-034503222-8c95b746/report.html",
             "format": "html",
-            "file": "deliverables/ben/20261003-001010439-b153d076/report.html",
+            "file": "deliverables/ben/20261216-034503222-8c95b746/report.html",
             "bytes": 6892,
-            "sha256": "d10751fac36ec280a5c0d2267ac408014333d5eabe3d033f172b058c4d654f92",
+            "sha256": "38833a90ceb25d17e0b46875e55cd9851fa68d5c67ca3c6a882343d00264fe92",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261003-001010439-b153d076%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261216-034503222-8c95b746%2Freport.html"
           },
           {
-            "id": "deliverables/ben/20261003-001010439-b153d076/data.xlsx",
+            "id": "deliverables/ben/20261216-034503222-8c95b746/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/ben/20261003-001010439-b153d076/data.xlsx",
-            "bytes": 11655,
-            "sha256": "f7a4fabcf468f1b5da5dc46e0c1693eb0e277c8ed9403b2d3ca5adcb07252e0e",
+            "file": "deliverables/ben/20261216-034503222-8c95b746/data.xlsx",
+            "bytes": 11656,
+            "sha256": "e4306aee4ba2d266a1d75081b660e028e2741017c7c7c30a401d48da89395171",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261003-001010439-b153d076%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261216-034503222-8c95b746%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/ben/20261003-001010439-b153d076/report.docx",
+            "id": "deliverables/ben/20261216-034503222-8c95b746/report.docx",
             "format": "docx",
-            "file": "deliverables/ben/20261003-001010439-b153d076/report.docx",
-            "bytes": 9711,
-            "sha256": "640510665bb143b0d96c8eca46d47c0342a126467569a7a1a7e68c81d3f01fc3",
+            "file": "deliverables/ben/20261216-034503222-8c95b746/report.docx",
+            "bytes": 9712,
+            "sha256": "f511c24941a29143ef23f22410ca4f54e24d201d0f2bc1fed37a501c95bb9add",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261003-001010439-b153d076%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261216-034503222-8c95b746%2Freport.docx"
           },
           {
-            "id": "deliverables/ben/20261003-001010439-b153d076/deck.pptx",
+            "id": "deliverables/ben/20261216-034503222-8c95b746/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/ben/20261003-001010439-b153d076/deck.pptx",
+            "file": "deliverables/ben/20261216-034503222-8c95b746/deck.pptx",
             "bytes": 11849,
             "sha256": "754f01eb0608221833359802aeb12d0617d4345422fdfa2e8b1d82f3a0883745",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261003-001010439-b153d076%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261216-034503222-8c95b746%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/ben/20261003-001010439-b153d076/report.pdf",
+            "id": "deliverables/ben/20261216-034503222-8c95b746/report.pdf",
             "format": "pdf",
-            "file": "deliverables/ben/20261003-001010439-b153d076/report.pdf",
-            "bytes": 88398,
-            "sha256": "a04a93258e4b0edb4b28d8e2a0a902ad768e5c09149904c64524461813dff17c",
+            "file": "deliverables/ben/20261216-034503222-8c95b746/report.pdf",
+            "bytes": 88383,
+            "sha256": "90fb71a6659f4c19da3fda9ae442b8ef591dbe6196a8b503dcbdf36b31d3a30f",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261003-001010439-b153d076%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fben%2F20261216-034503222-8c95b746%2Freport.pdf"
           }
         ],
-        "path": "deliverables/ben/20261003-001010439-b153d076",
-        "manifestPath": "deliverables/ben/20261003-001010439-b153d076/manifest.json"
+        "path": "deliverables/ben/20261216-034503222-8c95b746",
+        "manifestPath": "deliverables/ben/20261216-034503222-8c95b746/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {
@@ -1624,56 +1624,56 @@
         "md": {
           "pass": true,
           "note": "3492 bytes",
-          "file": "deliverables/admin/20261003-001021098-c31d2560/report.md",
-          "sha256": "b7667cef9f163aa4cad9b3c5e3c66884746c584879ac6ad0e693e9a0cf4cc172"
+          "file": "deliverables/admin/20261216-034517040-8bce1e8a/report.md",
+          "sha256": "a8c47ab24b9c7a88620e7ed1fff1b989850b69968ceb8434d5447de8e8b53d97"
         },
         "csv": {
           "pass": true,
           "note": "2842 bytes",
-          "file": "deliverables/admin/20261003-001021098-c31d2560/data.csv",
+          "file": "deliverables/admin/20261216-034517040-8bce1e8a/data.csv",
           "sha256": "57e89b13b027e7d8a9df0ac59a2165e7d8d9cd94aa7797a22715d79838f97d74"
         },
         "html": {
           "pass": true,
           "note": "6543 bytes",
-          "file": "deliverables/admin/20261003-001021098-c31d2560/report.html",
-          "sha256": "0cfb8b5ab66ed69a5ac9470fb4bb54a642080029810e056750912ba92fd25ffa"
+          "file": "deliverables/admin/20261216-034517040-8bce1e8a/report.html",
+          "sha256": "e9e5a1abb396907ed72118a2ad6347673096906c63643e60cbf16d053c681469"
         },
         "xlsx": {
           "pass": true,
-          "note": "11947 bytes",
-          "file": "deliverables/admin/20261003-001021098-c31d2560/data.xlsx",
-          "sha256": "ecd7ba27707e98dafe9182e229986ea2d700aeb38947e18f3cdc1cf909fe33ca"
+          "note": "11948 bytes",
+          "file": "deliverables/admin/20261216-034517040-8bce1e8a/data.xlsx",
+          "sha256": "a4167838f439ec309bae689ee7c2c8896fb1ffd544ae0009fed01499d06eecea"
         },
         "docx": {
           "pass": true,
-          "note": "9621 bytes",
-          "file": "deliverables/admin/20261003-001021098-c31d2560/report.docx",
-          "sha256": "c7b2b6757294efcebbd92ed7fe6df6c7ba6b6389ca295ef2e9c9b31859af83aa"
+          "note": "9628 bytes",
+          "file": "deliverables/admin/20261216-034517040-8bce1e8a/report.docx",
+          "sha256": "a89522ed61710b1f38e51a9787f83291e621fccacc4ad65eacc2ec8b2e709fe0"
         },
         "pptx": {
           "pass": true,
           "note": "11838 bytes",
-          "file": "deliverables/admin/20261003-001021098-c31d2560/deck.pptx",
+          "file": "deliverables/admin/20261216-034517040-8bce1e8a/deck.pptx",
           "sha256": "4089d346d20156cd832e1e170062a0b64d4d294974df5df54221a83d102672cc"
         },
         "pdf": {
           "pass": true,
-          "note": "84052 bytes pages=1",
-          "file": "deliverables/admin/20261003-001021098-c31d2560/report.pdf",
-          "sha256": "56f23f5b6fbabf51317060bbeca68554b0385575cb79669f07248cd923ce02ed"
+          "note": "84033 bytes pages=1",
+          "file": "deliverables/admin/20261216-034517040-8bce1e8a/report.pdf",
+          "sha256": "8fb4002afccf1d940768949bdc83b130cb860c279478fa2bd7bc06994d2b1749"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-001021098-c31d2560",
+        "runId": "20261216-034517040-8bce1e8a",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-001021098-c31d2560",
+        "run_id": "20261216-034517040-8bce1e8a",
         "domain": "admin",
         "label": "行政 ADMIN",
         "title": "采购比价与资产台账交付包",
         "workflow_id": "admin.purchase-approve@1.0.0",
-        "generated_at": "2026-10-03T00:10:21.098Z",
+        "generated_at": "2026-12-16T03:45:17.040Z",
         "formats": [
           "md",
           "csv",
@@ -1700,74 +1700,74 @@
             "sha256": "1218b06afd8fe5e109e12d24171309a32cc8f75e2cc58c4b032b7e57c374cad4"
           }
         ],
-        "content_digest": "b7667cef9f163aa4cad9b3c5e3c66884746c584879ac6ad0e693e9a0cf4cc172",
+        "content_digest": "a8c47ab24b9c7a88620e7ed1fff1b989850b69968ceb8434d5447de8e8b53d97",
         "artifacts": [
           {
-            "id": "deliverables/admin/20261003-001021098-c31d2560/report.md",
+            "id": "deliverables/admin/20261216-034517040-8bce1e8a/report.md",
             "format": "md",
-            "file": "deliverables/admin/20261003-001021098-c31d2560/report.md",
+            "file": "deliverables/admin/20261216-034517040-8bce1e8a/report.md",
             "bytes": 3492,
-            "sha256": "b7667cef9f163aa4cad9b3c5e3c66884746c584879ac6ad0e693e9a0cf4cc172",
+            "sha256": "a8c47ab24b9c7a88620e7ed1fff1b989850b69968ceb8434d5447de8e8b53d97",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261003-001021098-c31d2560%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261216-034517040-8bce1e8a%2Freport.md"
           },
           {
-            "id": "deliverables/admin/20261003-001021098-c31d2560/data.csv",
+            "id": "deliverables/admin/20261216-034517040-8bce1e8a/data.csv",
             "format": "csv",
-            "file": "deliverables/admin/20261003-001021098-c31d2560/data.csv",
+            "file": "deliverables/admin/20261216-034517040-8bce1e8a/data.csv",
             "bytes": 2842,
             "sha256": "57e89b13b027e7d8a9df0ac59a2165e7d8d9cd94aa7797a22715d79838f97d74",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261003-001021098-c31d2560%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261216-034517040-8bce1e8a%2Fdata.csv"
           },
           {
-            "id": "deliverables/admin/20261003-001021098-c31d2560/report.html",
+            "id": "deliverables/admin/20261216-034517040-8bce1e8a/report.html",
             "format": "html",
-            "file": "deliverables/admin/20261003-001021098-c31d2560/report.html",
+            "file": "deliverables/admin/20261216-034517040-8bce1e8a/report.html",
             "bytes": 6543,
-            "sha256": "0cfb8b5ab66ed69a5ac9470fb4bb54a642080029810e056750912ba92fd25ffa",
+            "sha256": "e9e5a1abb396907ed72118a2ad6347673096906c63643e60cbf16d053c681469",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261003-001021098-c31d2560%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261216-034517040-8bce1e8a%2Freport.html"
           },
           {
-            "id": "deliverables/admin/20261003-001021098-c31d2560/data.xlsx",
+            "id": "deliverables/admin/20261216-034517040-8bce1e8a/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/admin/20261003-001021098-c31d2560/data.xlsx",
-            "bytes": 11947,
-            "sha256": "ecd7ba27707e98dafe9182e229986ea2d700aeb38947e18f3cdc1cf909fe33ca",
+            "file": "deliverables/admin/20261216-034517040-8bce1e8a/data.xlsx",
+            "bytes": 11948,
+            "sha256": "a4167838f439ec309bae689ee7c2c8896fb1ffd544ae0009fed01499d06eecea",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261003-001021098-c31d2560%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261216-034517040-8bce1e8a%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/admin/20261003-001021098-c31d2560/report.docx",
+            "id": "deliverables/admin/20261216-034517040-8bce1e8a/report.docx",
             "format": "docx",
-            "file": "deliverables/admin/20261003-001021098-c31d2560/report.docx",
-            "bytes": 9621,
-            "sha256": "c7b2b6757294efcebbd92ed7fe6df6c7ba6b6389ca295ef2e9c9b31859af83aa",
+            "file": "deliverables/admin/20261216-034517040-8bce1e8a/report.docx",
+            "bytes": 9628,
+            "sha256": "a89522ed61710b1f38e51a9787f83291e621fccacc4ad65eacc2ec8b2e709fe0",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261003-001021098-c31d2560%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261216-034517040-8bce1e8a%2Freport.docx"
           },
           {
-            "id": "deliverables/admin/20261003-001021098-c31d2560/deck.pptx",
+            "id": "deliverables/admin/20261216-034517040-8bce1e8a/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/admin/20261003-001021098-c31d2560/deck.pptx",
+            "file": "deliverables/admin/20261216-034517040-8bce1e8a/deck.pptx",
             "bytes": 11838,
             "sha256": "4089d346d20156cd832e1e170062a0b64d4d294974df5df54221a83d102672cc",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261003-001021098-c31d2560%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261216-034517040-8bce1e8a%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/admin/20261003-001021098-c31d2560/report.pdf",
+            "id": "deliverables/admin/20261216-034517040-8bce1e8a/report.pdf",
             "format": "pdf",
-            "file": "deliverables/admin/20261003-001021098-c31d2560/report.pdf",
-            "bytes": 84052,
-            "sha256": "56f23f5b6fbabf51317060bbeca68554b0385575cb79669f07248cd923ce02ed",
+            "file": "deliverables/admin/20261216-034517040-8bce1e8a/report.pdf",
+            "bytes": 84033,
+            "sha256": "8fb4002afccf1d940768949bdc83b130cb860c279478fa2bd7bc06994d2b1749",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261003-001021098-c31d2560%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fadmin%2F20261216-034517040-8bce1e8a%2Freport.pdf"
           }
         ],
-        "path": "deliverables/admin/20261003-001021098-c31d2560",
-        "manifestPath": "deliverables/admin/20261003-001021098-c31d2560/manifest.json"
+        "path": "deliverables/admin/20261216-034517040-8bce1e8a",
+        "manifestPath": "deliverables/admin/20261216-034517040-8bce1e8a/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {
@@ -1784,56 +1784,56 @@
         "md": {
           "pass": true,
           "note": "4012 bytes",
-          "file": "deliverables/cmp/20261003-001031867-c5e3fab0/report.md",
-          "sha256": "e05427c2c17f4f4e98c788d445cd91e5ae18e161a23aa72094b3cb15c138c404"
+          "file": "deliverables/cmp/20261216-034530782-81fcd837/report.md",
+          "sha256": "7aee4a59bf9de243144ae23cd26df684c5dc737a4c567a7a7416311080f30c6e"
         },
         "csv": {
           "pass": true,
           "note": "5595 bytes",
-          "file": "deliverables/cmp/20261003-001031867-c5e3fab0/data.csv",
+          "file": "deliverables/cmp/20261216-034530782-81fcd837/data.csv",
           "sha256": "84fc9a6163812904e6acb60bef1511da4f8d507fb3ecd011b731e2f943f7894a"
         },
         "html": {
           "pass": true,
           "note": "6886 bytes",
-          "file": "deliverables/cmp/20261003-001031867-c5e3fab0/report.html",
-          "sha256": "0d9085c162a6eafae1656d2458a5fc34cc2f13cefed1a787f12bf48ade5ac349"
+          "file": "deliverables/cmp/20261216-034530782-81fcd837/report.html",
+          "sha256": "19692825f3949fd41344b1ef5452e94d1d657f854a2928ea878da8ad762d1c20"
         },
         "xlsx": {
           "pass": true,
-          "note": "14273 bytes",
-          "file": "deliverables/cmp/20261003-001031867-c5e3fab0/data.xlsx",
-          "sha256": "7c95e1baed963900b28bcbeaeb6ec3701e28512f681fabc4467d7daba61e8002"
+          "note": "14274 bytes",
+          "file": "deliverables/cmp/20261216-034530782-81fcd837/data.xlsx",
+          "sha256": "aab5b20e926e8537f3245e7e8e4aca4ebb83055b892c477cae1f1dadc2e3c396"
         },
         "docx": {
           "pass": true,
-          "note": "10015 bytes",
-          "file": "deliverables/cmp/20261003-001031867-c5e3fab0/report.docx",
-          "sha256": "13f799a5eca3197d901ce3c64b6571310fdebfc8c82a4df4873b7a47ed5fd4f7"
+          "note": "10019 bytes",
+          "file": "deliverables/cmp/20261216-034530782-81fcd837/report.docx",
+          "sha256": "650e9bf1b274372e6cb3ecaaab41aa258be5ae144a30ae90eee010ec934a228f"
         },
         "pptx": {
           "pass": true,
           "note": "11736 bytes",
-          "file": "deliverables/cmp/20261003-001031867-c5e3fab0/deck.pptx",
+          "file": "deliverables/cmp/20261216-034530782-81fcd837/deck.pptx",
           "sha256": "98b1104bb47c3c928b2c0df0d959dc04a2356ca51402ce1e6f07a074b35c40ab"
         },
         "pdf": {
           "pass": true,
-          "note": "102412 bytes pages=1",
-          "file": "deliverables/cmp/20261003-001031867-c5e3fab0/report.pdf",
-          "sha256": "71ed50ba9be3a0b3ef8133b9f334c76dd2238bd3d499234013939f457e5ac19d"
+          "note": "102403 bytes pages=1",
+          "file": "deliverables/cmp/20261216-034530782-81fcd837/report.pdf",
+          "sha256": "3cabb6d02c87f865ec26b45785771110e70dd1188064e35724b8cb159d81b445"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-001031867-c5e3fab0",
+        "runId": "20261216-034530782-81fcd837",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-001031867-c5e3fab0",
+        "run_id": "20261216-034530782-81fcd837",
         "domain": "cmp",
         "label": "合规 CMP",
         "title": "制度审查与 PIPIA 证据交付包",
         "workflow_id": "cmp.evidence-pack@1.0.0",
-        "generated_at": "2026-10-03T00:10:31.867Z",
+        "generated_at": "2026-12-16T03:45:30.782Z",
         "formats": [
           "md",
           "csv",
@@ -1860,74 +1860,74 @@
             "sha256": "f38cd288608544b5a2719d3b2881b464f33cc0cdeca09701b1f40eed66ff046b"
           }
         ],
-        "content_digest": "e05427c2c17f4f4e98c788d445cd91e5ae18e161a23aa72094b3cb15c138c404",
+        "content_digest": "7aee4a59bf9de243144ae23cd26df684c5dc737a4c567a7a7416311080f30c6e",
         "artifacts": [
           {
-            "id": "deliverables/cmp/20261003-001031867-c5e3fab0/report.md",
+            "id": "deliverables/cmp/20261216-034530782-81fcd837/report.md",
             "format": "md",
-            "file": "deliverables/cmp/20261003-001031867-c5e3fab0/report.md",
+            "file": "deliverables/cmp/20261216-034530782-81fcd837/report.md",
             "bytes": 4012,
-            "sha256": "e05427c2c17f4f4e98c788d445cd91e5ae18e161a23aa72094b3cb15c138c404",
+            "sha256": "7aee4a59bf9de243144ae23cd26df684c5dc737a4c567a7a7416311080f30c6e",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261003-001031867-c5e3fab0%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261216-034530782-81fcd837%2Freport.md"
           },
           {
-            "id": "deliverables/cmp/20261003-001031867-c5e3fab0/data.csv",
+            "id": "deliverables/cmp/20261216-034530782-81fcd837/data.csv",
             "format": "csv",
-            "file": "deliverables/cmp/20261003-001031867-c5e3fab0/data.csv",
+            "file": "deliverables/cmp/20261216-034530782-81fcd837/data.csv",
             "bytes": 5595,
             "sha256": "84fc9a6163812904e6acb60bef1511da4f8d507fb3ecd011b731e2f943f7894a",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261003-001031867-c5e3fab0%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261216-034530782-81fcd837%2Fdata.csv"
           },
           {
-            "id": "deliverables/cmp/20261003-001031867-c5e3fab0/report.html",
+            "id": "deliverables/cmp/20261216-034530782-81fcd837/report.html",
             "format": "html",
-            "file": "deliverables/cmp/20261003-001031867-c5e3fab0/report.html",
+            "file": "deliverables/cmp/20261216-034530782-81fcd837/report.html",
             "bytes": 6886,
-            "sha256": "0d9085c162a6eafae1656d2458a5fc34cc2f13cefed1a787f12bf48ade5ac349",
+            "sha256": "19692825f3949fd41344b1ef5452e94d1d657f854a2928ea878da8ad762d1c20",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261003-001031867-c5e3fab0%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261216-034530782-81fcd837%2Freport.html"
           },
           {
-            "id": "deliverables/cmp/20261003-001031867-c5e3fab0/data.xlsx",
+            "id": "deliverables/cmp/20261216-034530782-81fcd837/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/cmp/20261003-001031867-c5e3fab0/data.xlsx",
-            "bytes": 14273,
-            "sha256": "7c95e1baed963900b28bcbeaeb6ec3701e28512f681fabc4467d7daba61e8002",
+            "file": "deliverables/cmp/20261216-034530782-81fcd837/data.xlsx",
+            "bytes": 14274,
+            "sha256": "aab5b20e926e8537f3245e7e8e4aca4ebb83055b892c477cae1f1dadc2e3c396",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261003-001031867-c5e3fab0%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261216-034530782-81fcd837%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/cmp/20261003-001031867-c5e3fab0/report.docx",
+            "id": "deliverables/cmp/20261216-034530782-81fcd837/report.docx",
             "format": "docx",
-            "file": "deliverables/cmp/20261003-001031867-c5e3fab0/report.docx",
-            "bytes": 10015,
-            "sha256": "13f799a5eca3197d901ce3c64b6571310fdebfc8c82a4df4873b7a47ed5fd4f7",
+            "file": "deliverables/cmp/20261216-034530782-81fcd837/report.docx",
+            "bytes": 10019,
+            "sha256": "650e9bf1b274372e6cb3ecaaab41aa258be5ae144a30ae90eee010ec934a228f",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261003-001031867-c5e3fab0%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261216-034530782-81fcd837%2Freport.docx"
           },
           {
-            "id": "deliverables/cmp/20261003-001031867-c5e3fab0/deck.pptx",
+            "id": "deliverables/cmp/20261216-034530782-81fcd837/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/cmp/20261003-001031867-c5e3fab0/deck.pptx",
+            "file": "deliverables/cmp/20261216-034530782-81fcd837/deck.pptx",
             "bytes": 11736,
             "sha256": "98b1104bb47c3c928b2c0df0d959dc04a2356ca51402ce1e6f07a074b35c40ab",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261003-001031867-c5e3fab0%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261216-034530782-81fcd837%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/cmp/20261003-001031867-c5e3fab0/report.pdf",
+            "id": "deliverables/cmp/20261216-034530782-81fcd837/report.pdf",
             "format": "pdf",
-            "file": "deliverables/cmp/20261003-001031867-c5e3fab0/report.pdf",
-            "bytes": 102412,
-            "sha256": "71ed50ba9be3a0b3ef8133b9f334c76dd2238bd3d499234013939f457e5ac19d",
+            "file": "deliverables/cmp/20261216-034530782-81fcd837/report.pdf",
+            "bytes": 102403,
+            "sha256": "3cabb6d02c87f865ec26b45785771110e70dd1188064e35724b8cb159d81b445",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261003-001031867-c5e3fab0%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fcmp%2F20261216-034530782-81fcd837%2Freport.pdf"
           }
         ],
-        "path": "deliverables/cmp/20261003-001031867-c5e3fab0",
-        "manifestPath": "deliverables/cmp/20261003-001031867-c5e3fab0/manifest.json"
+        "path": "deliverables/cmp/20261216-034530782-81fcd837",
+        "manifestPath": "deliverables/cmp/20261216-034530782-81fcd837/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {
@@ -1944,56 +1944,56 @@
         "md": {
           "pass": true,
           "note": "2951 bytes",
-          "file": "deliverables/er-eap/20261003-001042681-885c12e8/report.md",
-          "sha256": "bcd99617ef1c8777a0adbb186940e6a6f2afa0af0a11d93c853cb8d31fe79ef7"
+          "file": "deliverables/er-eap/20261216-034544627-a61728f9/report.md",
+          "sha256": "b1a3ccd3e37d5744d13bf33d384f5091431ebf1dbce57d7a38ded70e5275f84a"
         },
         "csv": {
           "pass": true,
           "note": "2264 bytes",
-          "file": "deliverables/er-eap/20261003-001042681-885c12e8/data.csv",
+          "file": "deliverables/er-eap/20261216-034544627-a61728f9/data.csv",
           "sha256": "58bc4176b7593712ab05a58dd71bfe85bf455cf1f7e9476ef385452eacb2f79c"
         },
         "html": {
           "pass": true,
           "note": "5649 bytes",
-          "file": "deliverables/er-eap/20261003-001042681-885c12e8/report.html",
-          "sha256": "565704a073777e01eda7e32f835f1f62db17df3b2c123ece3b0bb925d0ca559f"
+          "file": "deliverables/er-eap/20261216-034544627-a61728f9/report.html",
+          "sha256": "94aed8c3149b5e4ffd6119ece0a74e113d9708e9a46b8b8cc06b766bf39beb06"
         },
         "xlsx": {
           "pass": true,
-          "note": "11302 bytes",
-          "file": "deliverables/er-eap/20261003-001042681-885c12e8/data.xlsx",
-          "sha256": "dd0458ea479722bc898bca12839c85a3a04d1bf96734652f46f5231bdba07931"
+          "note": "11303 bytes",
+          "file": "deliverables/er-eap/20261216-034544627-a61728f9/data.xlsx",
+          "sha256": "d5416976633efd32060e7f414b23448cbbbb3bf836e108771e78c410d153491c"
         },
         "docx": {
           "pass": true,
-          "note": "9334 bytes",
-          "file": "deliverables/er-eap/20261003-001042681-885c12e8/report.docx",
-          "sha256": "35130eed9841a5a5b3a442308116177690630a9b6f1e2fdf8136acbbbae276c1"
+          "note": "9335 bytes",
+          "file": "deliverables/er-eap/20261216-034544627-a61728f9/report.docx",
+          "sha256": "f76ca57ed4cb4222ef8fa5636d0fe2e8cbbfe30c52d8a83c80a5dfd1c2a23009"
         },
         "pptx": {
           "pass": true,
           "note": "11801 bytes",
-          "file": "deliverables/er-eap/20261003-001042681-885c12e8/deck.pptx",
+          "file": "deliverables/er-eap/20261216-034544627-a61728f9/deck.pptx",
           "sha256": "e1fc9828a76b8be301d70bff9df2ab2b891e87de6dbe9096a94ec61128922368"
         },
         "pdf": {
           "pass": true,
-          "note": "80853 bytes pages=1",
-          "file": "deliverables/er-eap/20261003-001042681-885c12e8/report.pdf",
-          "sha256": "47fbcbd87a184739a1906a16e63858b39e6301e41c2000d7a0a4d7f03d8a8ec7"
+          "note": "80849 bytes pages=1",
+          "file": "deliverables/er-eap/20261216-034544627-a61728f9/report.pdf",
+          "sha256": "5bfc6a0626b4b4df09ce6edff5ebbac7cca4b220e15cc0c1c8b485c667480afd"
         }
       },
       "package": {
         "ok": true,
-        "runId": "20261003-001042681-885c12e8",
+        "runId": "20261216-034544627-a61728f9",
         "schema": "universal-workbench/delivery-package/v1",
-        "run_id": "20261003-001042681-885c12e8",
+        "run_id": "20261216-034544627-a61728f9",
         "domain": "er-eap",
         "label": "员工关系/EAP",
         "title": "员工关系与 EAP 匿名转介交付包",
         "workflow_id": "er-eap.eap-referral@1.0.0",
-        "generated_at": "2026-10-03T00:10:42.681Z",
+        "generated_at": "2026-12-16T03:45:44.627Z",
         "formats": [
           "md",
           "csv",
@@ -2020,74 +2020,74 @@
             "sha256": "3d4ee17eabc64703de08294db10607cfed67a183cc2b6a3175487af2594d2095"
           }
         ],
-        "content_digest": "bcd99617ef1c8777a0adbb186940e6a6f2afa0af0a11d93c853cb8d31fe79ef7",
+        "content_digest": "b1a3ccd3e37d5744d13bf33d384f5091431ebf1dbce57d7a38ded70e5275f84a",
         "artifacts": [
           {
-            "id": "deliverables/er-eap/20261003-001042681-885c12e8/report.md",
+            "id": "deliverables/er-eap/20261216-034544627-a61728f9/report.md",
             "format": "md",
-            "file": "deliverables/er-eap/20261003-001042681-885c12e8/report.md",
+            "file": "deliverables/er-eap/20261216-034544627-a61728f9/report.md",
             "bytes": 2951,
-            "sha256": "bcd99617ef1c8777a0adbb186940e6a6f2afa0af0a11d93c853cb8d31fe79ef7",
+            "sha256": "b1a3ccd3e37d5744d13bf33d384f5091431ebf1dbce57d7a38ded70e5275f84a",
             "mime": "text/markdown; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261003-001042681-885c12e8%2Freport.md"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261216-034544627-a61728f9%2Freport.md"
           },
           {
-            "id": "deliverables/er-eap/20261003-001042681-885c12e8/data.csv",
+            "id": "deliverables/er-eap/20261216-034544627-a61728f9/data.csv",
             "format": "csv",
-            "file": "deliverables/er-eap/20261003-001042681-885c12e8/data.csv",
+            "file": "deliverables/er-eap/20261216-034544627-a61728f9/data.csv",
             "bytes": 2264,
             "sha256": "58bc4176b7593712ab05a58dd71bfe85bf455cf1f7e9476ef385452eacb2f79c",
             "mime": "text/csv; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261003-001042681-885c12e8%2Fdata.csv"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261216-034544627-a61728f9%2Fdata.csv"
           },
           {
-            "id": "deliverables/er-eap/20261003-001042681-885c12e8/report.html",
+            "id": "deliverables/er-eap/20261216-034544627-a61728f9/report.html",
             "format": "html",
-            "file": "deliverables/er-eap/20261003-001042681-885c12e8/report.html",
+            "file": "deliverables/er-eap/20261216-034544627-a61728f9/report.html",
             "bytes": 5649,
-            "sha256": "565704a073777e01eda7e32f835f1f62db17df3b2c123ece3b0bb925d0ca559f",
+            "sha256": "94aed8c3149b5e4ffd6119ece0a74e113d9708e9a46b8b8cc06b766bf39beb06",
             "mime": "text/html; charset=utf-8",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261003-001042681-885c12e8%2Freport.html"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261216-034544627-a61728f9%2Freport.html"
           },
           {
-            "id": "deliverables/er-eap/20261003-001042681-885c12e8/data.xlsx",
+            "id": "deliverables/er-eap/20261216-034544627-a61728f9/data.xlsx",
             "format": "xlsx",
-            "file": "deliverables/er-eap/20261003-001042681-885c12e8/data.xlsx",
-            "bytes": 11302,
-            "sha256": "dd0458ea479722bc898bca12839c85a3a04d1bf96734652f46f5231bdba07931",
+            "file": "deliverables/er-eap/20261216-034544627-a61728f9/data.xlsx",
+            "bytes": 11303,
+            "sha256": "d5416976633efd32060e7f414b23448cbbbb3bf836e108771e78c410d153491c",
             "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261003-001042681-885c12e8%2Fdata.xlsx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261216-034544627-a61728f9%2Fdata.xlsx"
           },
           {
-            "id": "deliverables/er-eap/20261003-001042681-885c12e8/report.docx",
+            "id": "deliverables/er-eap/20261216-034544627-a61728f9/report.docx",
             "format": "docx",
-            "file": "deliverables/er-eap/20261003-001042681-885c12e8/report.docx",
-            "bytes": 9334,
-            "sha256": "35130eed9841a5a5b3a442308116177690630a9b6f1e2fdf8136acbbbae276c1",
+            "file": "deliverables/er-eap/20261216-034544627-a61728f9/report.docx",
+            "bytes": 9335,
+            "sha256": "f76ca57ed4cb4222ef8fa5636d0fe2e8cbbfe30c52d8a83c80a5dfd1c2a23009",
             "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261003-001042681-885c12e8%2Freport.docx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261216-034544627-a61728f9%2Freport.docx"
           },
           {
-            "id": "deliverables/er-eap/20261003-001042681-885c12e8/deck.pptx",
+            "id": "deliverables/er-eap/20261216-034544627-a61728f9/deck.pptx",
             "format": "pptx",
-            "file": "deliverables/er-eap/20261003-001042681-885c12e8/deck.pptx",
+            "file": "deliverables/er-eap/20261216-034544627-a61728f9/deck.pptx",
             "bytes": 11801,
             "sha256": "e1fc9828a76b8be301d70bff9df2ab2b891e87de6dbe9096a94ec61128922368",
             "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261003-001042681-885c12e8%2Fdeck.pptx"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261216-034544627-a61728f9%2Fdeck.pptx"
           },
           {
-            "id": "deliverables/er-eap/20261003-001042681-885c12e8/report.pdf",
+            "id": "deliverables/er-eap/20261216-034544627-a61728f9/report.pdf",
             "format": "pdf",
-            "file": "deliverables/er-eap/20261003-001042681-885c12e8/report.pdf",
-            "bytes": 80853,
-            "sha256": "47fbcbd87a184739a1906a16e63858b39e6301e41c2000d7a0a4d7f03d8a8ec7",
+            "file": "deliverables/er-eap/20261216-034544627-a61728f9/report.pdf",
+            "bytes": 80849,
+            "sha256": "5bfc6a0626b4b4df09ce6edff5ebbac7cca4b220e15cc0c1c8b485c667480afd",
             "mime": "application/pdf",
-            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261003-001042681-885c12e8%2Freport.pdf"
+            "downloadUrl": "/workbench/api/artifact?id=deliverables%2Fer-eap%2F20261216-034544627-a61728f9%2Freport.pdf"
           }
         ],
-        "path": "deliverables/er-eap/20261003-001042681-885c12e8",
-        "manifestPath": "deliverables/er-eap/20261003-001042681-885c12e8/manifest.json"
+        "path": "deliverables/er-eap/20261216-034544627-a61728f9",
+        "manifestPath": "deliverables/er-eap/20261216-034544627-a61728f9/manifest.json"
       },
       "error": null,
       "officeRoundTrip": {

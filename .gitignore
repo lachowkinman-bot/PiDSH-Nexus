@@ -1,4 +1,4 @@
-# —— 运行期与可重建的大体积产物（不入库；重建方式见 BUNDLE-INDEX-3.0.md 与 scripts/）——
+# —— 4.0 运行期与可重建产物 ——
 /node_modules/
 /.work/
 /.dsh-home/
@@ -8,9 +8,11 @@
 /deliverables/
 /src-tauri/target/
 /src-tauri/gen/
+/selection.lock
 
-# —— 第三方包/插件来源目录（7 GB+，182k 文件；由 Pi_DSH_support 下载脚本复现，不入库）——
+# —— support 源材料由独立发布目录或资源库承载，不进入源码提交 ——
 /Pi_DSH_support/
+/packs/support-source-pack/Pi_DSH_support/
 
 # —— 本机工具与临时状态 ——
 /.mimosa/
@@ -22,3 +24,13 @@
 # —— 敏感文件（只保留 .env.example）——
 .env
 .env.local
+config/model-provider.json
+
+# —— 远端回流/清理补充 ——
+/.dsh-home.*/
+/.cleanup-quarantine*/
+/releases/
+/inputs/
+/packs/support-source-pack/*.7z
+*.bak
+*.tgz

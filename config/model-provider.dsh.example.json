@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "provider": "dsh-native",
+  "model": "user-selected-or-provider-default",
+  "protocol": "dsh-exec",
+  "command": "dsh",
+  "timeoutMs": 420000,
+  "capabilities": {
+    "l0": true,
+    "l1": false,
+    "l2": true
+  },
+  "probeTools": false
+}

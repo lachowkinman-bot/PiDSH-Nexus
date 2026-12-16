@@ -15,7 +15,46 @@ const BUNDLES_FILE = path.join(ROOT, 'manifests/runtime-bundles.json');
 const OUT_FILE = path.join(ROOT, 'manifests/runtime-web.package.json');
 const PROFILE_PKG = path.join(ROOT, '.dsh-home/profiles/web/package.json');
 const DSH_VERSION = '0.2.0-rc.2';
+const DSH_TARBALL = 'offline/engines/deepseek-ai-dsh-0.2.0-rc.2.tgz';
 const BUILTIN = ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', '@workbench/client-ui'];
+// npm previously hoisted these runtime peers automatically. pnpm in hoisted mode does not,
+// and automatic peer installation cannot resolve the prerelease-only ranges reliably.
+const DSH_RUNTIME_PEERS = {
+  '@deepseek-ai/cordis': '4.0.4',
+  '@deepseek-ai/cordis-plugin-group': '1.0.4',
+  '@deepseek-ai/cordis-plugin-include': '1.0.9',
+  '@deepseek-ai/cordis-plugin-loader': '1.0.5',
+  '@deepseek-ai/cordis-plugin-timer': '1.1.6',
+  '@deepseek-ai/cosmokit': '1.8.5',
+  '@deepseek-ai/schemastery': '3.18.4',
+  '@deepseek-ai/dsh-anonymous-user-id': DSH_VERSION,
+  '@deepseek-ai/dsh-attachment': DSH_VERSION,
+  '@deepseek-ai/dsh-bash-local': DSH_VERSION,
+  '@deepseek-ai/dsh-client-store': DSH_VERSION,
+  '@deepseek-ai/dsh-client-ui-primitives': DSH_VERSION,
+  '@deepseek-ai/dsh-client-ui-slots': DSH_VERSION,
+  '@deepseek-ai/dsh-compaction': DSH_VERSION,
+  '@deepseek-ai/dsh-deepseek-account': DSH_VERSION,
+  '@deepseek-ai/dsh-fs': DSH_VERSION,
+  '@deepseek-ai/dsh-hook-protocol': DSH_VERSION,
+  '@deepseek-ai/dsh-jobs': DSH_VERSION,
+  '@deepseek-ai/dsh-llm-deepseek': DSH_VERSION,
+  '@deepseek-ai/dsh-output-retention': DSH_VERSION,
+  '@deepseek-ai/dsh-ptc-runtime': DSH_VERSION,
+  '@deepseek-ai/dsh-sandbox': DSH_VERSION,
+  '@deepseek-ai/dsh-sdk-client': '0.1.0-rc.8',
+  '@deepseek-ai/dsh-sdk-protocol': DSH_VERSION,
+  '@deepseek-ai/dsh-session-persistence': DSH_VERSION,
+  '@deepseek-ai/dsh-session-query': DSH_VERSION,
+  '@deepseek-ai/dsh-session-telemetry': DSH_VERSION,
+  '@deepseek-ai/dsh-session-title-llm': DSH_VERSION,
+  '@deepseek-ai/dsh-shell': DSH_VERSION,
+  '@deepseek-ai/dsh-spill': DSH_VERSION,
+  '@deepseek-ai/dsh-subagent-in-process-driver': DSH_VERSION,
+  '@deepseek-ai/dsh-util-time': DSH_VERSION,
+  '@deepseek-ai/dsh-util-workspace-path': DSH_VERSION,
+  '@deepseek-ai/dsh-workflow': DSH_VERSION,
+};
 // 同类插件对（首项为旧/被替换者）：去重时按版本较高者保留
 const DUPLICATE_PAIRS = [
   ['dsh-auto-memory', '@a9i5k4/dsh-auto-memory'],
@@ -119,9 +158,14 @@ function syncFromProfile() {
 
 function buildManifest() {
   if (!fs.existsSync(BUNDLES_FILE)) throw new Error(`缺少固定清单：${BUNDLES_FILE}`);
+  if (!fs.existsSync(path.join(ROOT, DSH_TARBALL))) throw new Error(`缺少 DSH 引擎 tarball：${DSH_TARBALL}`);
   const spec = readJson(BUNDLES_FILE);
   const pool = tarballs();
-  const deps = { '@deepseek-ai/dsh': DSH_VERSION, '@workbench/client-ui': 'file:../../workbench-ui-plugin' };
+  const deps = {
+    '@deepseek-ai/dsh': `file:../../${DSH_TARBALL}`,
+    ...DSH_RUNTIME_PEERS,
+    '@workbench/client-ui': 'file:../../workbench-ui-plugin',
+  };
   const bundles = [];
   const missing = [];
   for (const entry of spec.entries) {

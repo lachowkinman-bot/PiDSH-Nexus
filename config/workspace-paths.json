@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "dataRoot": {
+    "env": "UNIVERSAL_WORKBENCH_DATA_ROOT",
+    "windowsDefault": "%LOCALAPPDATA%\\UniversalWorkbench\\4.0"
+  },
+  "dshHome": {
+    "relativeToDataRoot": "dsh-home"
+  },
+  "workspace": {
+    "relativeToDataRoot": "workspace"
+  },
+  "reports": {
+    "relativeToDataRoot": "reports"
+  },
+  "logs": {
+    "relativeToDataRoot": "logs"
+  },
+  "backups": {
+    "relativeToDataRoot": "backups"
+  },
+  "versions": {
+    "relativeToInstallRoot": "versions",
+    "currentPointer": "current.json"
+  }
+}

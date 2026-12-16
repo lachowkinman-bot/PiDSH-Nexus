@@ -1,0 +1,1907 @@
+{
+ "at": "2026-10-11T10:56:58.389Z",
+ "base": "http://127.0.0.1:3080",
+ "total": 45,
+ "pass": 45,
+ "results": [
+  {
+   "area": "端点",
+   "item": "壳进程",
+   "pass": true,
+   "note": "http=200"
+  },
+  {
+   "area": "端点",
+   "item": "场景端点",
+   "pass": 14,
+   "note": "http=200"
+  },
+  {
+   "area": "端点",
+   "item": "域端点",
+   "pass": {
+    "strat": [
+     "OKR 目标填写表单",
+     "季度 KR 追踪看板",
+     "竞品动态卡"
+    ],
+    "mkt-on": [
+     "内容日历看板",
+     "投放 ROI 卡",
+     "线索漏斗图（PII 脱敏列）"
+    ],
+    "mkt-off": [
+     "活动台账表",
+     "物料合规审查工作流卡片",
+     "经销商条款摘要卡"
+    ],
+    "sales": [
+     "CRM 管道看板",
+     "报价审批 DAG 视图",
+     "赢单复盘卡"
+    ],
+    "fin": [
+     "报销单表单（可提交）",
+     "预算执行图",
+     "月报分级出数开关"
+    ],
+    "rec": [
+     "候选人看板（脱敏列）",
+     "面试安排表",
+     "简历外发审批入口"
+    ],
+    "trn": [
+     "课程目录",
+     "学时统计图",
+     "证书到期拦截提醒卡"
+    ],
+    "prf": [
+     "OKR/KPI 填写表单",
+     "校准分布图（双审批入口）",
+     "目标分解树"
+    ],
+    "comp": [
+     "薪酬带宽偏离图（区间口径）",
+     "调薪双审批队列",
+     "redact_gate 状态条"
+    ],
+    "ben": [
+     "福利方案比选矩阵",
+     "体检脱敏聚合卡",
+     "弹性积分计算器"
+    ],
+    "admin": [
+     "采购比价表",
+     "资产台账",
+     "用印申请表（强制 HITL 按钮）"
+    ],
+    "cmp": [
+     "制度审查 checklist",
+     "PIPIA 清单",
+     "证据链五级视图"
+    ],
+    "er-eap": [
+     "离职流程步骤条",
+     "EAP 转介表单（匿名化+双审批+禁网指示）"
+    ],
+    "F7-offline": [
+     "离线模式指示页（公网禁用状态）"
+    ],
+    "F8-upgrade": [
+     "升级与回退入口（tools-versions 视图+回退按钮）"
+    ],
+    "F11-selfcheck": [
+     "安装自检报告页（哈希/版本/十要素骨架）"
+    ]
+   },
+   "note": "http=200"
+  },
+  {
+   "area": "端点",
+   "item": "当前 preset",
+   "pass": {
+    "current": "admin.procurement@1.0.0",
+    "applied_at": "2026-09-29T07:20:57.156Z"
+   },
+   "note": "http=200"
+  },
+  {
+   "area": "端点",
+   "item": "审计端点",
+   "pass": {
+    "stats": {
+     "plugin.apply": 17,
+     "tool.register": 123,
+     "identity.operator.upsert": 36,
+     "workflow.instance.start": 32,
+     "engine.run": 18,
+     "workflow.instance.submit_input": 32,
+     "deliverable.package.create": 21,
+     "workflow.instance.approve": 28,
+     "draft.create": 6,
+     "draft.verify": 6,
+     "draft.preview": 6,
+     "draft.consolidate": 3,
+     "draft.verify.heavy.start": 6,
+     "skill.register": 11,
+     "workbench.install": 2,
+     "data.import": 10,
+     "workbench.session.binding": 21
+    },
+    "tail": [
+     {
+      "ts": "2026-10-11T08:46:32.596Z",
+      "action": "tool.register",
+      "name": "workbench_draft_export",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T08:46:32.597Z",
+      "action": "tool.register",
+      "name": "workbench_verify_heavy",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T08:46:32.597Z",
+      "action": "tool.register",
+      "name": "workbench_install",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T08:46:32.598Z",
+      "action": "tool.register",
+      "name": "workbench_uninstall",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T08:46:32.599Z",
+      "action": "tool.register",
+      "name": "workbench_data_import",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T08:46:32.599Z",
+      "action": "tool.register",
+      "name": "workbench_datasources",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T08:46:32.600Z",
+      "action": "tool.register",
+      "name": "workbench_market",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T08:46:32.601Z",
+      "action": "skill.register",
+      "name": "workbench-designer",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T08:46:47.042Z",
+      "action": "workbench.session.binding",
+      "workbench": "pids:cust-learning",
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:46:48.257Z",
+      "action": "workbench.session.binding",
+      "workbench": null,
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:46:50.290Z",
+      "action": "deliverable.package.create",
+      "domain": "fin",
+      "run_id": "20261011-084650141-8abe895b",
+      "formats": [
+       "md",
+       "pdf"
+      ],
+      "manifest": "deliverables/fin/20261011-084650141-8abe895b/manifest.json"
+     },
+     {
+      "ts": "2026-10-11T08:46:58.751Z",
+      "action": "identity.operator.upsert",
+      "operator_id": "QA-BIZ",
+      "roles": [
+       "用人经理",
+       "业务负责人",
+       "部门负责人"
+      ],
+      "status": "active"
+     },
+     {
+      "ts": "2026-10-11T08:46:58.752Z",
+      "action": "identity.operator.upsert",
+      "operator_id": "QA-BIZ",
+      "roles": [
+       "用人经理",
+       "业务负责人",
+       "部门负责人"
+      ],
+      "status": "active"
+     },
+     {
+      "ts": "2026-10-11T08:46:58.759Z",
+      "action": "identity.operator.upsert",
+      "operator_id": "QA-RISK",
+      "roles": [
+       "风险负责人",
+       "HRD"
+      ],
+      "status": "active"
+     },
+     {
+      "ts": "2026-10-11T08:46:58.760Z",
+      "action": "identity.operator.upsert",
+      "operator_id": "QA-RISK",
+      "roles": [
+       "风险负责人",
+       "HRD"
+      ],
+      "status": "active"
+     },
+     {
+      "ts": "2026-10-11T08:47:02.282Z",
+      "action": "workflow.instance.start",
+      "instance_id": "WI-MV3KXMEK-6C6224",
+      "workflow_id": "rec.funnel-weekly@1.0.0",
+      "domain": "rec",
+      "backup": "20261011-084702060-WI-MV3KXMEK-6C6224"
+     },
+     {
+      "ts": "2026-10-11T08:47:02.283Z",
+      "action": "workflow.instance.start",
+      "instance_id": "WI-MV3KXMEK-6C6224",
+      "workflow_id": "rec.funnel-weekly@1.0.0",
+      "domain": "rec"
+     },
+     {
+      "ts": "2026-10-11T08:47:10.601Z",
+      "action": "engine.run",
+      "engine": "adapter",
+      "provider": "openai-compatible",
+      "skill": "funnel-analysis",
+      "ok": true,
+      "model": "deepseek-flash",
+      "tokens": 1906
+     },
+     {
+      "ts": "2026-10-11T08:47:10.908Z",
+      "action": "deliverable.package.create",
+      "domain": "rec",
+      "run_id": "20261011-084710611-61a8f0a9",
+      "formats": [
+       "md",
+       "csv",
+       "html",
+       "xlsx",
+       "docx",
+       "pptx",
+       "pdf"
+      ],
+      "manifest": "deliverables/rec/20261011-084710611-61a8f0a9/manifest.json"
+     },
+     {
+      "ts": "2026-10-11T08:47:10.936Z",
+      "action": "workflow.instance.submit_input",
+      "instance_id": "WI-MV3KXMEK-6C6224",
+      "workflow_id": "rec.funnel-weekly@1.0.0",
+      "status": "completed",
+      "backup": "20261011-084702299-WI-MV3KXMEK-6C6224"
+     },
+     {
+      "ts": "2026-10-11T08:47:10.937Z",
+      "action": "workflow.instance.submit_input",
+      "instance_id": "WI-MV3KXMEK-6C6224",
+      "workflow_id": "rec.funnel-weekly@1.0.0",
+      "status": "completed"
+     },
+     {
+      "ts": "2026-10-11T08:47:11.495Z",
+      "action": "workflow.instance.start",
+      "instance_id": "WI-MV3KXTJI-8732AC",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "domain": "rec",
+      "backup": "20261011-084711310-WI-MV3KXTJI-8732AC"
+     },
+     {
+      "ts": "2026-10-11T08:47:11.496Z",
+      "action": "workflow.instance.start",
+      "instance_id": "WI-MV3KXTJI-8732AC",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "domain": "rec"
+     },
+     {
+      "ts": "2026-10-11T08:47:20.965Z",
+      "action": "engine.run",
+      "engine": "adapter",
+      "provider": "openai-compatible",
+      "skill": "offer-evaluation",
+      "ok": true,
+      "model": "deepseek-flash",
+      "tokens": 2184
+     },
+     {
+      "ts": "2026-10-11T08:47:20.969Z",
+      "action": "workflow.instance.submit_input",
+      "instance_id": "WI-MV3KXTJI-8732AC",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "awaiting_approval",
+      "backup": "20261011-084711502-WI-MV3KXTJI-8732AC"
+     },
+     {
+      "ts": "2026-10-11T08:47:20.969Z",
+      "action": "workflow.instance.submit_input",
+      "instance_id": "WI-MV3KXTJI-8732AC",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "awaiting_approval"
+     },
+     {
+      "ts": "2026-10-11T08:47:21.596Z",
+      "action": "workflow.instance.approve",
+      "instance_id": "WI-MV3KXTJI-8732AC",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "awaiting_approval",
+      "backup": "20261011-084721383-WI-MV3KXTJI-8732AC"
+     },
+     {
+      "ts": "2026-10-11T08:47:21.597Z",
+      "action": "workflow.instance.approve",
+      "instance_id": "WI-MV3KXTJI-8732AC",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "awaiting_approval"
+     },
+     {
+      "ts": "2026-10-11T08:47:22.629Z",
+      "action": "deliverable.package.create",
+      "domain": "rec",
+      "run_id": "20261011-084722445-affa0a87",
+      "formats": [
+       "md",
+       "csv",
+       "html",
+       "xlsx",
+       "docx",
+       "pptx",
+       "pdf"
+      ],
+      "manifest": "deliverables/rec/20261011-084722445-affa0a87/manifest.json"
+     },
+     {
+      "ts": "2026-10-11T08:47:22.655Z",
+      "action": "workflow.instance.approve",
+      "instance_id": "WI-MV3KXTJI-8732AC",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "completed",
+      "backup": "20261011-084722279-WI-MV3KXTJI-8732AC"
+     },
+     {
+      "ts": "2026-10-11T08:47:22.656Z",
+      "action": "workflow.instance.approve",
+      "instance_id": "WI-MV3KXTJI-8732AC",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "completed"
+     },
+     {
+      "ts": "2026-10-11T08:47:24.399Z",
+      "action": "data.import",
+      "domain": "cust-learning",
+      "table": "enrollments.csv",
+      "rows": 1,
+      "mode": "strict",
+      "backup": "20261011T084724-import-cust-learning-enrollments"
+     },
+     {
+      "ts": "2026-10-11T08:47:24.399Z",
+      "action": "data.import",
+      "domain": "cust-learning",
+      "table": "enrollments",
+      "rows": 1,
+      "mode": "strict"
+     },
+     {
+      "ts": "2026-10-11T08:47:24.848Z",
+      "action": "draft.create",
+      "draft": "rev-rec-261011084724",
+      "kind": "revise",
+      "target": "rec"
+     },
+     {
+      "ts": "2026-10-11T08:47:27.203Z",
+      "action": "draft.verify",
+      "draft": "rev-rec-261011084724",
+      "ok": true,
+      "baseline": "pass",
+      "heavy": "not-run"
+     },
+     {
+      "ts": "2026-10-11T08:47:29.299Z",
+      "action": "draft.preview",
+      "draft": "rev-rec-261011084724",
+      "ok": true,
+      "bytes": 437293
+     },
+     {
+      "ts": "2026-10-11T08:47:29.677Z",
+      "action": "draft.verify.heavy.start",
+      "draft": "rev-rec-261011084724",
+      "pid": 43752
+     },
+     {
+      "ts": "2026-10-11T08:47:30.142Z",
+      "action": "workbench.session.binding",
+      "workbench": "pids:cust-learning",
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:47:30.999Z",
+      "action": "workbench.session.binding",
+      "workbench": null,
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:50:35.289Z",
+      "action": "workbench.session.binding",
+      "workbench": "pids:cust-learning",
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:50:36.531Z",
+      "action": "workbench.session.binding",
+      "workbench": null,
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:50:57.744Z",
+      "action": "workbench.session.binding",
+      "workbench": "pids:cust-learning",
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:50:58.857Z",
+      "action": "workbench.session.binding",
+      "workbench": null,
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:50:59.641Z",
+      "action": "workbench.session.binding",
+      "workbench": "pids:cust-learning",
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:51:16.689Z",
+      "action": "workbench.session.binding",
+      "workbench": null,
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:51:17.520Z",
+      "action": "workbench.session.binding",
+      "workbench": "pids:cust-learning",
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:51:28.125Z",
+      "action": "workbench.session.binding",
+      "workbench": "pids:cust-learning",
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:51:35.626Z",
+      "action": "workbench.session.binding",
+      "workbench": "pids:cust-learning",
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:51:36.089Z",
+      "action": "workbench.session.binding",
+      "workbench": null,
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:51:37.065Z",
+      "action": "workbench.session.binding",
+      "workbench": "pids:cust-learning",
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:51:37.945Z",
+      "action": "workbench.session.binding",
+      "workbench": null,
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T08:51:38.723Z",
+      "action": "workbench.session.binding",
+      "workbench": "pids:cust-learning",
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T10:47:12.222Z",
+      "action": "plugin.apply",
+      "ok": true,
+      "disposers": 0,
+      "mode": "service-deferred"
+     },
+     {
+      "ts": "2026-10-11T10:47:13.058Z",
+      "action": "tool.register",
+      "name": "workbench_deliver",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.059Z",
+      "action": "tool.register",
+      "name": "workbench_catalog",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.060Z",
+      "action": "tool.register",
+      "name": "workbench_draft_create",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.061Z",
+      "action": "tool.register",
+      "name": "workbench_draft_list",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.062Z",
+      "action": "tool.register",
+      "name": "workbench_draft_verify",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.063Z",
+      "action": "tool.register",
+      "name": "workbench_draft_preview",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.063Z",
+      "action": "tool.register",
+      "name": "workbench_draft_export",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.064Z",
+      "action": "tool.register",
+      "name": "workbench_verify_heavy",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.065Z",
+      "action": "tool.register",
+      "name": "workbench_install",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.066Z",
+      "action": "tool.register",
+      "name": "workbench_uninstall",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.067Z",
+      "action": "tool.register",
+      "name": "workbench_data_import",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.067Z",
+      "action": "tool.register",
+      "name": "workbench_datasources",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.068Z",
+      "action": "tool.register",
+      "name": "workbench_market",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:13.069Z",
+      "action": "skill.register",
+      "name": "workbench-designer",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:47:43.187Z",
+      "action": "identity.operator.upsert",
+      "operator_id": "QA-BIZ",
+      "roles": [
+       "用人经理",
+       "业务负责人",
+       "部门负责人"
+      ],
+      "status": "active"
+     },
+     {
+      "ts": "2026-10-11T10:47:43.188Z",
+      "action": "identity.operator.upsert",
+      "operator_id": "QA-BIZ",
+      "roles": [
+       "用人经理",
+       "业务负责人",
+       "部门负责人"
+      ],
+      "status": "active"
+     },
+     {
+      "ts": "2026-10-11T10:47:43.197Z",
+      "action": "identity.operator.upsert",
+      "operator_id": "QA-RISK",
+      "roles": [
+       "风险负责人",
+       "HRD"
+      ],
+      "status": "active"
+     },
+     {
+      "ts": "2026-10-11T10:47:43.198Z",
+      "action": "identity.operator.upsert",
+      "operator_id": "QA-RISK",
+      "roles": [
+       "风险负责人",
+       "HRD"
+      ],
+      "status": "active"
+     },
+     {
+      "ts": "2026-10-11T10:47:46.744Z",
+      "action": "workflow.instance.start",
+      "instance_id": "WI-MV3P8WA7-288E79",
+      "workflow_id": "rec.funnel-weekly@1.0.0",
+      "domain": "rec",
+      "backup": "20261011-104746543-WI-MV3P8WA7-288E79"
+     },
+     {
+      "ts": "2026-10-11T10:47:46.745Z",
+      "action": "workflow.instance.start",
+      "instance_id": "WI-MV3P8WA7-288E79",
+      "workflow_id": "rec.funnel-weekly@1.0.0",
+      "domain": "rec"
+     },
+     {
+      "ts": "2026-10-11T10:47:55.312Z",
+      "action": "engine.run",
+      "engine": "adapter",
+      "provider": "openai-compatible",
+      "skill": "funnel-analysis",
+      "ok": true,
+      "model": "deepseek-flash",
+      "tokens": 1834
+     },
+     {
+      "ts": "2026-10-11T10:47:55.767Z",
+      "action": "deliverable.package.create",
+      "domain": "rec",
+      "run_id": "20261011-104755432-a287a08e",
+      "formats": [
+       "md",
+       "csv",
+       "html",
+       "xlsx",
+       "docx",
+       "pptx",
+       "pdf"
+      ],
+      "manifest": "deliverables/rec/20261011-104755432-a287a08e/manifest.json"
+     },
+     {
+      "ts": "2026-10-11T10:47:55.797Z",
+      "action": "workflow.instance.submit_input",
+      "instance_id": "WI-MV3P8WA7-288E79",
+      "workflow_id": "rec.funnel-weekly@1.0.0",
+      "status": "completed",
+      "backup": "20261011-104746757-WI-MV3P8WA7-288E79"
+     },
+     {
+      "ts": "2026-10-11T10:47:55.798Z",
+      "action": "workflow.instance.submit_input",
+      "instance_id": "WI-MV3P8WA7-288E79",
+      "workflow_id": "rec.funnel-weekly@1.0.0",
+      "status": "completed"
+     },
+     {
+      "ts": "2026-10-11T10:47:56.503Z",
+      "action": "workflow.instance.start",
+      "instance_id": "WI-MV3P93TH-B74329",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "domain": "rec",
+      "backup": "20261011-104756309-WI-MV3P93TH-B74329"
+     },
+     {
+      "ts": "2026-10-11T10:47:56.504Z",
+      "action": "workflow.instance.start",
+      "instance_id": "WI-MV3P93TH-B74329",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "domain": "rec"
+     },
+     {
+      "ts": "2026-10-11T10:48:08.316Z",
+      "action": "engine.run",
+      "engine": "adapter",
+      "provider": "openai-compatible",
+      "skill": "offer-evaluation",
+      "ok": true,
+      "model": "deepseek-flash",
+      "tokens": 2974
+     },
+     {
+      "ts": "2026-10-11T10:48:08.319Z",
+      "action": "workflow.instance.submit_input",
+      "instance_id": "WI-MV3P93TH-B74329",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "awaiting_approval",
+      "backup": "20261011-104756522-WI-MV3P93TH-B74329"
+     },
+     {
+      "ts": "2026-10-11T10:48:08.320Z",
+      "action": "workflow.instance.submit_input",
+      "instance_id": "WI-MV3P93TH-B74329",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "awaiting_approval"
+     },
+     {
+      "ts": "2026-10-11T10:48:08.845Z",
+      "action": "workflow.instance.approve",
+      "instance_id": "WI-MV3P93TH-B74329",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "awaiting_approval",
+      "backup": "20261011-104808678-WI-MV3P93TH-B74329"
+     },
+     {
+      "ts": "2026-10-11T10:48:08.846Z",
+      "action": "workflow.instance.approve",
+      "instance_id": "WI-MV3P93TH-B74329",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "awaiting_approval"
+     },
+     {
+      "ts": "2026-10-11T10:48:09.926Z",
+      "action": "deliverable.package.create",
+      "domain": "rec",
+      "run_id": "20261011-104809746-68c727ce",
+      "formats": [
+       "md",
+       "csv",
+       "html",
+       "xlsx",
+       "docx",
+       "pptx",
+       "pdf"
+      ],
+      "manifest": "deliverables/rec/20261011-104809746-68c727ce/manifest.json"
+     },
+     {
+      "ts": "2026-10-11T10:48:09.960Z",
+      "action": "workflow.instance.approve",
+      "instance_id": "WI-MV3P93TH-B74329",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "completed",
+      "backup": "20261011-104809577-WI-MV3P93TH-B74329"
+     },
+     {
+      "ts": "2026-10-11T10:48:09.961Z",
+      "action": "workflow.instance.approve",
+      "instance_id": "WI-MV3P93TH-B74329",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "completed"
+     },
+     {
+      "ts": "2026-10-11T10:48:11.764Z",
+      "action": "data.import",
+      "domain": "cust-learning",
+      "table": "enrollments.csv",
+      "rows": 1,
+      "mode": "strict",
+      "backup": "20261011T104811-import-cust-learning-enrollments"
+     },
+     {
+      "ts": "2026-10-11T10:48:11.765Z",
+      "action": "data.import",
+      "domain": "cust-learning",
+      "table": "enrollments",
+      "rows": 1,
+      "mode": "strict"
+     },
+     {
+      "ts": "2026-10-11T10:48:12.211Z",
+      "action": "draft.create",
+      "draft": "rev-rec-261011104812",
+      "kind": "revise",
+      "target": "rec"
+     },
+     {
+      "ts": "2026-10-11T10:48:14.454Z",
+      "action": "draft.verify",
+      "draft": "rev-rec-261011104812",
+      "ok": true,
+      "baseline": "pass",
+      "heavy": "not-run"
+     },
+     {
+      "ts": "2026-10-11T10:48:16.817Z",
+      "action": "draft.preview",
+      "draft": "rev-rec-261011104812",
+      "ok": true,
+      "bytes": 437572
+     },
+     {
+      "ts": "2026-10-11T10:48:17.522Z",
+      "action": "draft.verify.heavy.start",
+      "draft": "rev-rec-261011104812",
+      "pid": 25220
+     },
+     {
+      "ts": "2026-10-11T10:48:18.008Z",
+      "action": "workbench.session.binding",
+      "workbench": "pids:cust-learning",
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T10:48:18.898Z",
+      "action": "workbench.session.binding",
+      "workbench": null,
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T10:48:57.342Z",
+      "action": "deliverable.package.create",
+      "domain": "fin",
+      "run_id": "20261011-104857191-8abc474f",
+      "formats": [
+       "md",
+       "pdf"
+      ],
+      "manifest": "deliverables/fin/20261011-104857191-8abc474f/manifest.json"
+     },
+     {
+      "ts": "2026-10-11T10:49:04.515Z",
+      "action": "deliverable.package.create",
+      "domain": "fin",
+      "run_id": "20261011-104904397-abd9ad86",
+      "formats": [
+       "md",
+       "pdf"
+      ],
+      "manifest": "deliverables/fin/20261011-104904397-abd9ad86/manifest.json"
+     },
+     {
+      "ts": "2026-10-11T10:50:54.230Z",
+      "action": "plugin.apply",
+      "ok": true,
+      "disposers": 0,
+      "mode": "service-deferred"
+     },
+     {
+      "ts": "2026-10-11T10:50:55.044Z",
+      "action": "tool.register",
+      "name": "workbench_deliver",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.045Z",
+      "action": "tool.register",
+      "name": "workbench_catalog",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.046Z",
+      "action": "tool.register",
+      "name": "workbench_draft_create",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.047Z",
+      "action": "tool.register",
+      "name": "workbench_draft_list",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.048Z",
+      "action": "tool.register",
+      "name": "workbench_draft_verify",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.049Z",
+      "action": "tool.register",
+      "name": "workbench_draft_preview",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.050Z",
+      "action": "tool.register",
+      "name": "workbench_draft_export",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.050Z",
+      "action": "tool.register",
+      "name": "workbench_verify_heavy",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.051Z",
+      "action": "tool.register",
+      "name": "workbench_install",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.052Z",
+      "action": "tool.register",
+      "name": "workbench_uninstall",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.053Z",
+      "action": "tool.register",
+      "name": "workbench_data_import",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.054Z",
+      "action": "tool.register",
+      "name": "workbench_datasources",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.054Z",
+      "action": "tool.register",
+      "name": "workbench_market",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:50:55.055Z",
+      "action": "skill.register",
+      "name": "workbench-designer",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:13.427Z",
+      "action": "plugin.apply",
+      "ok": true,
+      "disposers": 0,
+      "mode": "service-deferred"
+     },
+     {
+      "ts": "2026-10-11T10:51:14.299Z",
+      "action": "tool.register",
+      "name": "workbench_deliver",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.302Z",
+      "action": "tool.register",
+      "name": "workbench_catalog",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.304Z",
+      "action": "tool.register",
+      "name": "workbench_draft_create",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.305Z",
+      "action": "tool.register",
+      "name": "workbench_draft_list",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.306Z",
+      "action": "tool.register",
+      "name": "workbench_draft_verify",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.308Z",
+      "action": "tool.register",
+      "name": "workbench_draft_preview",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.309Z",
+      "action": "tool.register",
+      "name": "workbench_draft_export",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.310Z",
+      "action": "tool.register",
+      "name": "workbench_verify_heavy",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.311Z",
+      "action": "tool.register",
+      "name": "workbench_install",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.312Z",
+      "action": "tool.register",
+      "name": "workbench_uninstall",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.313Z",
+      "action": "tool.register",
+      "name": "workbench_data_import",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.314Z",
+      "action": "tool.register",
+      "name": "workbench_datasources",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.314Z",
+      "action": "tool.register",
+      "name": "workbench_market",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:51:14.315Z",
+      "action": "skill.register",
+      "name": "workbench-designer",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:36.886Z",
+      "action": "plugin.apply",
+      "ok": true,
+      "disposers": 0,
+      "mode": "service-deferred"
+     },
+     {
+      "ts": "2026-10-11T10:54:37.685Z",
+      "action": "tool.register",
+      "name": "workbench_deliver",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.687Z",
+      "action": "tool.register",
+      "name": "workbench_catalog",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.688Z",
+      "action": "tool.register",
+      "name": "workbench_draft_create",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.689Z",
+      "action": "tool.register",
+      "name": "workbench_draft_list",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.689Z",
+      "action": "tool.register",
+      "name": "workbench_draft_verify",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.691Z",
+      "action": "tool.register",
+      "name": "workbench_draft_preview",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.691Z",
+      "action": "tool.register",
+      "name": "workbench_draft_export",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.692Z",
+      "action": "tool.register",
+      "name": "workbench_verify_heavy",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.693Z",
+      "action": "tool.register",
+      "name": "workbench_install",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.694Z",
+      "action": "tool.register",
+      "name": "workbench_uninstall",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.695Z",
+      "action": "tool.register",
+      "name": "workbench_data_import",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.696Z",
+      "action": "tool.register",
+      "name": "workbench_datasources",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.696Z",
+      "action": "tool.register",
+      "name": "workbench_market",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:37.697Z",
+      "action": "skill.register",
+      "name": "workbench-designer",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:55.712Z",
+      "action": "plugin.apply",
+      "ok": true,
+      "disposers": 0,
+      "mode": "service-deferred"
+     },
+     {
+      "ts": "2026-10-11T10:54:56.528Z",
+      "action": "tool.register",
+      "name": "workbench_deliver",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.529Z",
+      "action": "tool.register",
+      "name": "workbench_catalog",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.530Z",
+      "action": "tool.register",
+      "name": "workbench_draft_create",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.530Z",
+      "action": "tool.register",
+      "name": "workbench_draft_list",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.532Z",
+      "action": "tool.register",
+      "name": "workbench_draft_verify",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.532Z",
+      "action": "tool.register",
+      "name": "workbench_draft_preview",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.534Z",
+      "action": "tool.register",
+      "name": "workbench_draft_export",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.535Z",
+      "action": "tool.register",
+      "name": "workbench_verify_heavy",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.535Z",
+      "action": "tool.register",
+      "name": "workbench_install",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.536Z",
+      "action": "tool.register",
+      "name": "workbench_uninstall",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.537Z",
+      "action": "tool.register",
+      "name": "workbench_data_import",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.538Z",
+      "action": "tool.register",
+      "name": "workbench_datasources",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.538Z",
+      "action": "tool.register",
+      "name": "workbench_market",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:54:56.539Z",
+      "action": "skill.register",
+      "name": "workbench-designer",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:28.981Z",
+      "action": "plugin.apply",
+      "ok": true,
+      "disposers": 0,
+      "mode": "service-deferred"
+     },
+     {
+      "ts": "2026-10-11T10:55:29.796Z",
+      "action": "tool.register",
+      "name": "workbench_deliver",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.797Z",
+      "action": "tool.register",
+      "name": "workbench_catalog",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.798Z",
+      "action": "tool.register",
+      "name": "workbench_draft_create",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.799Z",
+      "action": "tool.register",
+      "name": "workbench_draft_list",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.800Z",
+      "action": "tool.register",
+      "name": "workbench_draft_verify",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.800Z",
+      "action": "tool.register",
+      "name": "workbench_draft_preview",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.801Z",
+      "action": "tool.register",
+      "name": "workbench_draft_export",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.802Z",
+      "action": "tool.register",
+      "name": "workbench_verify_heavy",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.803Z",
+      "action": "tool.register",
+      "name": "workbench_install",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.803Z",
+      "action": "tool.register",
+      "name": "workbench_uninstall",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.804Z",
+      "action": "tool.register",
+      "name": "workbench_data_import",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.805Z",
+      "action": "tool.register",
+      "name": "workbench_datasources",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.806Z",
+      "action": "tool.register",
+      "name": "workbench_market",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:29.806Z",
+      "action": "skill.register",
+      "name": "workbench-designer",
+      "ok": true
+     },
+     {
+      "ts": "2026-10-11T10:55:52.655Z",
+      "action": "identity.operator.upsert",
+      "operator_id": "QA-BIZ",
+      "roles": [
+       "用人经理",
+       "业务负责人",
+       "部门负责人"
+      ],
+      "status": "active"
+     },
+     {
+      "ts": "2026-10-11T10:55:52.656Z",
+      "action": "identity.operator.upsert",
+      "operator_id": "QA-BIZ",
+      "roles": [
+       "用人经理",
+       "业务负责人",
+       "部门负责人"
+      ],
+      "status": "active"
+     },
+     {
+      "ts": "2026-10-11T10:55:52.665Z",
+      "action": "identity.operator.upsert",
+      "operator_id": "QA-RISK",
+      "roles": [
+       "风险负责人",
+       "HRD"
+      ],
+      "status": "active"
+     },
+     {
+      "ts": "2026-10-11T10:55:52.666Z",
+      "action": "identity.operator.upsert",
+      "operator_id": "QA-RISK",
+      "roles": [
+       "风险负责人",
+       "HRD"
+      ],
+      "status": "active"
+     },
+     {
+      "ts": "2026-10-11T10:55:56.205Z",
+      "action": "workflow.instance.start",
+      "instance_id": "WI-MV3PJDYC-13E2FB",
+      "workflow_id": "rec.funnel-weekly@1.0.0",
+      "domain": "rec",
+      "backup": "20261011-105556004-WI-MV3PJDYC-13E2FB"
+     },
+     {
+      "ts": "2026-10-11T10:55:56.206Z",
+      "action": "workflow.instance.start",
+      "instance_id": "WI-MV3PJDYC-13E2FB",
+      "workflow_id": "rec.funnel-weekly@1.0.0",
+      "domain": "rec"
+     },
+     {
+      "ts": "2026-10-11T10:56:08.719Z",
+      "action": "engine.run",
+      "engine": "adapter",
+      "provider": "openai-compatible",
+      "skill": "funnel-analysis",
+      "ok": true,
+      "model": "deepseek-flash",
+      "tokens": 3065
+     },
+     {
+      "ts": "2026-10-11T10:56:09.211Z",
+      "action": "deliverable.package.create",
+      "domain": "rec",
+      "run_id": "20261011-105608860-ea25a2ff",
+      "formats": [
+       "md",
+       "csv",
+       "html",
+       "xlsx",
+       "docx",
+       "pptx",
+       "pdf"
+      ],
+      "manifest": "deliverables/rec/20261011-105608860-ea25a2ff/manifest.json"
+     },
+     {
+      "ts": "2026-10-11T10:56:09.242Z",
+      "action": "workflow.instance.submit_input",
+      "instance_id": "WI-MV3PJDYC-13E2FB",
+      "workflow_id": "rec.funnel-weekly@1.0.0",
+      "status": "completed",
+      "backup": "20261011-105556222-WI-MV3PJDYC-13E2FB"
+     },
+     {
+      "ts": "2026-10-11T10:56:09.243Z",
+      "action": "workflow.instance.submit_input",
+      "instance_id": "WI-MV3PJDYC-13E2FB",
+      "workflow_id": "rec.funnel-weekly@1.0.0",
+      "status": "completed"
+     },
+     {
+      "ts": "2026-10-11T10:56:10.032Z",
+      "action": "workflow.instance.start",
+      "instance_id": "WI-MV3PJON3-B03755",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "domain": "rec",
+      "backup": "20261011-105609855-WI-MV3PJON3-B03755"
+     },
+     {
+      "ts": "2026-10-11T10:56:10.033Z",
+      "action": "workflow.instance.start",
+      "instance_id": "WI-MV3PJON3-B03755",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "domain": "rec"
+     },
+     {
+      "ts": "2026-10-11T10:56:20.032Z",
+      "action": "engine.run",
+      "engine": "adapter",
+      "provider": "openai-compatible",
+      "skill": "offer-evaluation",
+      "ok": true,
+      "model": "deepseek-flash",
+      "tokens": 2380
+     },
+     {
+      "ts": "2026-10-11T10:56:20.035Z",
+      "action": "workflow.instance.submit_input",
+      "instance_id": "WI-MV3PJON3-B03755",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "awaiting_approval",
+      "backup": "20261011-105610052-WI-MV3PJON3-B03755"
+     },
+     {
+      "ts": "2026-10-11T10:56:20.036Z",
+      "action": "workflow.instance.submit_input",
+      "instance_id": "WI-MV3PJON3-B03755",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "awaiting_approval"
+     },
+     {
+      "ts": "2026-10-11T10:56:20.659Z",
+      "action": "workflow.instance.approve",
+      "instance_id": "WI-MV3PJON3-B03755",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "awaiting_approval",
+      "backup": "20261011-105620474-WI-MV3PJON3-B03755"
+     },
+     {
+      "ts": "2026-10-11T10:56:20.660Z",
+      "action": "workflow.instance.approve",
+      "instance_id": "WI-MV3PJON3-B03755",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "awaiting_approval"
+     },
+     {
+      "ts": "2026-10-11T10:56:21.721Z",
+      "action": "deliverable.package.create",
+      "domain": "rec",
+      "run_id": "20261011-105621546-1be4b883",
+      "formats": [
+       "md",
+       "csv",
+       "html",
+       "xlsx",
+       "docx",
+       "pptx",
+       "pdf"
+      ],
+      "manifest": "deliverables/rec/20261011-105621546-1be4b883/manifest.json"
+     },
+     {
+      "ts": "2026-10-11T10:56:21.746Z",
+      "action": "workflow.instance.approve",
+      "instance_id": "WI-MV3PJON3-B03755",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "completed",
+      "backup": "20261011-105621373-WI-MV3PJON3-B03755"
+     },
+     {
+      "ts": "2026-10-11T10:56:21.747Z",
+      "action": "workflow.instance.approve",
+      "instance_id": "WI-MV3PJON3-B03755",
+      "workflow_id": "rec.offer-approve@1.0.0",
+      "status": "completed"
+     },
+     {
+      "ts": "2026-10-11T10:56:23.492Z",
+      "action": "data.import",
+      "domain": "cust-learning",
+      "table": "enrollments.csv",
+      "rows": 1,
+      "mode": "strict",
+      "backup": "20261011T105623-import-cust-learning-enrollments"
+     },
+     {
+      "ts": "2026-10-11T10:56:23.493Z",
+      "action": "data.import",
+      "domain": "cust-learning",
+      "table": "enrollments",
+      "rows": 1,
+      "mode": "strict"
+     },
+     {
+      "ts": "2026-10-11T10:56:23.891Z",
+      "action": "draft.create",
+      "draft": "rev-rec-261011105623",
+      "kind": "revise",
+      "target": "rec"
+     },
+     {
+      "ts": "2026-10-11T10:56:26.055Z",
+      "action": "draft.verify",
+      "draft": "rev-rec-261011105623",
+      "ok": true,
+      "baseline": "pass",
+      "heavy": "not-run"
+     },
+     {
+      "ts": "2026-10-11T10:56:28.396Z",
+      "action": "draft.preview",
+      "draft": "rev-rec-261011105623",
+      "ok": true,
+      "bytes": 437572
+     },
+     {
+      "ts": "2026-10-11T10:56:28.717Z",
+      "action": "draft.verify.heavy.start",
+      "draft": "rev-rec-261011105623",
+      "pid": 8988
+     },
+     {
+      "ts": "2026-10-11T10:56:29.223Z",
+      "action": "workbench.session.binding",
+      "workbench": "pids:cust-learning",
+      "session": null
+     },
+     {
+      "ts": "2026-10-11T10:56:30.110Z",
+      "action": "workbench.session.binding",
+      "workbench": null,
+      "session": null
+     }
+    ]
+   },
+   "note": "http=200"
+  },
+  {
+   "area": "端点",
+   "item": "交付物端点",
+   "pass": {
+    "fin": [],
+    "rec": []
+   },
+   "note": "http=200"
+  },
+  {
+   "area": "端点",
+   "item": "工作流库",
+   "pass": true,
+   "note": "http=200"
+  },
+  {
+   "area": "端点",
+   "item": "按钮清零表",
+   "pass": [
+    {
+     "id": "preset-apply",
+     "label": "选/用（apply）",
+     "route": "POST /workbench/api/apply",
+     "audit": "preset.apply"
+    },
+    {
+     "id": "preset-save",
+     "label": "存（save）",
+     "route": "POST /workbench/api/save",
+     "audit": "preset.save"
+    },
+    {
+     "id": "preset-switch",
+     "label": "切（switch）",
+     "route": "POST /workbench/api/switch",
+     "audit": "preset.switch"
+    },
+    {
+     "id": "preset-new",
+     "label": "新建（派生 Scene）",
+     "route": "POST /workbench/api/preset-new",
+     "audit": "preset.new"
+    },
+    {
+     "id": "preset-edit",
+     "label": "编辑当前 preset",
+     "route": "POST /workbench/api/preset-edit",
+     "audit": "preset.edit"
+    },
+    {
+     "id": "gt-engine",
+     "label": "跑一次 GT（经引擎）",
+     "route": "POST /workbench/api/engine-run",
+     "audit": "engine.run"
+    },
+    {
+     "id": "wf-run",
+     "label": "工作流·发起",
+     "route": "POST /workbench/api/workflow-run",
+     "audit": "workflow.run + deliverable.create"
+    },
+    {
+     "id": "domain-submit",
+     "label": "域表单·提交",
+     "route": "POST /workbench/api/submit",
+     "audit": "deliverable.create"
+    },
+    {
+     "id": "f7-check",
+     "label": "F7 网络自检",
+     "route": "GET /workbench/api/scenes",
+     "audit": "（读操作）"
+    },
+    {
+     "id": "f8-tools",
+     "label": "F8 查看 tools-versions",
+     "route": "GET /workbench/api/tools-versions",
+     "audit": "（读操作）"
+    },
+    {
+     "id": "f8-rollback",
+     "label": "F8 回退演练（dry-run）",
+     "route": "POST /workbench/api/rollback-dryrun",
+     "audit": "rollback.dryrun"
+    },
+    {
+     "id": "f11-report",
+     "label": "F11 自检报告",
+     "route": "GET /workbench/api/audit",
+     "audit": "（读操作）"
+    },
+    {
+     "id": "delivery-all",
+     "label": "生成全部交付格式",
+     "route": "POST /workbench/api/deliver",
+     "audit": "deliverable.package.create"
+    },
+    {
+     "id": "delivery-format",
+     "label": "生成单格式交付物",
+     "route": "POST /workbench/api/deliver",
+     "audit": "deliverable.package.create"
+    }
+   ],
+   "note": "http=200"
+  },
+  {
+   "area": "端点",
+   "item": "工具版本",
+   "pass": {
+    "content": "(missing)"
+   },
+   "note": "http=200"
+  },
+  {
+   "area": "域数据",
+   "item": "strat 数据资产",
+   "pass": true,
+   "note": "http=200 tables=2"
+  },
+  {
+   "area": "域数据",
+   "item": "strat 表/行",
+   "pass": true,
+   "note": "tables=2 rows=30"
+  },
+  {
+   "area": "域数据",
+   "item": "mkt-on 数据资产",
+   "pass": true,
+   "note": "http=200 tables=3"
+  },
+  {
+   "area": "域数据",
+   "item": "mkt-on 表/行",
+   "pass": true,
+   "note": "tables=3 rows=47"
+  },
+  {
+   "area": "域数据",
+   "item": "mkt-off 数据资产",
+   "pass": true,
+   "note": "http=200 tables=3"
+  },
+  {
+   "area": "域数据",
+   "item": "mkt-off 表/行",
+   "pass": true,
+   "note": "tables=3 rows=42"
+  },
+  {
+   "area": "域数据",
+   "item": "sales 数据资产",
+   "pass": true,
+   "note": "http=200 tables=3"
+  },
+  {
+   "area": "域数据",
+   "item": "sales 表/行",
+   "pass": true,
+   "note": "tables=3 rows=47"
+  },
+  {
+   "area": "域数据",
+   "item": "fin 数据资产",
+   "pass": true,
+   "note": "http=200 tables=4"
+  },
+  {
+   "area": "域数据",
+   "item": "fin 表/行",
+   "pass": true,
+   "note": "tables=4 rows=75"
+  },
+  {
+   "area": "域数据",
+   "item": "rec 数据资产",
+   "pass": true,
+   "note": "http=200 tables=3"
+  },
+  {
+   "area": "域数据",
+   "item": "rec 表/行",
+   "pass": true,
+   "note": "tables=3 rows=50"
+  },
+  {
+   "area": "域数据",
+   "item": "trn 数据资产",
+   "pass": true,
+   "note": "http=200 tables=2"
+  },
+  {
+   "area": "域数据",
+   "item": "trn 表/行",
+   "pass": true,
+   "note": "tables=2 rows=32"
+  },
+  {
+   "area": "域数据",
+   "item": "prf 数据资产",
+   "pass": true,
+   "note": "http=200 tables=2"
+  },
+  {
+   "area": "域数据",
+   "item": "prf 表/行",
+   "pass": true,
+   "note": "tables=2 rows=32"
+  },
+  {
+   "area": "域数据",
+   "item": "comp 数据资产",
+   "pass": true,
+   "note": "http=200 tables=2"
+  },
+  {
+   "area": "域数据",
+   "item": "comp 表/行",
+   "pass": true,
+   "note": "tables=2 rows=28"
+  },
+  {
+   "area": "域数据",
+   "item": "ben 数据资产",
+   "pass": true,
+   "note": "http=200 tables=3"
+  },
+  {
+   "area": "域数据",
+   "item": "ben 表/行",
+   "pass": true,
+   "note": "tables=3 rows=44"
+  },
+  {
+   "area": "域数据",
+   "item": "admin 数据资产",
+   "pass": true,
+   "note": "http=200 tables=2"
+  },
+  {
+   "area": "域数据",
+   "item": "admin 表/行",
+   "pass": true,
+   "note": "tables=2 rows=34"
+  },
+  {
+   "area": "域数据",
+   "item": "cmp 数据资产",
+   "pass": true,
+   "note": "http=200 tables=2"
+  },
+  {
+   "area": "域数据",
+   "item": "cmp 表/行",
+   "pass": true,
+   "note": "tables=2 rows=34"
+  },
+  {
+   "area": "域数据",
+   "item": "er-eap 数据资产",
+   "pass": true,
+   "note": "http=200 tables=2"
+  },
+  {
+   "area": "域数据",
+   "item": "er-eap 表/行",
+   "pass": true,
+   "note": "tables=2 rows=29"
+  },
+  {
+   "area": "action",
+   "item": "buttons 清零表条目数",
+   "pass": true,
+   "note": "count=14"
+  },
+  {
+   "area": "勾稽",
+   "item": "场景→技能→工作流一致性",
+   "pass": true,
+   "note": "LINT PASS gt_entries=42 gt_unique=39 domains=12 violations=0"
+  },
+  {
+   "area": "勾稽",
+   "item": "场景引用工作流均存在",
+   "pass": true,
+   "note": "workflows=78"
+  },
+  {
+   "area": "勾稽",
+   "item": "数据字典↔落地表一致性",
+   "pass": true,
+   "note": "CHECK_DONE tables=46 issues=0 → reports/data-consistency.csv"
+  },
+  {
+   "area": "勾稽",
+   "item": "交付物↔审计(deliverable create)",
+   "pass": true,
+   "note": "deliverables=1363 audit_create=29"
+  },
+  {
+   "area": "勾稽",
+   "item": "引擎调用可追溯(tokens/stop)",
+   "pass": true,
+   "note": "engine.run=137 deterministic_mode=true（聊天通道由 delivery-ui/chat 验收单独取证）"
+  },
+  {
+   "area": "交付",
+   "item": "驾驶舱交付中心入口",
+   "pass": true,
+   "note": "http=200 bytes=332326"
+  },
+  {
+   "area": "交付",
+   "item": "HTTP 生成 md+pdf",
+   "pass": true,
+   "note": "http=200 run=20261011-105658150-31e5581e"
+  },
+  {
+   "area": "交付",
+   "item": "PDF 下载",
+   "pass": true,
+   "note": "http=200 bytes=84338"
+  },
+  {
+   "area": "交付",
+   "item": "交付包列表",
+   "pass": true,
+   "note": "http=200 count=11"
+  }
+ ]
+}

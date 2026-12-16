@@ -634,6 +634,26 @@
           "evidence": ["app_page_url"]
         },
         {
+          "id": "workbench.connection-retry",
+          "label": "连接中断横幅：手动重试",
+          "kind": "click",
+          "tier": "local",
+          "precondition": "connection_banner_visible",
+          "selectors": ["重试"],
+          "read": ["runtime_status"],
+          "evidence": ["screenshot", "runtime_status"]
+        },
+        {
+          "id": "workbench.server-log",
+          "label": "运行与回退：查看服务日志与重启记录",
+          "kind": "click",
+          "tier": "local",
+          "precondition": "system_view_open",
+          "selectors": ["查看服务日志"],
+          "read": ["runtime_status", "server_logs"],
+          "evidence": ["screenshot", "runtime_status"]
+        },
+        {
           "id": "workbench.custom",
           "label": "打开制作我的工作台（三步向导）",
           "kind": "click",

@@ -43,10 +43,18 @@ window.__ModuleLoader__.load({
 
 		async function api(op, body, qs) {
 			const url = API + "/" + op + (qs ? "?" + qs : "");
-			const options = GETOPS.has(op)
-				? {}
-				: { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body || {}) };
-			const response = await fetch(url, options);
+			const hasBody = body !== undefined && body !== null;
+			const options = (hasBody || !GETOPS.has(op))
+				? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body || {}) }
+				: {};
+			let response;
+			try {
+				response = await fetch(url, options);
+			} catch (error) {
+				reportConnection(false);
+				throw error;
+			}
+			reportConnection(true);
 			const text = await response.text();
 			let payload = null;
 			try {
@@ -56,6 +64,40 @@ window.__ModuleLoader__.load({
 			}
 			if (!response.ok) throw new Error((payload && (payload.error || payload.message)) || `HTTP ${response.status}`);
 			return payload;
+		}
+
+		// dev11：本地服务连通性跟踪（连接横幅 + 自动重试由 api() 统一上报）。
+		const connection = { failing: false, failingSince: 0, recoveredAt: 0, listeners: new Set() };
+
+		function reportConnection(ok) {
+			if (ok) {
+				if (connection.failing) {
+					connection.failing = false;
+					connection.recoveredAt = Date.now();
+				}
+			} else if (!connection.failing) {
+				connection.failing = true;
+				connection.failingSince = Date.now();
+			}
+			connection.listeners.forEach((listener) => {
+				try {
+					listener();
+				} catch {
+					// 通知失败不影响主流程
+				}
+			});
+		}
+
+		function useConnection() {
+			const [state, setState] = useState({ failing: connection.failing, recoveredAt: connection.recoveredAt });
+			useEffect(() => {
+				const listener = () => setState({ failing: connection.failing, recoveredAt: connection.recoveredAt });
+				connection.listeners.add(listener);
+				return () => {
+					connection.listeners.delete(listener);
+				};
+			}, []);
+			return state;
 		}
 
 		const css = {
@@ -132,7 +174,45 @@ window.__ModuleLoader__.load({
 			progress: { height: "8px", background: "#e8edf3", borderRadius: "999px", overflow: "hidden" },
 			progressFill: { height: "100%", background: "#1458d4" },
 			divider: { height: "1px", background: "#e4e7ec", margin: "10px 0" },
+			bannerWarn: { background: "#fffaeb", border: "1px solid #fedf89", color: "#b54708", borderRadius: "8px", padding: "8px 12px", marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px", fontSize: "12.5px" },
+			bannerInfo: { background: "#eff4ff", border: "1px solid #c7d7fe", color: "#175cd3", borderRadius: "8px", padding: "8px 12px", marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px", fontSize: "12.5px" },
+			bannerOk: { background: "#ecfdf3", border: "1px solid #abefc6", color: "#067647", borderRadius: "8px", padding: "8px 12px", marginBottom: "10px", fontSize: "12.5px" },
+			logPre: { maxHeight: "200px", overflow: "auto", background: "#0b1220", color: "#d9e2f1", border: "1px solid #1f2a44", borderRadius: "8px", padding: "10px 12px", fontSize: "11.5px", lineHeight: 1.55, whiteSpace: "pre-wrap", wordBreak: "break-all", margin: "6px 0" },
+			navWrap: { display: "flex", gap: "4px", flexWrap: "wrap", background: "#e9edf2", padding: "3px", borderRadius: "10px", border: "1px solid #dde3ea" },
+			navBtn: { borderColor: "transparent", background: "transparent", color: "#475467", padding: "5px 11px", borderRadius: "8px" },
+			navOn: { background: "#ffffff", borderColor: "#ffffff", color: "#101828", fontWeight: 650, boxShadow: "0 1px 2px rgba(16,24,40,.14)" },
+			titleBlock: { display: "flex", flexDirection: "column", gap: "1px", marginRight: "6px" },
+			subtitle: { color: "#98a2b3", fontSize: "11px" },
+			thumbWrap: { position: "relative", borderRadius: "8px", overflow: "hidden", border: "1px solid #e4e7ec", background: "#0b1220" },
+			stepper: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))", gap: "8px", marginBottom: "12px" },
+			stepOn: { border: "1px solid #b2ccff", background: "#eff4ff" },
 		};
+
+		// dev11：面板级 CSS（hover / focus / clamp / 滚动条等 inline 样式无法表达的交互状态）。
+		const PANEL_CSS = `
+.uw-root { --uw-ease: 150ms cubic-bezier(.2,.6,.35,1); }
+.uw-root * { transition: background-color var(--uw-ease), border-color var(--uw-ease), box-shadow var(--uw-ease), transform var(--uw-ease); }
+.uw-btn { font-weight: 600; }
+.uw-btn:hover { border-color: #98a2b3; box-shadow: 0 1px 2px rgba(16,24,40,.08); }
+.uw-btn:active { transform: translateY(1px); }
+.uw-btn:disabled { opacity: .55; cursor: not-allowed; }
+.uw-btn:focus-visible { outline: 2px solid #84adff; outline-offset: 1px; }
+.uw-navbtn { border-radius: 8px; }
+.uw-input:focus { outline: none; border-color: #84adff; box-shadow: 0 0 0 3px rgba(132,173,255,.28); }
+.uw-domain-card { display: flex; flex-direction: column; min-height: 172px; }
+.uw-domain-card:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(16,24,40,.10); border-color: #cfd7e2; }
+.uw-clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.uw-clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.uw-thumb img { transition: transform 260ms ease; }
+.uw-thumb:hover img { transform: scale(1.035); }
+.uw-mkt-card { display: flex; flex-direction: column; gap: 8px; }
+.uw-mkt-card:hover { box-shadow: 0 6px 16px rgba(16,24,40,.10); border-color: #cfd7e2; }
+.uw-tablewrap tbody tr:hover td { background: #f8fafc; }
+.uw-tablewrap::-webkit-scrollbar { width: 8px; height: 8px; }
+.uw-tablewrap::-webkit-scrollbar-thumb { background: #cfd7e2; border-radius: 999px; }
+.uw-tablewrap::-webkit-scrollbar-track { background: transparent; }
+.uw-tag { font-weight: 600; }
+`;
 
 		const DOMAIN_ORDER = [
 			["strat", "战略 STRAT", "#1458d4"],
@@ -232,11 +312,11 @@ window.__ModuleLoader__.load({
 				kind === "d" ? css.danger : null,
 				extra || null,
 			);
-			return h("button", { type: "button", style, onClick, disabled: !!(extra && extra.disabled) }, label);
+			return h("button", { type: "button", className: "uw-btn", "data-kind": kind || "n", style, onClick, disabled: !!(extra && extra.disabled) }, label);
 		}
 
 		function Card(title, ...children) {
-			return h("section", { style: css.card }, title ? h("h2", { style: css.h2 }, title) : null, ...children);
+			return h("section", { className: "uw-card", style: css.card }, title ? h("h2", { style: css.h2 }, title) : null, ...children);
 		}
 
 		function Tag(text, tone) {
@@ -245,7 +325,7 @@ window.__ModuleLoader__.load({
 			if (tone === "warn") Object.assign(style, { background: "#fffaeb", color: "#b54708", borderColor: "#fedf89" });
 			if (tone === "bad") Object.assign(style, { background: "#fef3f2", color: "#b42318", borderColor: "#fecdca" });
 			if (tone === "p") Object.assign(style, { background: "#eff4ff", color: "#175cd3", borderColor: "#c7d7fe" });
-			return h("span", { style }, text);
+			return h("span", { className: "uw-tag", style }, text);
 		}
 
 		function Stat(label, value, note, tone) {
@@ -270,6 +350,7 @@ window.__ModuleLoader__.load({
 		function Inp(value, onChange, placeholder, type) {
 			return h("input", {
 				type: type || "text",
+				className: "uw-input",
 				value: value == null ? "" : value,
 				placeholder: placeholder || "",
 				style: css.input,
@@ -279,6 +360,7 @@ window.__ModuleLoader__.load({
 
 		function Area(value, onChange, placeholder) {
 			return h("textarea", {
+				className: "uw-input",
 				value: value == null ? "" : value,
 				placeholder: placeholder || "",
 				rows: 3,
@@ -299,7 +381,7 @@ window.__ModuleLoader__.load({
 				}, value == null ? "" : String(value)));
 				return h("tr", { key: rowIndex }, ...cells);
 			}));
-			return h("div", { style: { overflow: "auto", border: "1px solid #e4e7ec", borderRadius: "8px" } },
+			return h("div", { className: "uw-tablewrap", style: { overflow: "auto", border: "1px solid #e4e7ec", borderRadius: "8px" } },
 				h("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: "12px" } }, head, body));
 		}
 
@@ -650,8 +732,14 @@ window.__ModuleLoader__.load({
 						Stat("待审批", domainInstances.filter((item) => item.status === "awaiting_approval").length),
 						Stat("已完成", domainInstances.filter((item) => item.status === "completed").length))),
 				Card("业务脉搏", h(DomainPulse, { id, domainData: data, metric })),
-				h("div", { style: css.row, marginBottom: "8px" },
-					["flows", "actions", "tables", "approvals", "outputs", "outcome", "history"].map((name) => Btn({
+				h("div", { style: Object.assign({}, css.row, { marginBottom: "10px" }) },
+					h("div", { style: css.navWrap }, ...["flows", "actions", "tables", "approvals", "outputs", "outcome", "history"].map((name) => h("button", {
+						key: name,
+						type: "button",
+						className: "uw-btn uw-navbtn",
+						style: Object.assign({}, css.btn, css.navBtn, tab === name ? css.navOn : null),
+						onClick: () => setTab(name),
+					}, {
 						flows: "工作模块",
 						actions: "待办与风险",
 						tables: "数据台账",
@@ -659,7 +747,7 @@ window.__ModuleLoader__.load({
 						outputs: "交付物",
 						outcome: "成效复盘",
 						history: "运行记录",
-					}[name], () => setTab(name), tab === name ? "p" : null))),
+					}[name])))),
 				tab === "flows" && design ? h("div", null,
 					...design.modules.map((module) => h("details", {
 						key: module.id,
@@ -823,21 +911,27 @@ window.__ModuleLoader__.load({
 		function DomainsView({ strategy, definitions, instances, designs, domains, onOpen }) {
 			const customCount = domains.filter((item) => item[3]).length;
 			return h("div", null,
-				Card(customCount ? `域工作台（13 内置 + ${customCount} 自定义）` : "13 域工作台", h("div", { style: css.muted }, "每个域包含经营路径、6 条流程、数据台账、审批、交付物和复盘；自定义域来自「自定义工作台」的合入产物。")),
+				Card(customCount ? `域工作台（13 内置 + ${customCount} 自定义）` : "13 域工作台", h("div", { style: css.muted }, "每个域包含经营路径、6 条流程、数据台账、审批、交付物和复盘；卡片标题始终显示域名称，自定义域带「自定义」徽标。")),
 				h("div", { style: css.grid3 }, ...domains.map(([id, label, color, custom]) => {
 					const metric = strategy.domains.find((item) => item.domain === id);
 					const domainInstances = instances.filter((item) => item.domain === id);
 					const design = designs.find((item) => item.domain === id);
+					const title = label || (id ? String(id).toUpperCase() : "未命名域");
+					const accent = color || "#1458d4";
+					const pending = domainInstances.filter((item) => item.status === "awaiting_approval").length;
 					return h("button", {
 						key: id,
 						type: "button",
+						className: "uw-btn uw-domain-card",
+						title: `进入 ${title} 工作台`,
 						onClick: () => onOpen(id),
-						style: Object.assign({}, css.card, { margin: 0, textAlign: "left", cursor: "pointer", borderTop: "3px solid " + color }),
+						style: Object.assign({}, css.card, { margin: 0, textAlign: "left", cursor: "pointer", borderTop: "3px solid " + accent, padding: "12px 14px" }),
 					},
-						h("div", { style: css.row }, h("b", null, label), custom ? Tag("自定义", "warn") : null, h("span", { style: css.space }), Tag(domainInstances.filter((item) => item.status === "awaiting_approval").length + " 待审批")),
-						h("div", { style: css.muted }, metric ? metric.north_star + "：" + nice(metric.actual) + " " + metric.unit : "指标加载中"),
-						h("div", { style: css.small, marginTop: "5px" }, DOMAIN_JOURNEY[id] || "自定义域：模块/事项/流程由该域合入的设计文件驱动。"),
-						h("div", { style: css.row, marginTop: "8px" }, Tag((design?.modules.length || 3) + " 模块"), Tag((design?.modules.reduce((sum, module) => sum + module.items.length, 0) || 6) + " 事项"), Tag(domainInstances.length + " 个实例"), Btn("进入域工作台", () => onOpen(id), "p")));
+						h("div", { style: css.row }, h("b", { style: { fontSize: "13.5px", color: "#101828" } }, title), custom ? Tag("自定义", "warn") : null, h("span", { style: css.space }), pending ? Tag(pending + " 待审批", "warn") : Tag("无待审批", "ok")),
+						h("div", { style: Object.assign({}, css.muted, { marginTop: "2px" }) }, metric ? metric.north_star : "指标加载中"),
+						h("div", { style: { fontSize: "20px", fontWeight: 750, lineHeight: 1.3, color: accent } }, metric ? nice(metric.actual) + " " + metric.unit : "—"),
+						h("div", { className: "uw-clamp2", style: Object.assign({}, css.small, { marginTop: "2px" }) }, DOMAIN_JOURNEY[id] || "自定义域：模块/事项/流程由该域合入的设计文件驱动。"),
+						h("div", { style: Object.assign({}, css.row, { marginTop: "auto", paddingTop: "8px" }) }, Tag((design?.modules.length || 3) + " 模块"), Tag((design?.modules.reduce((sum, module) => sum + module.items.length, 0) || 6) + " 事项"), Tag(domainInstances.length + " 个实例"), h("span", { style: css.space }), Btn("进入域工作台", () => onOpen(id), "p")));
 				})));
 		}
 
@@ -923,7 +1017,7 @@ window.__ModuleLoader__.load({
 				])) : h("div", { style: css.muted }, "暂无审计事件。")));
 		}
 
-		function SystemView({ tools, backups, onRefresh }) {
+		function SystemView({ tools, backups, onRefresh, runtimeStatus }) {
 			const [plan, setPlan] = useState(null);
 			const rollback = async () => {
 				try {
@@ -941,7 +1035,27 @@ window.__ModuleLoader__.load({
 						Btn("F11 自检", onRefresh)),
 					plan ? h("pre", { style: { maxHeight: "180px", overflow: "auto", background: "#f8fafc", border: "1px solid #e4e7ec", borderRadius: "8px", padding: "8px", marginTop: "8px" } }, JSON.stringify(plan, null, 2)) : null,
 					h("pre", { style: { maxHeight: "240px", overflow: "auto", background: "#f8fafc", border: "1px solid #e4e7ec", borderRadius: "8px", padding: "8px", marginTop: "8px" } }, (tools && tools.content) || "加载中…")),
-				Card("备份（最近 30 次）", backups.length ? Table(["备份", "原因", "文件数", "时间"], backups.map((item) => [item.id, item.reason, item.file_count, item.created_at])) : h("div", { style: css.muted }, "尚无备份。")));
+				Card("备份（最近 30 次）", backups.length ? Table(["备份", "原因", "文件数", "时间"], backups.map((item) => [item.id, item.reason, item.file_count, item.created_at])) : h("div", { style: css.muted }, "尚无备份。")),
+				Card("服务日志与重启记录",
+					runtimeStatus
+						? h("div", null,
+							h("div", { style: css.row },
+								Tag(runtimeStatus.exhausted ? "服务已停止自动重启（见日志）" : "本地服务运行中", runtimeStatus.exhausted ? "bad" : "ok"),
+								Tag(`端口 ${runtimeStatus.port == null ? "—" : runtimeStatus.port}`, "p"),
+								Tag(`PID ${runtimeStatus.pid == null ? "—" : runtimeStatus.pid}`),
+								runtimeStatus.last_exit ? Tag(`上次退出码 ${runtimeStatus.last_exit.code}`, "warn") : null),
+							h("div", { style: Object.assign({}, css.small, { marginTop: "6px" }) }, `日志目录：${runtimeStatus.log_dir || "—"}`),
+							(runtimeStatus.attempts || []).length
+								? Table(["时间", "退出码", "尝试", "端口", "结果"], runtimeStatus.attempts.map((item) => [item.at, String(item.exit_code), `第 ${item.attempt} 次`, String(item.port), item.ok ? "成功" : `失败：${item.error || "—"}`]))
+								: h("div", { style: css.muted }, "本次会话尚无自动重启记录。"),
+							h("div", { style: Object.assign({}, css.h3, { marginTop: "10px" }) }, "tauri-web.log 尾部"),
+							h("pre", { style: css.logPre }, (runtimeStatus.logs && runtimeStatus.logs.web) || "（无）"),
+							h("div", { style: css.h3 }, "tauri-web.err.log 尾部"),
+							h("pre", { style: css.logPre }, (runtimeStatus.logs && runtimeStatus.logs.err) || "（无）"),
+							runtimeStatus.logs && runtimeStatus.logs.exit
+								? h("div", null, h("div", { style: css.h3 }, "server-exit.log 尾部"), h("pre", { style: css.logPre }, runtimeStatus.logs.exit))
+								: null)
+						: h("div", { style: css.muted }, "运行时标记不可用（如开发壳或旧版宿主）。日志目录：{项目}/.dsh-home/logs（tauri-web.log / tauri-web.err.log / server-exit.log）。")));
 		}
 
 		// ———— 4.0.0-dev8 集成层：自定义工作台 / 升级与兼容 / 集成中心 ————
@@ -1259,15 +1373,17 @@ window.__ModuleLoader__.load({
 			const shots = entry.screenshots || [];
 			const [index, setIndex] = useState(0);
 			const [zoom, setZoom] = useState(false);
-			if (!shots.length) {
-				return h("div", { style: { height: "132px", display: "grid", placeItems: "center", background: "#f8fafc", border: "1px solid #e4e7ec", borderRadius: "8px" } },
-					h("span", { style: { fontSize: "26px", color: "#98a2b3" } }, "▦"));
+			const [broken, setBroken] = useState(false);
+			const shot = shots.length ? shots[Math.min(index, shots.length - 1)] : null;
+			const url = shot ? (shot.url || ("/workbench/api/custom/catalog/asset?id=" + encodeURIComponent(entry.id) + "&file=" + encodeURIComponent(shot.file || ""))) : "";
+			if (!shots.length || broken) {
+				return h("div", { style: { height: "148px", display: "grid", placeItems: "center", alignContent: "center", gap: "4px", background: "#f8fafc", border: "1px solid #e4e7ec", borderRadius: "8px", color: "#98a2b3" } },
+					h("span", { style: { fontSize: "24px" } }, "▦"),
+					h("span", { style: { fontSize: "11.5px" } }, shots.length ? "截图暂不可用（重试刷新目录）" : "暂无截图"));
 			}
-			const shot = shots[Math.min(index, shots.length - 1)];
-			const url = shot.url || ("/workbench/api/custom/catalog/asset?id=" + encodeURIComponent(entry.id) + "&file=" + encodeURIComponent(shot.file || ""));
 			return h("div", null,
-				h("div", { style: { position: "relative", borderRadius: "8px", overflow: "hidden", border: "1px solid #e4e7ec", background: "#0b1220" } },
-					h("img", { src: url, alt: shot.alt || entry.name, style: { display: "block", width: "100%", height: "132px", objectFit: "cover", cursor: "zoom-in" }, onClick: () => setZoom(true), loading: "lazy" }),
+				h("div", { className: "uw-thumb", style: css.thumbWrap },
+					h("img", { src: url, alt: shot.alt || entry.name, style: { display: "block", width: "100%", height: "148px", objectFit: "cover", cursor: "zoom-in" }, onClick: () => setZoom(true), loading: "lazy", onError: () => setBroken(true) }),
 					shots.length > 1 ? h("div", { style: { position: "absolute", right: "6px", bottom: "6px", display: "flex", gap: "4px", alignItems: "center" } },
 						Btn("‹", () => setIndex((index - 1 + shots.length) % shots.length), null, { padding: "0 7px" }),
 						h("span", { style: { color: "#fff", fontSize: "11px", background: "rgba(15,23,42,.6)", borderRadius: "999px", padding: "1px 7px" } }, `${index + 1}/${shots.length}`),
@@ -1281,7 +1397,7 @@ window.__ModuleLoader__.load({
 			const status = installedEntry
 				? (updateRecord && updateRecord.status === "update-available" ? `可更新 → ${updateRecord.latest}` : "已安装")
 				: null;
-			return h("section", { style: Object.assign({}, css.card, { margin: 0, display: "flex", flexDirection: "column", gap: "8px" }) },
+			return h("section", { className: "uw-card uw-mkt-card", style: Object.assign({}, css.card, { margin: 0 }) },
 				MarketScreenshot({ entry }),
 				h("div", { style: css.row },
 					h("b", null, entry.name),
@@ -1333,7 +1449,15 @@ window.__ModuleLoader__.load({
 			const state = workbenchState || { added: [], favorites: [], pinned: [], enabled: true };
 			const entries = catalog.workbenches || [];
 			const installedByCatalog = new Map();
-			for (const item of installed) installedByCatalog.set(item.catalog_id || `pids:${item.id}`, item);
+			for (const item of installed) {
+				// 关联键归一化：目录条目 id（pids:<域>）与安装记录（install.catalog_id / id）建立多键映射，
+				// 保证"已安装样例"在目录卡片上显示「打开/卸载」而不是「安装」。
+				const raw = String(item.id || "");
+				const keys = new Set([item.catalog_id, raw, raw ? (raw.startsWith("pids:") ? raw : `pids:${raw}`) : null]);
+				for (const key of keys) {
+					if (key) installedByCatalog.set(key, item);
+				}
+			}
 			const updateById = new Map(((updates && updates.records) || []).map((record) => [record.identity, record]));
 			const favorites = new Set(state.favorites || []);
 
@@ -1545,13 +1669,23 @@ window.__ModuleLoader__.load({
 				"已安装并能在侧边栏「⧉ 名称」打开",
 				"已导入一条真实数据（或确认用样例数据）",
 			];
+			const stepCard = (num, stepTitle, desc, on) => h("div", {
+				key: num,
+				style: Object.assign({}, css.card, on ? css.stepOn : null, { margin: 0, padding: "10px 12px", display: "flex", gap: "10px", alignItems: "flex-start" }),
+			},
+				h("span", { style: { width: "22px", height: "22px", borderRadius: "999px", display: "grid", placeItems: "center", background: on ? "#1458d4" : "#e9edf2", color: on ? "#fff" : "#475467", fontSize: "12px", fontWeight: 700, flex: "none" } }, String(num)),
+				h("div", { style: { minWidth: 0 } }, h("div", { style: css.h3 }, stepTitle), h("div", { style: css.small }, desc)));
+			const stepCards = [
+				stepCard(1, "交给 Agent", "复制开发指令，或打开开发规范离线阅读", true),
+				stepCard(2, "装到本机自测", "安装（装上即用）后逐项勾选自测清单", drafts.some((draft) => draft.verify && draft.verify.ok)),
+				stepCard(3, "导出并登记", "导出工作台包并登记到本地 / 企业目录源", false),
+			];
 			return h("div", null,
 				Card("制作我的工作台 · 三步",
 					h("div", { style: css.muted }, "遵循规范开发、安装并自测；想给别人用时，第三步导出包并登记到目录。"),
 					h("div", { style: Object.assign({}, css.row, { marginTop: "8px" }) },
-						Btn("打开开发规范", () => window.open("/workbench/api/custom/development-guide", "_blank")),
-						h("span", { style: css.space }),
-						h("span", { style: css.small }, "第 1 步交给 Agent → 第 2 步装到本机自测 → 第 3 步导出并登记")),
+						Btn("打开开发规范", () => window.open("/workbench/api/custom/development-guide", "_blank"))),
+					h("div", { style: Object.assign({}, css.stepper, { marginTop: "10px", marginBottom: 0 }) }, ...stepCards),
 					note ? h("div", { style: Object.assign({}, css.small, { marginTop: "6px" }) }, note) : null),
 				Card("第一步 · 把开发指令交给 Agent",
 					h("div", { style: css.grid3 },
@@ -1706,10 +1840,13 @@ window.__ModuleLoader__.load({
 			const [workflowId, setWorkflowId] = useState(null);
 			const [instance, setInstance] = useState(null);
 			const [error, setError] = useState("");
+			const connection = useConnection();
+			const [runtimeStatus, setRuntimeStatus] = useState(null);
+			const [recoveredNotice, setRecoveredNotice] = useState("");
 
 			const refresh = useCallback(async () => {
 				try {
-					const [nextStrategy, nextDefinitions, nextDesignIndex, nextInstances, nextDeliveries, nextAudit, nextMetrics, nextBackups, nextOperators, nextTools, nextDomainsIndex, nextDrafts, nextUpgrade, nextIntegration, nextInstalled, nextCatalog, nextDatasources, nextState, nextUpdates] = await Promise.all([
+					const [nextStrategy, nextDefinitions, nextDesignIndex, nextInstances, nextDeliveries, nextAudit, nextMetrics, nextBackups, nextOperators, nextTools, nextDomainsIndex, nextDrafts, nextUpgrade, nextIntegration, nextInstalled, nextCatalog, nextDatasources, nextState, nextUpdates, nextRuntime] = await Promise.all([
 						api("strategy/overview"),
 						api("workflow-definitions"),
 						api("domain-work-design"),
@@ -1729,6 +1866,7 @@ window.__ModuleLoader__.load({
 						api("datasources"),
 						api("custom/state").catch(() => null),
 						api("custom/check-updates").catch(() => null),
+						api("runtime-status").catch(() => null),
 					]);
 					const domainIds = ((nextDomainsIndex && nextDomainsIndex.domains) || []).map((item) => item.id);
 					const designIds = domainIds.length ? domainIds : DOMAIN_ORDER.map(([id]) => id);
@@ -1753,6 +1891,7 @@ window.__ModuleLoader__.load({
 					setWorkbenchState(nextState && nextState.state ? nextState.state : null);
 					setUpdates(nextUpdates && nextUpdates.records ? nextUpdates : null);
 					setDatasources(nextDatasources || null);
+					setRuntimeStatus(nextRuntime || null);
 					if (typeof hostSyncWorkbenchEntries === "function") {
 						hostSyncWorkbenchEntries((nextInstalled && nextInstalled.installed) || []);
 					}
@@ -1762,6 +1901,18 @@ window.__ModuleLoader__.load({
 				}
 			}, []);
 			useEffect(() => { refresh(); }, [refresh]);
+			// dev11：连接中断自动重试（5s），恢复后自动重刷数据。
+			useEffect(() => {
+				if (!connection.failing) return undefined;
+				const timer = setInterval(() => { refresh(); }, 5000);
+				return () => clearInterval(timer);
+			}, [connection.failing, refresh]);
+			useEffect(() => {
+				if (!connection.recoveredAt) return undefined;
+				setRecoveredNotice("本地服务已恢复，数据已重新加载。");
+				const timer = setTimeout(() => setRecoveredNotice(""), 8000);
+				return () => clearTimeout(timer);
+			}, [connection.recoveredAt]);
 
 			const notify = useCallback((text) => {
 				setToast(String(text || ""));
@@ -1823,30 +1974,51 @@ window.__ModuleLoader__.load({
 				}
 			};
 			const addedList = (workbenchState && workbenchState.added) || [];
-			const switcher = h("div", { style: Object.assign({}, css.row, { marginTop: "6px", flexWrap: "wrap", gap: "6px" }) },
+			const switcher = h("div", { style: Object.assign({}, css.row, { marginTop: "8px", flexWrap: "wrap", gap: "8px" }) },
 				h("span", { style: css.small }, "工作台模式："),
-				h("button", { type: "button", onClick: () => setMode(null), style: Object.assign({}, css.btn, workbenchState && workbenchState.active ? null : css.primary) }, "会话（未绑定）"),
-				...addedList.map((id) => {
-					const item = installed.find((entry) => (entry.catalog_id || `pids:${entry.id}`) === id);
-					const label = item ? (item.title || item.name || item.id) : String(id);
-					return h("button", {
-						type: "button",
-						"aria-label": `工作台模式入口：${label}`,
-						onClick: () => setMode(id),
-						style: Object.assign({}, css.btn, workbenchState && workbenchState.active === id ? css.primary : null),
-					}, label);
-				}),
+				h("div", { style: css.navWrap },
+					h("button", { type: "button", className: "uw-btn uw-navbtn", style: Object.assign({}, css.btn, css.navBtn, workbenchState && workbenchState.active ? null : css.navOn), onClick: () => setMode(null) }, "会话（未绑定）"),
+					...addedList.map((id) => {
+						const item = installed.find((entry) => (entry.catalog_id || `pids:${entry.id}`) === id);
+						const label = item ? (item.title || item.name || item.id) : String(id);
+						return h("button", {
+							type: "button",
+							className: "uw-btn uw-navbtn",
+							"aria-label": `工作台模式入口：${label}`,
+							onClick: () => setMode(id),
+							style: Object.assign({}, css.btn, css.navBtn, workbenchState && workbenchState.active === id ? css.navOn : null),
+						}, label);
+					})),
 				workbenchState && workbenchState.enabled === false ? Tag("工作台功能已关闭", "warn") : null);
 
-			return h("div", { style: css.root },
+			return h("div", { className: "uw-root", style: css.root },
+				h("style", { dangerouslySetInnerHTML: { __html: PANEL_CSS } }),
 				h("div", { style: css.shell },
 					h("div", { style: css.top },
-						h("div", { style: css.title }, "PiDSH Nexus · 全能工作台"),
-						h("div", { style: css.nav }, ...nav.map(([key, label]) => Btn(label, () => { setView(key); setWorkflowId(null); setInstance(null); }, view === key ? "p" : null))),
+						h("div", { style: css.titleBlock },
+							h("div", { style: css.title }, "PiDSH Nexus · 全能工作台"),
+							h("div", { style: css.subtitle }, "战略 → 13 域 → 工作流 → 审批 → 交付 → 复盘")),
+						h("div", { style: css.navWrap }, ...nav.map(([key, label]) => h("button", {
+							key,
+							type: "button",
+							className: "uw-btn uw-navbtn",
+							"data-kind": view === key ? "on" : "off",
+							style: Object.assign({}, css.btn, css.navBtn, view === key ? css.navOn : null),
+							onClick: () => { setView(key); setWorkflowId(null); setInstance(null); },
+						}, label))),
 						h("div", { style: css.space }),
 						Btn("打开独立驾驶舱 ↗", () => openStandalone("#/")),
 						Btn("刷新", refresh)),
 					switcher,
+					connection.failing ? h("div", { style: css.bannerWarn },
+						h("span", null, "本地服务连接中断，正在自动重试…（每 5 秒）"),
+						h("span", { style: css.space }),
+						Btn("重试", refresh)) : null,
+					runtimeStatus && runtimeStatus.recent_restart && !connection.failing ? h("div", { style: css.bannerInfo },
+						h("span", null, `本地服务曾自动重启 ${((runtimeStatus.attempts || []).filter((item) => item && item.ok)).length} 次，已自动恢复。`),
+						h("span", { style: css.space }),
+						Btn("查看服务日志", () => setView("system"))) : null,
+					recoveredNotice ? h("div", { style: css.bannerOk }, recoveredNotice) : null,
 					error ? h("div", { style: Object.assign({}, css.card, { borderColor: "#fecdca", color: "#b42318" }) }, error) : null,
 					toast ? h("div", { style: Object.assign({}, css.card, { borderColor: "#c7d7fe", background: "#eff4ff", color: "#175cd3" }) }, toast) : null,
 					view === "strategy" ? (
@@ -1889,7 +2061,7 @@ window.__ModuleLoader__.load({
 					}) : null,
 					view === "deliveries" ? h(DeliveriesView, { instances, deliveries }) : null,
 					view === "audit" ? h(AuditView, { audit, instances, backups, metrics }) : null,
-					view === "system" ? h(SystemView, { tools, backups, onRefresh: refresh }) : null,
+					view === "system" ? h(SystemView, { tools, backups, onRefresh: refresh, runtimeStatus }) : null,
 					view === "custom" ? h(CustomView, { drafts, domains: domainList, onRefresh: refresh, notify }) : null,
 					view === "upgrade" ? h(UpgradeView, { status: upgradeStatus, plan: rollbackPlan, onRollback: runRollback, onRefresh: refresh }) : null,
 					view === "market" ? h(MarketViewV2, {
@@ -1947,8 +2119,8 @@ window.__ModuleLoader__.load({
 			}
 			const disposers = [];
 			disposers.push(slots.inject("sidebar.brand.mark", () => slots.inject("sidebar.brand.name", function* () {
-				yield slots.register({ name: "sidebar.brand.mark" }, BrandMark);
-				yield slots.register({ name: "sidebar.brand.name" }, BrandName);
+				yield slots.register({ name: "sidebar.brand.mark", priority: -1 }, BrandMark);
+				yield slots.register({ name: "sidebar.brand.name", priority: -1 }, BrandName);
 			})));
 			disposers.push(slots.inject("sidebar.panellist", () => slots.register({
 				name: "sidebar.panellist",

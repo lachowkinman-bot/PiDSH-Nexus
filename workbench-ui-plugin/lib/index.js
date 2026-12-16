@@ -9,7 +9,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
+import { promisify } from 'node:util';
 import { createWorkbenchPlatform, ensureWorkspace, resolveWorkspaceRoot } from './platform.mjs';
 import {
   buildDomainsIndex,
@@ -17,6 +18,8 @@ import {
   buildIntegrationStatus,
   readDevelopmentGuide,
 } from './integration-layer.mjs';
+import { buildRuntimeStatus } from './runtime-status.mjs';
+import { guideHtml } from './markdown-lite.mjs';
 import {
   createDraft,
   listDrafts,
@@ -52,6 +55,7 @@ import { installPluginPackage, probePluginCli, readInstalls, uninstallPluginPack
 import { installedDir } from './runtime-workbenches.mjs';
 
 const PLUGIN_ROOT = path.dirname(fileURLToPath(import.meta.url));
+const execFileAsync = promisify(execFile);
 function resolveBundleRoot() {
   const candidates = [
     process.env.UNIVERSAL_WORKBENCH_ROOT,
@@ -105,7 +109,7 @@ async function platformService() {
       root: BUNDLE_ROOT,
       workspaceRoot: WORKSPACE_ROOT,
       audit,
-      runEngine: engineRun,
+      runEngine: engineRunAsync,
       deliverDomain: async (options) => (await deliveryService()).deliverDomain(options),
     });
   }
@@ -241,6 +245,18 @@ function bashRun(cmd, prompt, extraEnv, timeoutMs) {
     });
   } finally { try { fs.unlinkSync(pf); } catch { /* 清理失败不影响判定 */ } }
 }
+async function bashRunAsync(cmd, prompt, extraEnv, timeoutMs) {
+  fs.mkdirSync(ENGINE_TMP, { recursive: true });
+  const pf = path.join(ENGINE_TMP, `engine-${process.pid}-${Date.now()}.md`);
+  fs.writeFileSync(pf, prompt, 'utf8');
+  try {
+    const { stdout } = await execFileAsync('bash', ['-lc', cmd], {
+      encoding: 'utf8', timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024, cwd: BUNDLE_ROOT,
+      env: { ...process.env, ...extraEnv, GT_PROMPT: path.relative(BUNDLE_ROOT, pf).replace(/\\/g, '/') },
+    });
+    return stdout;
+  } finally { try { fs.unlinkSync(pf); } catch { /* 清理失败不影响判定 */ } }
+}
 function adapterRun(skill, prompt) {
   const cli = path.join(BUNDLE_ROOT, 'tools/model-adapter/cli.mjs');
   if (!fs.existsSync(cli)) throw new Error('4.0 model adapter missing');
@@ -256,6 +272,34 @@ function adapterRun(skill, prompt) {
       env: { ...process.env, GT_PROMPT: pf }
     });
     const result = JSON.parse(String(out).trim());
+    if (!result.ok) throw new Error(result.error || 'adapter failed');
+    if (result.provider === 'offline') throw new Error('adapter is in offline mode');
+    return {
+      out: result.output,
+      model: result.model,
+      tokens: result.usage?.totalTokens || 0,
+      provider: result.provider,
+      capability: result.capabilities
+    };
+  } finally {
+    try { fs.unlinkSync(pf); } catch { /* ignored */ }
+  }
+}
+async function adapterRunAsync(skill, prompt) {
+  const cli = path.join(BUNDLE_ROOT, 'tools/model-adapter/cli.mjs');
+  if (!fs.existsSync(cli)) throw new Error('4.0 model adapter missing');
+  fs.mkdirSync(ENGINE_TMP, { recursive: true });
+  const pf = path.join(ENGINE_TMP, `adapter-${process.pid}-${Date.now()}.md`);
+  fs.writeFileSync(pf, prompt, 'utf8');
+  try {
+    const { stdout } = await execFileAsync(process.execPath, [cli, '--root', BUNDLE_ROOT, '--prompt-file', pf, '--skill', skill], {
+      encoding: 'utf8',
+      timeout: 240000,
+      maxBuffer: 64 * 1024 * 1024,
+      cwd: BUNDLE_ROOT,
+      env: { ...process.env, GT_PROMPT: pf }
+    });
+    const result = JSON.parse(String(stdout).trim());
     if (!result.ok) throw new Error(result.error || 'adapter failed');
     if (result.provider === 'offline') throw new Error('adapter is in offline mode');
     return {
@@ -317,6 +361,69 @@ export function engineRun(skill, prompt, options = {}) {
     } catch (e) { audit('engine.run', { engine: name, skill, ok: false, err: String(e.message).slice(0, 120) }); }
   }
   audit('engine.run', { engine: 'local', skill, fallback: 'offline' });
+  return { engine: 'local', fallback: true, output: '[offline fallback：引擎不可达或凭据无效——已按断网降级记录]' };
+}
+
+export async function engineRunAsync(skill, prompt, options = {}) {
+  const attempts = [['adapter', () => adapterRunAsync(skill, prompt)]];
+  if (process.env.WORKBENCH_ALLOW_LEGACY_ENGINE_FALLBACK === '1') {
+    attempts.push(['pi', async () => {
+      const key = process.env.DEEPSEEK_API_KEY || '';
+      if (!key) throw new Error('缺少 DEEPSEEK_API_KEY（pi 全局凭据已失效，须显式传入）');
+      const sf = skillFileFor(skill);
+      const out = await bashRunAsync(
+        `pi --provider deepseek --model ${ENGINE_MODEL} --api-key "$GT_KEY" --tools read,write${sf ? ` --skill "${sf}"` : ''} -p --mode json "$(cat "$GT_PROMPT")"`,
+        `执行技能 ${skill}：${prompt}`,
+        { GT_KEY: key },
+        240000,
+      );
+      const fin = String(out).trim().split(/\r?\n/).map((line) => { try { return JSON.parse(line); } catch { return null; } })
+        .filter((item) => item && item.type === 'message_end' && item.message && item.message.role === 'assistant' && item.message.stopReason !== 'pending').pop();
+      if (!fin) throw new Error('无 assistant 消息');
+      if (fin.message.errorMessage) throw new Error(String(fin.message.errorMessage).slice(0, 120));
+      if (fin.message.stopReason !== 'stop' || !(fin.message.usage && fin.message.usage.totalTokens > 0)) {
+        throw new Error(`模型未真实执行（stop=${fin.message.stopReason} tokens=${fin.message.usage && fin.message.usage.totalTokens}）`);
+      }
+      const text = (fin.message.content || []).filter((item) => item.type === 'text').map((item) => item.text).join(' ');
+      return { out: text, model: fin.message.model, tokens: fin.message.usage.totalTokens };
+    }]);
+    attempts.push(['dsh', async () => {
+      const output = await bashRunAsync('dsh exec "$(cat "$GT_PROMPT")"', `执行技能 ${skill}：${prompt}`, {}, 240000);
+      const text = String(output).trim();
+      if (!text) throw new Error('dsh stdout 为空');
+      if (/Authentication Fails|invalid|401|403/.test(text)) throw new Error('dsh 鉴权/请求失败：' + text.slice(0, 100));
+      return { out: text, model: 'dsh-headless' };
+    }]);
+  }
+  for (const [name, run] of attempts) {
+    try {
+      const result = await run();
+      if (options.requireL2 && !(result.capability?.L2 || result.capability?.l2)) {
+        throw new Error('L2 capability required but not available');
+      }
+      audit('engine.run', {
+        engine: name,
+        provider: result.provider || name,
+        skill,
+        ok: true,
+        model: result.model,
+        tokens: result.tokens,
+        execution: 'async',
+      });
+      return {
+        engine: name,
+        provider: result.provider || name,
+        output: String(result.out).slice(0, 4000),
+        model: result.model,
+        tokens: result.tokens,
+        capability: result.capability,
+        fallback: false,
+      };
+    } catch (error) {
+      audit('engine.run', { engine: name, skill, ok: false, err: String(error.message).slice(0, 120), execution: 'async' });
+    }
+  }
+  audit('engine.run', { engine: 'local', skill, fallback: 'offline', execution: 'async' });
   return { engine: 'local', fallback: true, output: '[offline fallback：引擎不可达或凭据无效——已按断网降级记录]' };
 }
 
@@ -393,12 +500,12 @@ export function appPage(draftId) {
 export function workflowsIndex() {  if (!fs.existsSync(WF_INDEX)) return { count: 0, by_domain: {}, workflows: [] };
   return JSON.parse(fs.readFileSync(WF_INDEX, 'utf8'));
 }
-export function runWorkflow(id, payload) {
+export async function runWorkflow(id, payload) {
   const idx = workflowsIndex();
   const wf = (idx.workflows || []).find((w) => w.workflow_id === id || w.workflow_id.split('@')[0] === id);
   if (!wf) throw new Error(`workflow not found: ${id}`);
   // 交付物按 deliverable spec 生成：字段来自 payload + 域数据快照；引擎可执行时由 engineRun 补充结论
-  const eng = engineRun(wf.skill, `${wf.description}（工作流 ${wf.workflow_id}）`);
+  const eng = await engineRunAsync(wf.skill, `${wf.description}（工作流 ${wf.workflow_id}）`);
   const doc = {
     workflow: wf.workflow_id, description: wf.description, fields: { ...(payload || {}) },
     deliverable_spec: wf.deliverable, engine: { name: eng.engine, fallback: !!eng.fallback, output: eng.fallback ? undefined : String(eng.output || '').slice(0, 1500) },
@@ -779,7 +886,7 @@ export function makeRoutes() {
     exact('/workbench/api/save', async (req, res) => json(res, 200, { saved: savePreset(), stats: auditStats() })),
     exact('/workbench/api/engine-run', async (req, res) => {
       const b = await readBody(req);
-      json(res, 200, engineRun(b.skill || 'smoke', b.prompt || ''));
+      json(res, 200, await engineRunAsync(b.skill || 'smoke', b.prompt || ''));
     }),
     // —— 3.0 复盘增补 ——
     exact('/workbench/api/data', (req, res) => json(res, 200, domainData(query(req, 'domain') || 'sales'))),
@@ -794,7 +901,7 @@ export function makeRoutes() {
     exact('/workbench/api/operators/upsert', async (req, res) => json(res, 200, (await platformService()).upsertOperator(await readBody(req)))),
     exact('/workbench/api/workflow-run', async (req, res) => {
       const b = await readBody(req);
-      json(res, 200, runWorkflow(b.id || '', b.payload || {}));
+      json(res, 200, await runWorkflow(b.id || '', b.payload || {}));
     }),
     exact('/workbench/api/strategy/overview', async (req, res) => json(res, 200, (await platformService()).strategy({
       includeDeliveries: query(req, 'deliveries') !== '0',
@@ -842,11 +949,18 @@ export function makeRoutes() {
     exact('/workbench/api/buttons', (req, res) => json(res, 200, buttonManifest())),
     // —— 4.0.0-dev8 集成层：域索引 / 升级与兼容 / 集成中心 / 自定义工作台 ——
     exact('/workbench/api/domains-index', (req, res) => json(res, 200, buildDomainsIndex({ bundleRoot: BUNDLE_ROOT, workspaceRoot: WORKSPACE_ROOT }))),
+    exact('/workbench/api/runtime-status', (req, res) => json(res, 200, buildRuntimeStatus({ bundleRoot: BUNDLE_ROOT }))),
     exact('/workbench/api/upgrade-status', (req, res) => json(res, 200, buildUpgradeStatus({ bundleRoot: BUNDLE_ROOT }))),
     exact('/workbench/api/integration-status', (req, res) => json(res, 200, buildIntegrationStatus({ bundleRoot: BUNDLE_ROOT }))),
     exact('/workbench/api/custom/development-guide', (req, res) => {
-      res.writeHead(200, { 'content-type': 'text/markdown; charset=utf-8', 'cache-control': 'no-store' });
-      res.end(readDevelopmentGuide({ bundleRoot: BUNDLE_ROOT }));
+      const markdown = readDevelopmentGuide({ bundleRoot: BUNDLE_ROOT });
+      if (query(req, 'format') === 'markdown') {
+        res.writeHead(200, { 'content-type': 'text/markdown; charset=utf-8', 'cache-control': 'no-store' });
+        res.end(markdown);
+        return;
+      }
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+      res.end(guideHtml(markdown));
     }),
     exact('/workbench/api/custom/drafts', (req, res) => {
       const drafts = listDrafts(WORKSPACE_ROOT).map((draft) => {
@@ -1026,16 +1140,21 @@ export function makeRoutes() {
     }),
     exact('/workbench/api/custom/notes', async (req, res) => {
       try {
+        const noteKey = (value) => {
+          const id = String(value || '').trim();
+          return id && !id.includes('/') && !id.startsWith('pids:') ? `pids:${id}` : id;
+        };
         if (req.method === 'GET') {
           const { revision, state } = await STATE_STORE.read();
           const id = query(req, 'id');
-          return json(res, 200, { revision, id, text: state.notes[id] || '' });
+          return json(res, 200, { revision, id, text: state.notes[noteKey(id)] || '' });
         }
         const body = await readBody(req);
+        const id = noteKey(body.id);
         const result = await STATE_STORE.mutate((draft) => {
-          draft.notes[body.id] = String(body.text || '').slice(0, 200000);
+          draft.notes[id] = String(body.text || '').slice(0, 200000);
         }, { expectedRevision: body.revision ?? null });
-        audit('workbench.notes.write', { id: body.id, bytes: String(body.text || '').length });
+        audit('workbench.notes.write', { id, bytes: String(body.text || '').length });
         return json(res, 200, { ok: true, revision: result.revision });
       } catch (error) {
         return json(res, error instanceof StateError ? error.status : 500, { error: String(error.message || error) });
@@ -1275,4 +1394,4 @@ export function apply(ctx, config) {
   }
 }
 export const inject = [];
-export default { apply, inject, makeRoutes, listScenes, applyScene, switchScene, savePreset, engineRun, domainChecklist, auditStats, domainData, submitDeliverable, listDeliverables, workflowsIndex, runWorkflow, toolsVersions, rollbackDryRun, presetNew, presetEdit, buttonManifest, deliveryService, platformService, resolveWorkspaceRoot, knownDomains, buildDomainsIndex, buildUpgradeStatus, buildIntegrationStatus, developmentGuide, createDraft, listDrafts, verifyDraft, buildPreview, consolidateDraft, startHeavyVerify };
+export default { apply, inject, makeRoutes, listScenes, applyScene, switchScene, savePreset, engineRun, engineRunAsync, domainChecklist, auditStats, domainData, submitDeliverable, listDeliverables, workflowsIndex, runWorkflow, toolsVersions, rollbackDryRun, presetNew, presetEdit, buttonManifest, deliveryService, platformService, resolveWorkspaceRoot, knownDomains, buildDomainsIndex, buildUpgradeStatus, buildIntegrationStatus, developmentGuide, createDraft, listDrafts, verifyDraft, buildPreview, consolidateDraft, startHeavyVerify };

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "provider": "offline",
+  "model": "offline-deterministic",
+  "protocol": "local",
+  "capabilities": {
+    "l0": false,
+    "l1": false,
+    "l2": false
+  }
+}

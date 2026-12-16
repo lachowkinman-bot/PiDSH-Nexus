@@ -205,7 +205,7 @@ export function buildInstruction(draft, dir, guidePath) {
   return [
     `我想在 PiDSH Nexus 里${kindText}，草稿编号 ${draft.id}。这条通用指令不含业务需求本身，不能据此直接决定做什么。`,
     '',
-    `先读离线规范：${guide}（也可用 GET /workbench/api/custom/development-guide 获取）。`,
+    `先读离线规范：${guide}（也可用 GET /workbench/api/custom/development-guide?format=markdown 获取原始 Markdown）。`,
     '然后检查我在当前对话里明确说过的业务场景、目标用户和一次任务的核心流程；可以只读检查项目目录与既有资产，但不能把目录名、示例或现有代码当成我已确认的意图。',
     '任一项不明确时，只问我一个合并问题：“这个工作域要服务谁、解决什么业务场景？用户从进入到完成任务的核心步骤是什么？”等我回答；答复前不要创建或修改任何资产。',
     '',

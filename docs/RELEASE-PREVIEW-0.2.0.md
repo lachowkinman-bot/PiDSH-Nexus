@@ -114,3 +114,34 @@ pwsh -File scripts/launch.ps1
 - 目录 / 状态 / 包的新夹具未补（以包校验脚本冒烟 + UI 旅程覆盖）；插件包"重启后加载"未做整链 UI 验证。
 - 独立应用（SPA）市场为轻量对齐（无轮播/放大）；远程目录源与联网安装默认关闭、未联调。
 - 沿用第 6 节全部边界；第三方槽位崩溃（`conversation.input.left`）与 `dsh-sonarqube`/`dsh-sentry` 无凭据报错维持登记不修。
+
+## 8. 增量：宿主服务存活修复与工作台 UI 提级（dev11，2026-10-11 续）
+
+工程包版本推进到 `4.0.0-dev11`（分支 `release-preview` / `master` 工作树；本轮未提交/未推送）。引擎与运行束 build-id 不变。
+
+### 8.1 修复与变更
+
+- **根因修复（用户报告 #2-#6）**：桌面壳原先对任意窗口的关闭都会结束后端服务——关闭"独立驾驶舱/开发规范/预览"窗口即杀掉 DSH 后端，导致所有 fetch 失败、新窗口 `ERR_CONNECTION_REFUSED`、设置"重新连接中"。现仅主窗口关闭触发服务结束（`taskkill /T` 进程树清理），且主窗关闭 = 整体退出应用。
+- **服务监护**：后端意外退出 → 自动重启（3 次/10 分钟、3s/10s/30s 退避、优先复用原端口），成功后窗口自动迁移到新 URL；退出与重启写入 `.dsh-home/logs/server-exit.log` 与 `server-runtime.json`；预算耗尽显示明确错误页（含日志路径）。服务以 `--unhandled-rejections=warn` 启动。
+- **运行时状态接口**：`GET /workbench/api/runtime-status`（`pids-nexus/runtime-status/v1`）+ 面板连接横幅（自动 5s 重试 + 手动重试 + 恢复提示）与"运行与回退 → 服务日志"卡片。
+- **其它修复**：#1 域卡片标题兜底（`label || id.toUpperCase()`，含自定义域「自定义」徽标）；#2 开发规范窗口改为样式化 HTML（`?format=markdown` 保留原始 Markdown）；#3 市场样例截图 `onError` 占位 + 已安装关联键归一化（已装样例显示"打开/卸载"）。
+- **UI 提级**：设计令牌 + 面板级 CSS（hover/focus/截断/滚动条）；13 域网格、市场卡片、三步向导 stepper、域详情分段 tabs、顶栏与工作台模式切换器重构；仅表现层改动，数据契约与勾稽校验不变。独立应用（SPA）同令牌轻量对齐。
+
+### 8.2 验收结果（2026-10-11）
+
+| 门禁 | 结果 | 证据 |
+|---|---|---|
+| UI v4（43 条旅程） | 开发壳 **43/43**；安装态 **42/43**（唯一失败=第三方 `conversation.input.left` React #130） | `reports/workbench-runtime-dev11/workbench-v4-ui-{dev,installed}.json` |
+| 宿主监护（安装态） | **8/8**（自动重启 18.7s、端口复用 3080、关驾驶舱不杀服务、主窗关闭无孤儿） | `reports/workbench-runtime-dev11/supervision.json` |
+| APP_VERIFY（安装态） | **45/45** | `reports/workbench-runtime-dev11/verify-app-installed.json` |
+| 壳严格门禁 | **109/109，unknown=0**（1800 控件） | `reports/workbench-runtime-dev11/shell-strict-dev11.json` |
+| `4.0-verify` | **ok=true**（31 项） | `reports/workbench-runtime-dev11/4.0-verify.json` |
+| capabilities 矩阵 | **FAIL=0**（local=145 / blocked=20 / n/a=8） | `reports/workbench-runtime-dev11/capabilities.json` |
+| 契约 / 交付 / 设计 | 549/549、546/546、21/21 | `reports/workbench-runtime-dev11/{workflow-contracts,workflow-delivery,domain-work-design}.json` |
+| 安装器 | `UniversalWorkbench-Setup-4.0.0-dev11.exe`（594,524,168 B，sha256 `7A106293…6DC2`）；静默安装 exit=0 | `reports/workbench-runtime-dev11/inno-dev11.log` |
+
+### 8.3 增量已知边界
+
+- 沿用第 6、7 节全部边界；第三方槽位崩溃（`conversation.input.left`）与 `dsh-sonarqube`/`dsh-sentry` 无凭据报错维持登记不修。
+- 自动重启预算（3 次/10 分钟）为默认参数；若具体插件反复导致进程退出，待捕获明确证据后再做 profile 级处置（本轮不猜测、不改第三方插件）。
+- Windows clean VM 矩阵（H10）、DSH 插件包（.tgz）重启后整链 UI 验证仍未运行。

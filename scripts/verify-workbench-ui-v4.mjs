@@ -50,6 +50,19 @@ async function dismiss() {
       // Optional prompt.
     }
   }
+  try {
+    const buttons = page.getByRole('button', { name: '继续', exact: true });
+    for (let i = 0; i < await buttons.count(); i++) {
+      const button = buttons.nth(i);
+      if (await button.isVisible().catch(() => false)) {
+        await button.click({ timeout: 1500 });
+        await sleep(150);
+        break;
+      }
+    }
+  } catch {
+    // Optional welcome preview prompt.
+  }
 }
 
 async function openWorkbench() {
@@ -328,24 +341,97 @@ async function standaloneFallbackJourney() {
   await fresh.close();
 }
 
+async function dev11Journey() {
+  // #1 域卡片标题（含自定义域）非空 + 数量与 API 对账
+  await page.getByRole('button', { name: '13 域工作台', exact: true }).click({ timeout: 10000 });
+  await page.waitForTimeout(1200);
+  const titles = await page.$$eval('.uw-domain-card b', (nodes) => nodes.map((node) => node.textContent.trim()));
+  const visibleCards = await page.locator('.uw-domain-card').count();
+  const domainsApi = await page.request.get(new URL('/workbench/api/domains-index', URL_ARG).toString());
+  const domainsPayload = domainsApi.ok() ? await domainsApi.json() : { domains: [] };
+  const expectedCards = (domainsPayload.domains || []).length;
+  const allNamed = titles.length > 0 && titles.every((item) => item && item.length > 0);
+  rec('ui.domains.grid-labels', allNamed, `titles=${titles.length} sample=${titles[0] || '-'}`);
+  rec('ui.domains.grid-count-vs-api', expectedCards >= 13 && visibleCards === expectedCards, `cards=${visibleCards} api=${expectedCards}`);
+
+  // #3 市场样例截图真实加载 + 已安装关联键（已装样例显示「打开」而非「安装」）
+  await page.getByRole('button', { name: '工作台市场', exact: true }).first().click({ timeout: 10000 });
+  await page.waitForTimeout(1200);
+  const sampleImg = page.locator('img[src*="/workbench/api/custom/catalog/asset"]').first();
+  const imgCount = await sampleImg.count();
+  let naturalWidth = 0;
+  if (imgCount) {
+    await sampleImg.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(900);
+    naturalWidth = await sampleImg.evaluate((node) => node.naturalWidth).catch(() => 0);
+  }
+  rec('ui.market.sample-shot', imgCount > 0 && naturalWidth > 0, `img=${imgCount} naturalWidth=${naturalWidth}`);
+  const installedApi = await page.request.get(new URL('/workbench/api/custom/installed', URL_ARG).toString());
+  const installedIds = installedApi.ok() ? ((await installedApi.json()).installed || []).map((item) => item.catalog_id || `pids:${item.id}`) : [];
+  const sampleCard = page.locator('section', { hasText: '学习运营工作台（样例）' }).first();
+  const sampleOpen = await sampleCard.getByRole('button', { name: '打开', exact: true }).count();
+  rec('ui.market.installed-join', installedIds.length === 0 || sampleOpen > 0, `installed=${installedIds.length} sampleOpen=${sampleOpen}`);
+
+  // #2 开发规范窗口：HTML 渲染、含正文、标题正确
+  await page.getByRole('button', { name: '制作我的工作台', exact: true }).first().click({ timeout: 10000 });
+  const popupPromise = page.waitForEvent('popup', { timeout: 10000 }).catch(() => null);
+  await page.getByRole('button', { name: '打开开发规范', exact: true }).click({ timeout: 10000 });
+  const popup = await popupPromise;
+  if (popup) {
+    await popup.waitForLoadState('domcontentloaded', { timeout: 15000 }).catch(() => {});
+    const title = await popup.title().catch(() => '');
+    const bodyText = await popup.locator('body').innerText().catch(() => '');
+    rec('ui.guide.window', /开发规范/.test(title) && bodyText.length > 200, `title=${title} chars=${bodyText.length}`);
+    await popup.close().catch(() => {});
+  } else {
+    rec('ui.guide.window', false, 'popup 未打开');
+  }
+
+  // #5/#6 连接横幅：拉黑一个 API → 横幅出现；解除 → 手动重试 → 横幅消失
+  await page.route('**/workbench/api/strategy/overview', (route) => route.abort('failed'));
+  await page.getByRole('button', { name: '刷新', exact: true }).click({ timeout: 10000 }).catch(() => {});
+  const banner = page.getByText('本地服务连接中断', { exact: false }).first();
+  const shown = await banner.waitFor({ timeout: 8000 }).then(() => true).catch(() => false);
+  rec('ui.connection.banner-shown', shown, '拉黑 API 后连接横幅出现');
+  await page.unroute('**/workbench/api/strategy/overview').catch(() => {});
+  if (shown) {
+    await page.getByRole('button', { name: '重试', exact: true }).first().click({ timeout: 5000 }).catch(() => {});
+    const hidden = await banner.waitFor({ state: 'hidden', timeout: 15000 }).then(() => true).catch(() => false);
+    rec('ui.connection.banner-recovered', hidden, '解除后手动重试，横幅消失');
+  } else {
+    rec('ui.connection.banner-recovered', false, 'skip: banner 未出现');
+  }
+
+  // 服务日志卡片 + runtime-status 接口形状
+  await page.getByRole('button', { name: '运行与回退', exact: true }).click({ timeout: 10000 });
+  await page.waitForTimeout(600);
+  const logCard = await page.getByText('服务日志与重启记录', { exact: true }).count();
+  rec('ui.system.server-log', logCard > 0, `card=${logCard}`);
+  const statusApi = await page.request.get(new URL('/workbench/api/runtime-status', URL_ARG).toString());
+  let schema = `http=${statusApi.status()}`;
+  if (statusApi.ok()) schema = (await statusApi.json()).schema || '';
+  rec('ui.api.runtime-status', schema === 'pids-nexus/runtime-status/v1', `schema=${schema}`);
+}
+
 try {
   await openWorkbench();
   await ensureOperators();
   rec('ui.workbench.open', true, 'strategy dashboard opened');
   await page.screenshot({ path: path.join(SHOTS, 'strategy-overview.png'), fullPage: true });
+  await openStandaloneLink();
   await openRec();
   rec('ui.domain.rec.open', true, 'REC domain opened');
   await page.screenshot({ path: path.join(SHOTS, 'rec-domain.png'), fullPage: true });
   await verifyDomainClosure();
   await runWithoutApproval();
   await runApprovalFlow();
-  await openStandaloneLink();
   await marketJourney();
   await wizardJourney();
   await modeJourney();
   await upgradeCenterJourney();
   await integrationHubJourney();
   await standaloneFallbackJourney();
+  await dev11Journey();
   await page.setViewportSize({ width: 1100, height: 700 });
   await openWorkbench();
   const compact = await page.evaluate(() => ({
@@ -355,7 +441,8 @@ try {
   }));
   rec('ui.viewport.1100x700', compact.noHorizontalOverflow && compact.workbenchVisible && compact.keyButtons, JSON.stringify(compact));
   await page.screenshot({ path: path.join(SHOTS, 'strategy-1100x700.png'), fullPage: false });
-  rec('ui.console.no-page-errors', errors.filter((item) => !/sidebar\.brand\.mark|405/.test(item)).length === 0, errors.slice(0, 4).join(' | '));
+  // net::ERR_FAILED：dev11 连接横幅旅程故意 abort 一个请求产生的控制台噪音（测试自身的产物）。
+  rec('ui.console.no-page-errors', errors.filter((item) => !/sidebar\.brand\.mark|405|net::ERR_FAILED/.test(item)).length === 0, errors.slice(0, 4).join(' | '));
 } catch (error) {
   rec('ui.journey.exception', false, String(error.stack || error.message || error));
   await page.screenshot({ path: path.join(SHOTS, 'failure.png'), fullPage: true }).catch(() => {});

@@ -22,9 +22,16 @@ $existing = netstat -ano | Select-String "127.0.0.1:$Port\s+0.0.0.0:0\s+LISTENIN
 if ($existing) { throw "port already in use: $Port" }
 
 $dsh = Join-Path $portable 'dsh.cmd'
-if (-not (Test-Path $dsh)) { throw "dsh missing: $dsh" }
-$cmdLine = "`"$dsh`" --profile web --no-open --port $Port"
-$wrapper = Start-Process -FilePath 'C:\Windows\System32\cmd.exe' -ArgumentList @('/d','/s','/c',$cmdLine) -WorkingDirectory $Root -WindowStyle Hidden -PassThru
+$profileDsh = Join-Path $env:DSH_HOME 'profiles\web\node_modules\@deepseek-ai\dsh\lib\bin.js'
+if (Test-Path -LiteralPath $profileDsh) {
+  $nodeExe = Join-Path $portable 'node.exe'
+  $wrapper = Start-Process -FilePath $nodeExe -ArgumentList @($profileDsh,'--profile','web','--no-open','--port',"$Port") -WorkingDirectory $Root -WindowStyle Hidden -PassThru
+} elseif (Test-Path -LiteralPath $dsh) {
+  $cmdLine = "`"$dsh`" --profile web --no-open --port $Port"
+  $wrapper = Start-Process -FilePath 'C:\Windows\System32\cmd.exe' -ArgumentList @('/d','/s','/c',$cmdLine) -WorkingDirectory $Root -WindowStyle Hidden -PassThru
+} else {
+  throw "dsh missing: profile engine and $dsh"
+}
 $started = (Get-Date).ToUniversalTime()
 $ok = $false
 $size = 0

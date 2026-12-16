@@ -1,0 +1,137 @@
+{
+  "schema": "pids-nexus/upgrade-pluginload-report/v1",
+  "generatedAt": "2026-11-07T18:55:39.855Z",
+  "log": "C:\\Users\\Kinman\\AppData\\Local\\Programs\\UniversalWorkbench\\.dsh-home\\logs\\tauri-web.err.log",
+  "counts": {
+    "disablingRows": 0,
+    "failedImports": 0,
+    "pendingServices": 0,
+    "activationErrors": 30
+  },
+  "disablingRows": [],
+  "failedImports": [],
+  "pendingServices": [],
+  "activationErrors": [
+    {
+      "plugin": "artifacts",
+      "detail": "artifacts (dsh-artifacts): Error: dsh-artifacts: resolved @deepseek-ai/dsh-tools 0.2.0-rc.2, but this plugin is tested with ^0.1.0-rc.6. Upgrade DeepSeek Harness to 0.1.0-rc.6 or later, then reinstall. See Troubleshooting in the README."
+    },
+    {
+      "plugin": "dsh-sentry",
+      "detail": "dsh-sentry (dsh-sentry): SentryApiError: Invalid Sentry configuration: token or SENTRY_AUTH_TOKEN is required."
+    },
+    {
+      "plugin": "dsh-sonarqube",
+      "detail": "dsh-sonarqube (dsh-sonarqube): SonarQubeApiError: Invalid SonarQube configuration: baseUrl or SONARQUBE_URL is required."
+    },
+    {
+      "plugin": "artifacts",
+      "detail": "artifacts (dsh-artifacts): Error: dsh-artifacts: resolved @deepseek-ai/dsh-tools 0.2.0-rc.2, but this plugin is tested with ^0.1.0-rc.6. Upgrade DeepSeek Harness to 0.1.0-rc.6 or later, then reinstall. See Troubleshooting in the README."
+    },
+    {
+      "plugin": "dsh-sentry",
+      "detail": "dsh-sentry (dsh-sentry): SentryApiError: Invalid Sentry configuration: token or SENTRY_AUTH_TOKEN is required."
+    },
+    {
+      "plugin": "dsh-sonarqube",
+      "detail": "dsh-sonarqube (dsh-sonarqube): SonarQubeApiError: Invalid SonarQube configuration: baseUrl or SONARQUBE_URL is required."
+    },
+    {
+      "plugin": "artifacts",
+      "detail": "artifacts (dsh-artifacts): Error: dsh-artifacts: resolved @deepseek-ai/dsh-tools 0.2.0-rc.2, but this plugin is tested with ^0.1.0-rc.6. Upgrade DeepSeek Harness to 0.1.0-rc.6 or later, then reinstall. See Troubleshooting in the README."
+    },
+    {
+      "plugin": "dsh-sentry",
+      "detail": "dsh-sentry (dsh-sentry): SentryApiError: Invalid Sentry configuration: token or SENTRY_AUTH_TOKEN is required."
+    },
+    {
+      "plugin": "dsh-sonarqube",
+      "detail": "dsh-sonarqube (dsh-sonarqube): SonarQubeApiError: Invalid SonarQube configuration: baseUrl or SONARQUBE_URL is required."
+    },
+    {
+      "plugin": "artifacts",
+      "detail": "artifacts (dsh-artifacts): Error: dsh-artifacts: resolved @deepseek-ai/dsh-tools 0.2.0-rc.2, but this plugin is tested with ^0.1.0-rc.6. Upgrade DeepSeek Harness to 0.1.0-rc.6 or later, then reinstall. See Troubleshooting in the README."
+    },
+    {
+      "plugin": "dsh-sentry",
+      "detail": "dsh-sentry (dsh-sentry): SentryApiError: Invalid Sentry configuration: token or SENTRY_AUTH_TOKEN is required."
+    },
+    {
+      "plugin": "dsh-sonarqube",
+      "detail": "dsh-sonarqube (dsh-sonarqube): SonarQubeApiError: Invalid SonarQube configuration: baseUrl or SONARQUBE_URL is required."
+    },
+    {
+      "plugin": "artifacts",
+      "detail": "artifacts (dsh-artifacts): Error: dsh-artifacts: resolved @deepseek-ai/dsh-tools 0.2.0-rc.2, but this plugin is tested with ^0.1.0-rc.6. Upgrade DeepSeek Harness to 0.1.0-rc.6 or later, then reinstall. See Troubleshooting in the README."
+    },
+    {
+      "plugin": "dsh-sentry",
+      "detail": "dsh-sentry (dsh-sentry): SentryApiError: Invalid Sentry configuration: token or SENTRY_AUTH_TOKEN is required."
+    },
+    {
+      "plugin": "dsh-sonarqube",
+      "detail": "dsh-sonarqube (dsh-sonarqube): SonarQubeApiError: Invalid SonarQube configuration: baseUrl or SONARQUBE_URL is required."
+    },
+    {
+      "plugin": "artifacts",
+      "detail": "artifacts (dsh-artifacts): Error: dsh-artifacts: resolved @deepseek-ai/dsh-tools 0.2.0-rc.2, but this plugin is tested with ^0.1.0-rc.6. Upgrade DeepSeek Harness to 0.1.0-rc.6 or later, then reinstall. See Troubleshooting in the README."
+    },
+    {
+      "plugin": "dsh-sentry",
+      "detail": "dsh-sentry (dsh-sentry): SentryApiError: Invalid Sentry configuration: token or SENTRY_AUTH_TOKEN is required."
+    },
+    {
+      "plugin": "dsh-sonarqube",
+      "detail": "dsh-sonarqube (dsh-sonarqube): SonarQubeApiError: Invalid SonarQube configuration: baseUrl or SONARQUBE_URL is required."
+    },
+    {
+      "plugin": "artifacts",
+      "detail": "artifacts (dsh-artifacts): Error: dsh-artifacts: resolved @deepseek-ai/dsh-tools 0.2.0-rc.2, but this plugin is tested with ^0.1.0-rc.6. Upgrade DeepSeek Harness to 0.1.0-rc.6 or later, then reinstall. See Troubleshooting in the README."
+    },
+    {
+      "plugin": "dsh-sentry",
+      "detail": "dsh-sentry (dsh-sentry): SentryApiError: Invalid Sentry configuration: token or SENTRY_AUTH_TOKEN is required."
+    },
+    {
+      "plugin": "dsh-sonarqube",
+      "detail": "dsh-sonarqube (dsh-sonarqube): SonarQubeApiError: Invalid SonarQube configuration: baseUrl or SONARQUBE_URL is required."
+    },
+    {
+      "plugin": "artifacts",
+      "detail": "artifacts (dsh-artifacts): Error: dsh-artifacts: resolved @deepseek-ai/dsh-tools 0.2.0-rc.2, but this plugin is tested with ^0.1.0-rc.6. Upgrade DeepSeek Harness to 0.1.0-rc.6 or later, then reinstall. See Troubleshooting in the README."
+    },
+    {
+      "plugin": "dsh-sentry",
+      "detail": "dsh-sentry (dsh-sentry): SentryApiError: Invalid Sentry configuration: token or SENTRY_AUTH_TOKEN is required."
+    },
+    {
+      "plugin": "dsh-sonarqube",
+      "detail": "dsh-sonarqube (dsh-sonarqube): SonarQubeApiError: Invalid SonarQube configuration: baseUrl or SONARQUBE_URL is required."
+    },
+    {
+      "plugin": "artifacts",
+      "detail": "artifacts (dsh-artifacts): Error: dsh-artifacts: resolved @deepseek-ai/dsh-tools 0.2.0-rc.2, but this plugin is tested with ^0.1.0-rc.6. Upgrade DeepSeek Harness to 0.1.0-rc.6 or later, then reinstall. See Troubleshooting in the README."
+    },
+    {
+      "plugin": "dsh-sentry",
+      "detail": "dsh-sentry (dsh-sentry): SentryApiError: Invalid Sentry configuration: token or SENTRY_AUTH_TOKEN is required."
+    },
+    {
+      "plugin": "dsh-sonarqube",
+      "detail": "dsh-sonarqube (dsh-sonarqube): SonarQubeApiError: Invalid SonarQube configuration: baseUrl or SONARQUBE_URL is required."
+    },
+    {
+      "plugin": "artifacts",
+      "detail": "artifacts (dsh-artifacts): Error: dsh-artifacts: resolved @deepseek-ai/dsh-tools 0.2.0-rc.2, but this plugin is tested with ^0.1.0-rc.6. Upgrade DeepSeek Harness to 0.1.0-rc.6 or later, then reinstall. See Troubleshooting in the README."
+    },
+    {
+      "plugin": "dsh-sentry",
+      "detail": "dsh-sentry (dsh-sentry): SentryApiError: Invalid Sentry configuration: token or SENTRY_AUTH_TOKEN is required."
+    },
+    {
+      "plugin": "dsh-sonarqube",
+      "detail": "dsh-sonarqube (dsh-sonarqube): SonarQubeApiError: Invalid SonarQube configuration: baseUrl or SONARQUBE_URL is required."
+    }
+  ],
+  "ok": false
+}

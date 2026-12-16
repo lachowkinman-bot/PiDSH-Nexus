@@ -1,0 +1,51 @@
+{
+  "schema": "pids-nexus/server-supervision-verification/v1",
+  "generated_at": "2026-10-11T10:54:28.217Z",
+  "app_dir": "C:\\Users\\Kinman\\AppData\\Local\\Programs\\UniversalWorkbench",
+  "baseline_shell_lines": 4,
+  "records": [
+    {
+      "id": "supervision.app-boot",
+      "pass": true,
+      "note": "app=C:\\Users\\Kinman\\AppData\\Local\\Programs\\UniversalWorkbench"
+    },
+    {
+      "id": "supervision.marker-initial",
+      "pass": true,
+      "note": "port=3080 pid=4400"
+    },
+    {
+      "id": "supervision.auto-restart",
+      "pass": true,
+      "note": "recovered=true ms=18691（含 dsh 冷启动）"
+    },
+    {
+      "id": "supervision.port-reuse",
+      "pass": true,
+      "note": "port-before=3080 port-after=3080"
+    },
+    {
+      "id": "supervision.attempt-recorded",
+      "pass": true,
+      "note": "attempts=1"
+    },
+    {
+      "id": "supervision.cockpit-opened",
+      "pass": true,
+      "note": "windows=1"
+    },
+    {
+      "id": "supervision.close-cockpit-keeps-server",
+      "pass": true,
+      "note": "pid=43508"
+    },
+    {
+      "id": "supervision.main-close-cleanup",
+      "pass": true,
+      "note": "pidGone=true appStillRunning=false"
+    }
+  ],
+  "pass": true,
+  "passed": 8,
+  "total": 8
+}

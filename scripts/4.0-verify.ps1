@@ -53,6 +53,8 @@ $required = @(
   'scripts\4.0-init.ps1',
   'scripts\4.0-pack.ps1',
   'scripts\4.0-restore.ps1',
+  'scripts\repair-profile-patch.mjs',
+  'scripts\repair-profile-plugins.mjs',
   'tools\model-adapter\cli.mjs',
   'tools\model-adapter\index.mjs'
 )
@@ -62,7 +64,15 @@ foreach ($relative in $required) {
 }
 
 $runtimeArchive = Join-Path $Root 'offline-3.0\runtime-web.zip'
-$installer = Join-Path $Root 'installer-output\UniversalWorkbench-Setup.exe'
+$installerGeneric = Join-Path $Root 'installer-output\UniversalWorkbench-Setup.exe'
+$installer = if (Test-Path -LiteralPath $installerGeneric) {
+  $installerGeneric
+} else {
+  Get-ChildItem -LiteralPath (Join-Path $Root 'installer-output') -Filter 'UniversalWorkbench-Setup-*.exe' -File -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -First 1 -ExpandProperty FullName
+}
+if (-not $installer) { $installer = $installerGeneric }
 Add-Check 'runtime:runtime-web.zip' (Test-Path $runtimeArchive) $runtimeArchive
 Add-Check 'runtime:installer' (Test-Path $installer) $installer
 

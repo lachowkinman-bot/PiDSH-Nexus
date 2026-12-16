@@ -1,15 +1,15 @@
 {
   "schema": "pids-nexus/runtime-capability-verification/v1",
-  "generated_at": "2026-10-03T00:05:48.473Z",
-  "duration_ms": 11472,
-  "profile_root": "F:\\Pi_DSH_workplace\\universal-workbench-3.0\\.work\\r10-installed\\.dsh-home\\profiles\\web",
+  "generated_at": "2026-12-16T04:09:17.971Z",
+  "duration_ms": 9200,
+  "profile_root": "C:\\Users\\Kinman\\AppData\\Local\\Temp\\pids-nexus-qa-20261216\\dsh-home\\profiles\\web",
   "pass": true,
   "counts": {
     "total": 173,
-    "pass_local": 146,
+    "pass_local": 145,
     "pass_live": 0,
-    "blocked_external": 22,
-    "not_applicable": 5,
+    "blocked_external": 20,
+    "not_applicable": 8,
     "fail": 0
   },
   "records": [
@@ -19,7 +19,7 @@
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.1.7-rc.2",
+        "version": "0.2.0-rc.2",
         "source_sha256": null,
         "surfaces": [
           "installed",
@@ -34,7 +34,7 @@
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.1.7-rc.2",
+        "version": "0.2.0-rc.2",
         "source_sha256": null,
         "surfaces": [
           "installed",
@@ -322,18 +322,10 @@
     {
       "scope": "plugin",
       "id": "dsh-artifacts",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
+      "status": "NOT_APPLICABLE",
+      "note": "0.2 升级适配：插件内 assertPeerCompatible 硬断言 @deepseek-ai/dsh-tools ^0.1.0-rc.6，在 0.2.0-rc.2 宿主上抛错拒绝激活；上游无更新版本（最新 0.1.1）。随包分发、默认不加载，待上游发布 0.2 兼容版后重评（reports/upgrade-0.2.0-rc.2/pluginload-report.json 为证据）。",
       "evidence": {
-        "version": "0.1.1",
-        "source_sha256": "f3b2c7479ad9fbe66ee096d5b12b717aa75adbc24613498110944f25fd9689c8",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "surface",
-          "invoke",
-          "restart"
-        ]
+        "source_sha256": "f3b2c7479ad9fbe66ee096d5b12b717aa75adbc24613498110944f25fd9689c8"
       }
     },
     {
@@ -737,10 +729,10 @@
     {
       "scope": "plugin",
       "id": "dsh-sentry",
-      "status": "BLOCKED_EXTERNAL",
-      "note": "待配置：sentry_auth_token",
+      "status": "NOT_APPLICABLE",
+      "note": "未配置 SENTRY_AUTH_TOKEN 时阻塞离线启动；需要时可显式启用",
       "evidence": {
-        "activation_error": "dsh-sentry (dsh-sentry): SentryApiError: Invalid Sentry configuration: token or SENTRY_AUTH_TOKEN is required."
+        "source_sha256": "079bbcb149b2290e23264cff5f4e84b5f12fd2e0cd47550a77da0f10d7c6eb5c"
       }
     },
     {
@@ -778,10 +770,10 @@
     {
       "scope": "plugin",
       "id": "dsh-sonarqube",
-      "status": "BLOCKED_EXTERNAL",
-      "note": "待配置：sonarqube_url",
+      "status": "NOT_APPLICABLE",
+      "note": "未配置 SONARQUBE_URL 时阻塞离线启动；需要时可显式启用",
       "evidence": {
-        "activation_error": "dsh-sonarqube (dsh-sonarqube): SonarQubeApiError: Invalid SonarQube configuration: baseUrl or SONARQUBE_URL is required."
+        "source_sha256": "fc3a82c2a86ed08db31b041185b9dbf7de09751a9803abf0300194a5e4aef332"
       }
     },
     {

@@ -1,0 +1,48 @@
+[
+  {
+    "pid": 4060,
+    "path": "F:\\Pi_DSH_workplace\\universal-workbench-4.0\\offline\\node\\node-v24.21.0-win-x64\\node.exe",
+    "start": "2026-10-11T16:32:52",
+    "cpu": 156.625,
+    "action": "stopped"
+  },
+  {
+    "pid": 25840,
+    "path": "F:\\Pi_DSH_workplace\\universal-workbench-4.0\\offline\\node\\node-v24.21.0-win-x64\\node.exe",
+    "start": "2026-10-11T16:33:04",
+    "cpu": 1.359375,
+    "action": "stopped"
+  },
+  {
+    "pid": 2516,
+    "action": "not-found"
+  },
+  {
+    "pid": 24816,
+    "path": "C:\\Users\\Kinman\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\cfb32733c877621e\\bin\\node.exe",
+    "start": "2026-10-11T13:22:18",
+    "cpu": "0.15625",
+    "action": "remaining"
+  },
+  {
+    "pid": 26520,
+    "path": "C:\\Users\\Kinman\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\cfb32733c877621e\\bin\\node.exe",
+    "start": "2026-10-11T13:22:18",
+    "cpu": "0.140625",
+    "action": "remaining"
+  },
+  {
+    "pid": 31540,
+    "path": "C:\\Users\\Kinman\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\cfb32733c877621e\\bin\\node.exe",
+    "start": "2026-10-11T13:22:18",
+    "cpu": "0.203125",
+    "action": "remaining"
+  },
+  {
+    "pid": 38168,
+    "path": "C:\\Users\\Kinman\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\cfb32733c877621e\\bin\\node.exe",
+    "start": "2026-10-11T13:22:18",
+    "cpu": "0.484375",
+    "action": "remaining"
+  }
+]
