@@ -1,9 +1,23 @@
-PiDSH Nexus · Universal Workbench 3.0
+PiDSH Nexus · Universal Workbench 4.0
 Copyright 2026 lachowkinman-bot
 
-本项目以 Apache License 2.0 授权（全文见 LICENSE）。
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-本分发物包含第三方软件与素材，其版权与许可条款见 THIRD-PARTY-NOTICES.md。
-按 Apache License 2.0 第 4(d) 条，再分发本作品时请一并保留本 NOTICE 文件。
+Attribution:
+- Redistributions by parties other than the original author must retain this
+  NOTICE and clearly attribute the original project and author:
+  "PiDSH Nexus / Universal Workbench, Copyright 2026 lachowkinman-bot".
+- The original author requests the same attribution for commercial products or
+  services that incorporate a modified version of this project. This request
+  does not replace or modify the terms of the Apache License 2.0.
 
-本软件按“原样”提供，不附带任何明示或默示担保。
+Third-party components:
+- Third-party components remain under the licenses of their respective
+  authors. This NOTICE does not relicense them.
+- Their copyright notices, license texts and attribution requirements are
+  retained in THIRD-PARTY-NOTICES.md, THIRD_PARTY_NOTICES.md and the upstream
+  LICENSE/NOTICE files shipped with those components.
+- The presence of a component in this distribution does not imply that it is
+  relicensed under Apache-2.0.
+
+This software is provided "as is", without warranties of any kind.
