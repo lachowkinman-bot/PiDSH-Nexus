@@ -377,3 +377,12 @@
 - 已修复并用 DSH 0.2 与 DSH 0.3.0-rc.2 双运行时验证：`client-v4.js` 依据请求体正确选择 GET/POST，避免 `custom/state` 写操作被误发为 GET；`custom/notes` 路由把裸工作台 ID 规范化为 `pids:<domain>`，不再因状态校验返回“notes 非法”；`4.0-smoke-runtime.ps1` 直接隐藏启动 Node 避免 cmd 引号错误；`verify-app.mjs` 支持 DSH 0.3 Cookie 认证；UI 验收脚本兼容 DSH 0.3“继续”预览说明弹窗。
 - 实际安装态 DSH `0.3.0-rc.2` + Cordis `4.2.0` + Node `26.15.0` 隔离 QA：app-page 认证后 200；UI v4 43/43；APP_VERIFY 45/45。两项插件修复已同步到安装态 `workbench-ui-plugin\lib` 并核对 SHA-256 一致；未触碰真实会话和真实用户数据。
 - 证据归档：精简机器可读汇总结论写入 `reports/4.0/closeout-2026-12-16.json`，说明文档写入 `docs/4.0/ITERATION-2026-12-16.md`；原始日志、截图与临时 QA 数据根不进入 Git。
+- 2026-12-21 | dev12/DSH rc.4 实施 | 已确认目标仓库、rc.4 官方 tag/提交/发布说明及 npm 完整性；当前源码仍含 0.2 基线硬编码与 0.3 rc.2 安装态分叉，开始建立单一版本锁。
+- [x] 唯一版本锁：`manifests/runtime-upgrade.lock.json` 固定 DSH `0.3.0-rc.4` / commit `22a53e17…`、npm integrity、Node `26.15.0`、pnpm `10.32.1`、Cordis `4.2.1`、Schemastery `3.20.1`；runtime、Tauri 与验收脚本统一读取。
+- [x] Runtime：61 个激活 bundle，排除 `billion-context`、第三方 `dsh-computer-use`、`agy-staff`；`dsh-remote` 2.0.1、vision-toolkit 0.1.56；最小精确版本豁免仅 `dsh-github-intelligence@2.9.0 → 0.3.0-rc.4`；`dsh-crew` 重名工具补丁幂等固化。
+- [x] 壳层：Tauri 由锁解析 Node/DSH 并校验版本；401 视为健康；存活子进程 HTTP 超时只记 `server-health.log` 不再误杀；关闭主窗口后端口/进程树清零。
+- [x] Action：成功外壳保持兼容；失败新增稳定 `ok/status/code/retryable` 并脱敏错误；工单、技能、导出与 workflow Action 实测通过。
+- [x] 源码复现：干净源码副本由 `4.0-bootstrap-source.ps1` 取得 24 个锁定 tarball、冻结安装并重建 runtime，最终 build ID `b24fc1da…` 与主线一致。
+- [x] 本机验收：lock 24/24；app 45/45；UI 43/43；Action 12/12；主壳 105/105（1156 控件，unknown=0）；写 Action 16/16；交付 UI 23/23；workflow 549/549、546/546；delivery 117/117；capabilities local=153/blocked=17/n/a=37/fail=0；Tauri native 5/5；静态套件全部 EXIT=0。
+- [x] 交付物：最终 runtime `769,290,868` B、安装器 `810,500,508` B、完整离线核心包 `1,580,315,312` B、证据包、SBOM（1206 组件，7 项 license `NOASSERTION` 显式标注）、BOM/SHA256；support 5,251,642,717 B 分为 4 卷并已实际重组回原始 SHA-256。
+- [ ] 发布阻断保持：Windows 11/Windows 10 22H2 clean VM 完整矩阵、一次性 VM 内物理 CUA 输入测试、用户质量确认；因此发布通道只能标记 pre-release，不宣称 stable。

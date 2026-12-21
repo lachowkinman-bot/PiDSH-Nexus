@@ -33,43 +33,111 @@ const browser = await chromium.launch({
   headless: true,
   args: ['--no-sandbox', '--disable-dev-shm-usage'],
 });
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+const page = await context.newPage();
 const errors = [];
 page.on('pageerror', (error) => errors.push(String(error.message || error)));
 page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
 
-async function dismiss() {
-  for (const label of ['知道了', '跳过向导', '保留当前显示', '稍后配置', '暂不开启']) {
-    try {
-      const target = page.getByText(label, { exact: false }).first();
-      if (await target.isVisible({ timeout: 500 })) {
-        await target.click({ timeout: 1000 });
-        await sleep(150);
-      }
-    } catch {
-      // Optional prompt.
-    }
+async function skipBootSplash(page, timeoutMs = 15000) {
+  let seen = false;
+  const appearDeadline = Date.now() + Math.min(timeoutMs, 10000);
+  while (Date.now() < appearDeadline) {
+    const state = await page.evaluate(() => ({
+      root: Boolean(document.getElementById('dsh-startup-root')),
+      skipped: window.__DSH_STARTUP_SKIP__ === true,
+    })).catch(() => ({}));
+    if (state.root) { seen = true; break; }
+    if (state.skipped) return null;
+    await page.waitForTimeout(150);
   }
-  try {
-    const buttons = page.getByRole('button', { name: '继续', exact: true });
-    for (let i = 0; i < await buttons.count(); i++) {
-      const button = buttons.nth(i);
-      if (await button.isVisible().catch(() => false)) {
-        await button.click({ timeout: 1500 });
-        await sleep(150);
-        break;
-      }
+  if (!seen) return null;
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const root = page.locator('#dsh-startup-root');
+    if (!(await root.count().catch(() => 0))) return true;
+    const skip = page.locator('#dsh-startup-root .dsu-skip').first();
+    if (await skip.isVisible().catch(() => false)) {
+      await skip.click({ timeout: 2500 }).catch(() => {});
+    } else {
+      await page.keyboard.press('Escape').catch(() => {});
     }
-  } catch {
-    // Optional welcome preview prompt.
+    const gone = await page
+      .waitForFunction(() => !document.getElementById('dsh-startup-root'), null, { timeout: 3500 })
+      .then(() => true)
+      .catch(() => false);
+    if (gone) return true;
+    await page.waitForTimeout(250);
   }
+  return false;
 }
 
+async function ensureClassicShell(target) {
+  const workbench = target.getByRole('button', { name: /⟡\s*工作台/ }).first();
+  const deadline = Date.now() + 15000;
+  let switched = false;
+  while (Date.now() < deadline) {
+    if (await workbench.isVisible().catch(() => false)) return true;
+    if (!switched) {
+      const account = target.locator('button.bt-account[aria-label="账户"]:visible').last();
+      if (await account.isVisible().catch(() => false)) {
+        await account.click({ timeout: 2500 }).catch(() => {});
+        await target.waitForTimeout(350);
+        const classic = target.getByRole('menuitem', { name: /^(经典 Agent 模式|Classic Agent mode)$/ }).first();
+        if (await classic.isVisible().catch(() => false)) {
+          await classic.click({ timeout: 3000 }).catch(() => {});
+          switched = true;
+          await target.waitForTimeout(700);
+        }
+      }
+    }
+    if (await workbench.isVisible().catch(() => false)) return true;
+    await target.waitForTimeout(300);
+  }
+  return workbench.isVisible().catch(() => false);
+}
+
+async function dismiss(target = page) {
+  const closePrompts = async () => {
+    for (const label of ['知道了', '跳过向导', '保留当前显示', '稍后配置', '暂不开启', '暂不启用']) {
+      try {
+        const notice = target.getByText(label, { exact: false }).first();
+        if (await notice.isVisible({ timeout: 500 })) {
+          await notice.click({ timeout: 1500 });
+          await sleep(180);
+        }
+      } catch {
+        // Optional prompt.
+      }
+    }
+    try {
+      const close = target.locator('dialog[open] button[aria-label*="关闭"], dialog[open] button[aria-label*="Close"], .cm-context-intro button[aria-label*="关闭"]').first();
+      if (await close.isVisible({ timeout: 250 }).catch(() => false)) await close.click({ timeout: 1000 }).catch(() => {});
+    } catch {}
+    try {
+      const buttons = target.getByRole('button', { name: '继续', exact: true });
+      for (let i = 0; i < await buttons.count(); i++) {
+        const button = buttons.nth(i);
+        if (await button.isVisible().catch(() => false)) {
+          await button.click({ timeout: 1500 });
+          await sleep(180);
+          break;
+        }
+      }
+    } catch {
+      // Optional welcome preview prompt.
+    }
+  };
+  await skipBootSplash(target);
+  await closePrompts();
+  await ensureClassicShell(target);
+  await closePrompts();
+}
 async function openWorkbench() {
   await page.goto(URL_ARG, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await sleep(6500);
   await dismiss();
-  await page.getByText('⟡ 工作台', { exact: false }).first().click({ timeout: 15000 });
+  await page.getByRole('button', { name: /⟡\s*工作台/ }).first().click({ timeout: 15000 });
   await page.getByText('战略总看板', { exact: true }).waitFor({ timeout: 15000 });
   await dismiss();
   await page.getByText('13 域贡献', { exact: true }).waitFor({ timeout: 15000 });
@@ -77,6 +145,21 @@ async function openWorkbench() {
   await dismiss();
 }
 
+async function ensureSampleInstalled() {
+  const base = new URL(URL_ARG);
+  const installedUrl = new URL('/workbench/api/custom/installed', base).toString();
+  const current = await page.request.get(installedUrl);
+  if (!current.ok()) throw new Error(`读取已安装工作台失败：http=${current.status()}`);
+  const body = await current.json().catch(() => ({}));
+  const items = Array.isArray(body.installed) ? body.installed : [];
+  const hasSample = items.some((item) => item && ['cust-learning', 'pids:cust-learning'].includes(String(item.id || item.catalog_id || '')));
+  if (hasSample) return;
+  const install = await page.request.post(new URL('/workbench/api/custom/install', base).toString(), { data: { sampleId: 'cust-learning' } });
+  if (!install.ok()) throw new Error(`样例工作台安装失败：http=${install.status()}`);
+  const refreshed = await page.request.get(installedUrl);
+  const after = await refreshed.json().catch(() => ({}));
+  if (!refreshed.ok() || !Array.isArray(after.installed) || after.installed.length === 0) throw new Error('样例工作台安装后仍未出现在已安装列表');
+}
 async function ensureOperators() {
   const base = new URL(URL_ARG);
   const endpoint = new URL('/workbench/api/operators/upsert', base).toString();
@@ -161,6 +244,7 @@ async function runApprovalFlow() {
 
 // —— 4.0.0-dev8 集成层旅程：独立驾驶舱链接 / 自定义工作台闭环 / 升级与兼容 / 集成中心 ——
 async function openStandaloneLink() {
+  await dismiss();
   const [popup] = await Promise.all([
     page.waitForEvent('popup', { timeout: 15000 }),
     page.getByRole('button', { name: /打开独立驾驶舱/ }).click({ timeout: 10000 }),
@@ -222,7 +306,7 @@ async function upgradeCenterJourney() {
   await page.getByText('引擎与锁定', { exact: true }).waitFor({ timeout: 15000 });
   await page.getByText('走廊覆盖（vendor 技能 vs 当前版本）', { exact: true }).waitFor({ timeout: 15000 });
   const text = await page.locator('body').innerText();
-  rec('ui.upgrade.center', text.includes('0.2.0-rc.2') && text.includes('精确豁免'), 'engine lock and exemptions visible');
+  rec('ui.upgrade.center', text.includes('0.3.0-rc.4') && text.includes('精确豁免'), 'engine lock and exemptions visible');
   await page.screenshot({ path: path.join(SHOTS, 'upgrade-center.png'), fullPage: true });
 }
 
@@ -236,11 +320,15 @@ async function integrationHubJourney() {
 }
 
 async function marketJourney() {
+  await ensureSampleInstalled();
   await page.getByRole('button', { name: '工作台市场', exact: true }).first().click({ timeout: 10000 });
   await page.getByText('离线优先：本地目录', { exact: false }).first().waitFor({ timeout: 15000 });
   await page.getByText('学习运营工作台（样例）', { exact: false }).first().waitFor({ timeout: 15000 });
   rec('ui.market.open', true, 'market v2 rendered with catalog card');
-  await page.getByRole('button', { name: '☆' }).first().click({ timeout: 10000 });
+  const alreadyFavorite = page.getByRole('button', { name: '★', exact: true }).first();
+  if (!(await alreadyFavorite.isVisible().catch(() => false))) {
+    await page.getByRole('button', { name: '☆', exact: true }).first().click({ timeout: 10000 });
+  }
   await page.getByRole('button', { name: '我的收藏', exact: true }).click({ timeout: 10000 });
   await page.getByText('学习运营工作台（样例）', { exact: false }).first().waitFor({ timeout: 15000 });
   rec('ui.market.favorite', true, 'favorite toggled and visible in favorites tab');
@@ -328,10 +416,13 @@ async function modeJourney() {
 }
 
 async function standaloneFallbackJourney() {
-  const fresh = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const fresh = await context.newPage();
   await fresh.goto(URL_ARG, { waitUntil: 'domcontentloaded' });
-  await fresh.waitForTimeout(6000);
-  await fresh.getByText('⟡ 工作台', { exact: false }).first().click({ timeout: 15000 });
+  await dismiss(fresh);
+  await fresh.waitForTimeout(800);
+  const freshWorkbench = fresh.getByRole('button', { name: /⟡\s*工作台/ }).first();
+  await freshWorkbench.waitFor({ state: 'visible', timeout: 20000 });
+  await freshWorkbench.click({ timeout: 15000 });
   await fresh.getByText('战略总看板', { exact: true }).waitFor({ timeout: 20000 });
   await fresh.evaluate(() => { window.open = () => null; });
   await fresh.getByRole('button', { name: /打开独立驾驶舱/ }).first().click({ timeout: 10000 });

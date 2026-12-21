@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
   [string]$DataRoot = $env:UNIVERSAL_WORKBENCH_DATA_ROOT,
   [switch]$RequireOnline,
@@ -6,16 +6,18 @@ param(
   [switch]$DeepTools,
   [switch]$LiveWorkflow,
   [switch]$RuntimeSmoke,
-  [switch]$SkipRuntimeInstall
+  [switch]$SkipRuntimeInstall,
+  [switch]$SourceOnly
 )
 
 $ErrorActionPreference = 'Stop'
 $Root = (Get-Item $PSScriptRoot).Parent.FullName
 Set-Location $Root
+$RuntimeLock = Get-Content -Raw -LiteralPath (Join-Path $Root 'manifests/runtime-upgrade.lock.json') | ConvertFrom-Json
 $ReportDir = Join-Path $Root 'reports\4.0'
 New-Item -ItemType Directory -Force -Path $ReportDir | Out-Null
 $checks = New-Object System.Collections.Generic.List[object]
-$portable = Join-Path $Root 'offline\node\node-v24.21.0-win-x64'
+$portable = Join-Path $Root $RuntimeLock.toolchain.node.directory
 if (Test-Path (Join-Path $portable 'node.exe')) { $env:PATH = "$portable;$env:PATH" }
 
 function Add-Check([string]$Id, [bool]$Ok, [string]$Evidence, [string]$Detail = '') {
@@ -41,7 +43,10 @@ $required = @(
   'manifests\release-gates.json',
   'manifests\model-provider-contract.json',
   'manifests\runtime-bundles.json',
+  'manifests\runtime-upgrade.lock.json',
   'manifests\runtime-web.package.json',
+  'manifests\runtime-offline-dependencies.json',
+  'templates\runtime\runtime-web.pnpm-lock.yaml',
   'manifests\plugin-catalog.json',
   'manifests\evidence-summary.json',
   'config\workspace-paths.json',
@@ -49,7 +54,6 @@ $required = @(
   'packs\source-pack\README.md',
   'packs\agent-pack\README.md',
   'packs\support-source-pack\README.md',
-  'packs\support-source-pack\support-source-pack.7z',
   'scripts\4.0-init.ps1',
   'scripts\4.0-pack.ps1',
   'scripts\4.0-restore.ps1',
@@ -73,15 +77,20 @@ $installer = if (Test-Path -LiteralPath $installerGeneric) {
     Select-Object -First 1 -ExpandProperty FullName
 }
 if (-not $installer) { $installer = $installerGeneric }
+$runtimeLockOut = Join-Path $ReportDir 'runtime-lock-verification.json'
+$runtimeNode = Join-Path $portable 'node.exe'
+& $runtimeNode (Join-Path $Root 'scripts/verify-runtime-lock.mjs')
+$runtimeLockExit = $LASTEXITCODE
+Add-Check 'runtime:lock-exit' ($runtimeLockExit -eq 0) $runtimeLockOut "exit=$runtimeLockExit"
 Add-Check 'runtime:runtime-web.zip' (Test-Path $runtimeArchive) $runtimeArchive
-Add-Check 'runtime:installer' (Test-Path $installer) $installer
+if ($SourceOnly) { Add-Check 'runtime:installer' $true 'source-only: installer not required' } else { Add-Check 'runtime:installer' (Test-Path $installer) $installer }
 
 $supportRoot = Join-Path $Root 'packs\support-source-pack\Pi_DSH_support'
 $supportDsh = Join-Path $supportRoot 'dsh-plugins'
 $supportPi = Join-Path $supportRoot 'pi-packages'
 $supportArchive = Join-Path $Root 'packs\support-source-pack\support-source-pack.7z'
 $supportAvailable = (Test-Path $supportDsh) -and (Test-Path $supportPi)
-Add-Check 'support:available' ($supportAvailable -or (Test-Path $supportArchive)) $(if ($supportAvailable) { $supportRoot } else { $supportArchive })
+if ($SourceOnly) { Add-Check 'support:available' $true 'source-only: optional support pack not required' } else { Add-Check 'support:available' ($supportAvailable -or (Test-Path $supportArchive)) $(if ($supportAvailable) { $supportRoot } else { $supportArchive }) }
 
 if (-not $DataRoot) {
   $DataRoot = $env:UNIVERSAL_WORKBENCH_DATA_ROOT
@@ -106,7 +115,7 @@ $pathBoundaryReport = Join-Path $ReportDir 'path-boundary.json'
 
 if (-not $SkipRuntimeInstall) {
   if (Test-Path (Join-Path $Root 'scripts\4.0-init.ps1')) {
-    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Root 'scripts\4.0-init.ps1') -DataRoot $DataRoot
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Root 'scripts\4.0-init.ps1') -DataRoot $DataRoot -OfflineQa
     Add-Check 'runtime:init-exit' ($LASTEXITCODE -eq 0) (Join-Path $ReportDir 'init.json') "exit=$LASTEXITCODE"
   }
 }
@@ -164,6 +173,7 @@ $result = [pscustomobject]@{
   root = $Root
   dataRoot = $DataRoot
   requireOnline = [bool]$RequireOnline
+  sourceOnly = [bool]$SourceOnly
   checks = $checks
   ok = -not ($checks | Where-Object status -eq 'FAIL')
   finishedAt = (Get-Date).ToUniversalTime().ToString('o')

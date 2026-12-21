@@ -37,16 +37,80 @@ const browser = await chromium.launch({ executablePath, headless: true, args: ['
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
 const page = await context.newPage();
 
+async function skipBootSplash(page, timeoutMs = 15000) {
+  let seen = false;
+  const appearDeadline = Date.now() + Math.min(timeoutMs, 10000);
+  while (Date.now() < appearDeadline) {
+    const state = await page.evaluate(() => ({
+      root: Boolean(document.getElementById('dsh-startup-root')),
+      skipped: window.__DSH_STARTUP_SKIP__ === true,
+    })).catch(() => ({}));
+    if (state.root) { seen = true; break; }
+    if (state.skipped) return null;
+    await page.waitForTimeout(150);
+  }
+  if (!seen) return null;
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const root = page.locator('#dsh-startup-root');
+    if (!(await root.count().catch(() => 0))) return true;
+    const skip = page.locator('#dsh-startup-root .dsu-skip').first();
+    if (await skip.isVisible().catch(() => false)) {
+      await skip.click({ timeout: 2500 }).catch(() => {});
+    } else {
+      await page.keyboard.press('Escape').catch(() => {});
+    }
+    const gone = await page
+      .waitForFunction(() => !document.getElementById('dsh-startup-root'), null, { timeout: 3500 })
+      .then(() => true)
+      .catch(() => false);
+    if (gone) return true;
+    await page.waitForTimeout(250);
+  }
+  return false;
+}
+async function ensureClassicShell(target) {
+  const workbench = target.getByRole('button', { name: /⟡\s*工作台/ }).first();
+  const deadline = Date.now() + 15000;
+  let switched = false;
+  while (Date.now() < deadline) {
+    if (await workbench.isVisible().catch(() => false)) return true;
+    if (!switched) {
+      const account = target.locator('button.bt-account[aria-label="账户"]:visible').last();
+      if (await account.isVisible().catch(() => false)) {
+        await account.click({ timeout: 2500 }).catch(() => {});
+        await target.waitForTimeout(350);
+        const classic = target.getByRole('menuitem', { name: /^(经典 Agent 模式|Classic Agent mode)$/ }).first();
+        if (await classic.isVisible().catch(() => false)) {
+          await classic.click({ timeout: 3000 }).catch(() => {});
+          switched = true;
+          await target.waitForTimeout(700);
+        }
+      }
+    }
+    if (await workbench.isVisible().catch(() => false)) return true;
+    await target.waitForTimeout(300);
+  }
+  return workbench.isVisible().catch(() => false);
+}
+
 async function openModule(label) {
   await page.goto(URL_ARG, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await sleep(5500);
-  for (const dismissLabel of ['知道了', '跳过向导', '保留当前显示', '稍后配置']) {
-    try {
-      const target = page.getByText(dismissLabel, { exact: false }).first();
-      if (await target.isVisible({ timeout: 400 })) await target.click({ timeout: 800 });
-    } catch {}
-  }
+  await skipBootSplash(page);
+  const closePrompts = async () => {
+    for (const dismissLabel of ['知道了', '跳过向导', '跳过', '保留当前显示', '稍后配置', '暂不启用', '暂不开启']) {
+      try {
+        const target = page.getByText(dismissLabel, { exact: false }).first();
+        if (await target.isVisible({ timeout: 400 })) await target.click({ timeout: 1200 });
+      } catch {}
+    }
+  };
+  await closePrompts();
+  await ensureClassicShell(page);
+  await closePrompts();
   const candidates = [
+    page.getByRole('button', { name: label, exact: true }).first(),
     page.locator('aside').getByText(label, { exact: true }).first(),
     page.locator('aside').getByText(label, { exact: false }).first(),
     page.getByText(label, { exact: false }).first(),
@@ -94,8 +158,14 @@ async function taskBoardWriteGate() {
     headers,
     data: { requestId: requestId(), action: { kind, taskId, ...extra } },
   });
-  const move = await action('move', { status: 'todo' });
+  const move = await action('move', { status: 'done' });
   rec('task-board.move', move.ok(), `http=${move.status()}`);
+  const afterMoveResponse = await page.request.get(new URL('/api/task-board/state', origin).toString(), { headers });
+  const afterMove = await afterMoveResponse.json().catch(() => ({}));
+  const movedTask = Array.isArray(afterMove.tasks)
+    ? afterMove.tasks.find((item) => item && item.id === taskId)
+    : afterMove.tasks?.[taskId];
+  rec('task-board.move.persisted', move.ok() && movedTask?.status === 'done', `status=${movedTask?.status || 'missing'}`);
   const archive = await action('archive');
   rec('task-board.archive', archive.ok(), `http=${archive.status()}`);
   const restore = await action('restore');

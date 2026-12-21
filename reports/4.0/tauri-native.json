@@ -1,0 +1,37 @@
+{
+  "schema": "pids-nexus/tauri-native-verification/v1",
+  "generated_at": "2026-12-21T13:50:11.0780380Z",
+  "candidate": "4.0.0-dev12",
+  "dsh": "0.3.0-rc.4",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "port": 3080,
+  "elapsed_seconds": 73.54,
+  "pass": true,
+  "checks": [
+    {
+      "id": "tauri.ready",
+      "pass": true,
+      "detail": "timeout=150"
+    },
+    {
+      "id": "runtime.unauth-401",
+      "pass": true,
+      "detail": "http=401"
+    },
+    {
+      "id": "runtime.marker",
+      "pass": true,
+      "detail": "port=3080 exhausted=False"
+    },
+    {
+      "id": "watchdog.no-false-restart",
+      "pass": true,
+      "detail": "no server-exit or health-event log during idle launch"
+    },
+    {
+      "id": "window.close-cleanup",
+      "pass": true,
+      "detail": "closeSent=True listenerAfter=False"
+    }
+  ]
+}

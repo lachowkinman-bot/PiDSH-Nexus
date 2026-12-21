@@ -9,7 +9,8 @@ const argOf = (name, fallback) => {
   const index = argv.indexOf(name);
   return index >= 0 ? argv[index + 1] : fallback;
 };
-const BASE = argOf('--base', 'http://127.0.0.1:3080');
+const URL_ARG = argOf('--url', process.env.PIDSH_VERIFY_URL || '');
+const BASE = URL_ARG ? new URL(URL_ARG).origin : argOf('--base', 'http://127.0.0.1:3080');
 const OUT = argOf('--out', 'reports/delivery-ui-verification.json');
 const SHOTS = path.join(ROOT, 'reports/ui-walkthrough');
 const profiles = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifests/domain-delivery.json'), 'utf8')).domains;
@@ -38,6 +39,7 @@ page.on('console', (message) => { if (message.type() === 'error') errors.push(me
 page.on('pageerror', (error) => errors.push(error.message));
 
 try {
+  if (URL_ARG) await page.goto(URL_ARG, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.goto(`${BASE}/workbench/api/app-page`, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await page.getByText('跨域交付中心', { exact: true }).waitFor({ timeout: 15000 });
   rec('主驾驶舱交付中心', true, '页面可访问');

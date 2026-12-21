@@ -1,0 +1,155 @@
+{
+  "schema": "pids-nexus/dev12-acceptance/v1",
+  "generated_at": "2026-12-21T15:18:13.518Z",
+  "candidate": {
+    "packageVersion": "4.0.0",
+    "channel": "4.0.0-dev12",
+    "tag": "v4.0.0-dev12",
+    "prerelease": true
+  },
+  "engine": {
+    "version": "0.3.0-rc.4",
+    "upstream_commit": "22a53e17f6b4c38096bfa655da76c46f2f9887b3"
+  },
+  "local_gate_pass": true,
+  "release_gate_complete": false,
+  "release_recommendation": "prerelease-only-until-clean-vm-gates-pass",
+  "rows": [
+    {
+      "id": "runtime-lock",
+      "status": "PASS",
+      "result": "24/24",
+      "evidence": "reports/4.0/runtime-lock-verification.json"
+    },
+    {
+      "id": "source-reproduction",
+      "status": "PASS",
+      "result": "build=b24fc1dabb23001a5a2c5ce875266914e7797c4d2a50e7d70440915424761039",
+      "evidence": "reports/4.0/source-reproduction.json"
+    },
+    {
+      "id": "offline-init",
+      "status": "PASS",
+      "result": "4 pass steps",
+      "evidence": "reports/4.0/init.json"
+    },
+    {
+      "id": "runtime-smoke",
+      "status": "PASS",
+      "result": "dsh=0.3.0-rc.4 http=200",
+      "evidence": "reports/4.0/runtime-ui.json"
+    },
+    {
+      "id": "app-api-delivery",
+      "status": "PASS",
+      "result": "45/45",
+      "evidence": "reports/4.0/app-qa-rc4-20261221.json"
+    },
+    {
+      "id": "workbench-ui",
+      "status": "PASS",
+      "result": "43/43",
+      "evidence": "reports/4.0/workbench-ui-v4-rc4-20261221.json"
+    },
+    {
+      "id": "action-responses",
+      "status": "PASS",
+      "result": "12/12",
+      "evidence": "reports/4.0/action-response-verification.json"
+    },
+    {
+      "id": "shell-modules",
+      "status": "PASS",
+      "result": "105/105; controls=1156; unknown=0",
+      "evidence": "reports/shell-audit/qa-rc4-20261221.json"
+    },
+    {
+      "id": "shell-write-actions",
+      "status": "PASS",
+      "result": "16/16",
+      "evidence": "reports/shell-audit/write-qa-rc4-20261221.json"
+    },
+    {
+      "id": "delivery-ui",
+      "status": "PASS",
+      "result": "23/23",
+      "evidence": "reports/4.0/delivery-ui-rc4-20261221.json"
+    },
+    {
+      "id": "security-scan",
+      "status": "PASS",
+      "result": "files=330; secret=0; pii=0",
+      "evidence": "reports/4.0/security-scan.json"
+    },
+    {
+      "id": "runtime-capabilities",
+      "status": "PASS",
+      "result": "local=153; blocked=17; n/a=37; fail=0",
+      "evidence": "reports/r12-runtime-capabilities.json"
+    },
+    {
+      "id": "workflow-contracts",
+      "status": "PASS",
+      "result": "549/549",
+      "evidence": "reports/r12-workflow-contracts.json"
+    },
+    {
+      "id": "workflow-delivery",
+      "status": "PASS",
+      "result": "546/546",
+      "evidence": "reports/r12-workflow-delivery-matrix.json"
+    },
+    {
+      "id": "delivery-matrix",
+      "status": "PASS",
+      "result": "117/117",
+      "evidence": "reports/delivery-matrix.json"
+    },
+    {
+      "id": "static-suite",
+      "status": "PASS",
+      "result": "platform=19/19; design=21/21; fixtures=PASS",
+      "evidence": ".work/verify-logs/static-results.json"
+    },
+    {
+      "id": "dsh-rc4-behavior",
+      "status": "PASS",
+      "result": "11/11; physical CUA pending clean VM",
+      "evidence": "reports/4.0/dsh-rc4-behavior.json"
+    },
+    {
+      "id": "tauri-native",
+      "status": "PASS",
+      "result": "5/5",
+      "evidence": "reports/4.0/tauri-native.json"
+    }
+  ],
+  "artifacts": {
+    "runtime": {
+      "path": "offline-3.0/runtime-web.zip",
+      "bytes": 769290868,
+      "sha256": "e0ed8352b7b5ab255d383b604437df06fbf259153f17f4ec698a49ca1ba6f7ed"
+    },
+    "installer": {
+      "path": "installer-output/UniversalWorkbench-Setup-4.0.0-dev12.exe",
+      "bytes": 810500508,
+      "sha256": "b911de67157a0f117dfb6e5decc919a8c105d0eb2a586d62e3cf0f8e4d192a94"
+    },
+    "tauri_exe": {
+      "path": "src-tauri/target/release/universal-workbench.exe",
+      "bytes": 3280896,
+      "sha256": "e3af3495531961b12b7cc510343a3d36e1fbb7a5f839bcd871698b9e15389ed4"
+    }
+  },
+  "pending_clean_vm": [
+    "Windows 11 clean VM: no-dev-tools, non-admin, network-off installer and full local journey matrix",
+    "Windows 10 22H2 clean VM: install, core journey, upgrade and rollback smoke",
+    "Disposable VM physical CUA: cancel/failure input release, UWP window exclusion, scaled capture",
+    "User quality confirmation before any preview/stable claim"
+  ],
+  "limitations": [
+    "External model, IM, remote-memory and paid image flows were not called with real credentials; unavailable states were verified.",
+    "dsh-whale-widget leaves one non-blocking loopback/same-origin guard notice on rc.4.",
+    "Public release is a prerelease and must not be described as stable."
+  ]
+}

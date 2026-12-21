@@ -1,0 +1,199 @@
+{
+  "schema": "pids-nexus/runtime-offline-dependencies/v1",
+  "lockfile": "templates/runtime/runtime-web.pnpm-lock.yaml",
+  "count": 24,
+  "items": [
+    {
+      "name": "@a9i5k4/dsh-auto-memory",
+      "version": "3.1.7",
+      "path": "offline/catalog/a9i5k4-dsh-auto-memory-3.1.7.tgz",
+      "url": "https://registry.npmjs.org/@a9i5k4/dsh-auto-memory/-/dsh-auto-memory-3.1.7.tgz",
+      "integrity": "sha512-8qeblt9mpF2p2o6BHpAkar0IAUx2iZwqmOOiVTNp7lKY42teH5S2KFPwzDvIaIIxPi7Mm0EjJnG11t+HmrnmmQ==",
+      "sha256": "df259f621671cd940aff07d401b182bd843c9ef0ee7630aca4678021909e015c"
+    },
+    {
+      "name": "dsh-bridge",
+      "version": "0.1.0-rc.17",
+      "path": "offline/catalog/dsh-bridge-0.1.0-rc.17.tgz",
+      "url": "https://registry.npmjs.org/dsh-bridge/-/dsh-bridge-0.1.0-rc.17.tgz",
+      "integrity": "sha512-cIiujRRWqZz3iQcWccFwrncG60p9BvcMkpmuNeji9IVHD0a20Po1F2jjVq+RqVYNfzwkZCvK0vOFbKo7rVs4iA==",
+      "sha256": "f6fcbd2f99fbe408fa1eeb9a8a3fbbe74b7a3c2043d6324b9128176a551e774e"
+    },
+    {
+      "name": "dsh-browser",
+      "version": "0.1.0",
+      "path": "offline/catalog/dsh-browser-0.1.0.tgz",
+      "url": "https://registry.npmjs.org/dsh-browser/-/dsh-browser-0.1.0.tgz",
+      "integrity": "sha512-VX85jp5SBczvxDDcCNNtpMO4khiopqPTdPvKBI+riL9pCovG7LIU3xD3eD7wBnEGRPZ2rKXPAKSD1OAKAguC8g==",
+      "sha256": "46817db073bd85e2e2aa97847a9b5fb07d30140c92605ce24e282be648b12570"
+    },
+    {
+      "name": "dsh-deja",
+      "version": "0.21.2",
+      "path": "offline/catalog/dsh-deja-0.21.2.tgz",
+      "url": "https://registry.npmjs.org/dsh-deja/-/dsh-deja-0.21.2.tgz",
+      "integrity": "sha512-vbMVwdNzP2/HTV0RDKurKUPjCghxsxELNzEr7dN3xTCn92FPyc7zG3PNJSGTVUDLzBsO2QLY3ozyi1YhRoGF/Q==",
+      "sha256": "2cf25b0359cc75b3e255b5635d4eec01879baa66a33543fca94d3e3c384134a0"
+    },
+    {
+      "name": "dsh-file-drop",
+      "version": "0.1.3",
+      "path": "offline/catalog/dsh-file-drop-0.1.3.tgz",
+      "url": "https://registry.npmjs.org/dsh-file-drop/-/dsh-file-drop-0.1.3.tgz",
+      "integrity": "sha512-TauESmdmg1lEoneEHq6lyTp33Uabk4KbuQDDxuagh8hRaKlHWySMJEc7NfgyIvpBpkyhZh3O4tQuVG5kVmq3mQ==",
+      "sha256": "bb69ab69222ab6cf3269aa6e64f3c8e70eb3155ab8d2fc774cf6dc9c24540b99"
+    },
+    {
+      "name": "dsh-git-graph",
+      "version": "0.1.6",
+      "path": "offline/catalog/dsh-git-graph-0.1.6.tgz",
+      "url": "https://registry.npmjs.org/dsh-git-graph/-/dsh-git-graph-0.1.6.tgz",
+      "integrity": "sha512-XTd0UCduomcZQcV+R/jem4g/eK9nTTmN7VAXqamZ8k8MidecXdN3N3zox/nef1w8puCsN5MOkRxs1f1XGlB3NQ==",
+      "sha256": "3c068e8dec119bd3d45fee364ddc9a3b7de2fa8e788b0eed793ff29b2a4b42fc"
+    },
+    {
+      "name": "dsh-github-intelligence",
+      "version": "2.9.0",
+      "path": "offline/catalog/dsh-github-intelligence-2.9.0.tgz",
+      "url": "https://registry.npmjs.org/dsh-github-intelligence/-/dsh-github-intelligence-2.9.0.tgz",
+      "integrity": "sha512-J32765Oa/3ygrPSwByTNVuG3Jvg9djxnrNt65nNYKF6g35kLnGOaAIBpq7noFn4edM9vqWyB/3F6NSVwqDx7FQ==",
+      "sha256": "d2b817740452d8fd2b8f31434c6f4a20e5ab7c1e999ed307f3e18bc44f2730b6"
+    },
+    {
+      "name": "dsh-github-workbench",
+      "version": "0.3.0",
+      "path": "offline/catalog/dsh-github-workbench-0.3.0.tgz",
+      "url": "https://registry.npmjs.org/dsh-github-workbench/-/dsh-github-workbench-0.3.0.tgz",
+      "integrity": "sha512-jEFreEseWuqk8npXvehwP1xhf6fJ7N9ene4WePNtFYkB87q65leNwi0wV0fG2bSboIBIkWJ2hKEtaYyMDpNW2A==",
+      "sha256": "5416dbb1d3bfcaf2581c48e9df8d3e9d7abadb1aec44573e54906b7c6502c0b2"
+    },
+    {
+      "name": "dsh-inspiration-deck-workshop",
+      "version": "0.1.1",
+      "path": "offline/catalog/dsh-inspiration-deck-workshop-0.1.1.tgz",
+      "url": "https://registry.npmjs.org/dsh-inspiration-deck-workshop/-/dsh-inspiration-deck-workshop-0.1.1.tgz",
+      "integrity": "sha512-lMg8QB+15clTxgIuXNdIeFa9Rd1K8GaSob5eWUqo088GOqH2wiW3wWIAbQ9GjPWSdHnJT/L4g7cRyk2Qi3XYFQ==",
+      "sha256": "b18b1cc0c6c7a90c642f949816df8a8da4935f251efabed882636cd774b4a7db"
+    },
+    {
+      "name": "dsh-lark-bot",
+      "version": "0.19.16",
+      "path": "offline/catalog/dsh-lark-bot-0.19.16.tgz",
+      "url": "https://registry.npmjs.org/dsh-lark-bot/-/dsh-lark-bot-0.19.16.tgz",
+      "integrity": "sha512-NS9VkNYGY193VUtHHesDu4bDugXmH5bOffJAxWQAtPhbp84GuSw4WYGy1ulOfy3DfvCYgG8++tbGFCNiYrUJeQ==",
+      "sha256": "924ca66bb8561f2cf6d8201d94fa5586330a06fafb1df84ccb5ea5afdf6c78ef"
+    },
+    {
+      "name": "dsh-plugin-vetting",
+      "version": "0.5.6",
+      "path": "offline/catalog/dsh-plugin-vetting-0.5.6.tgz",
+      "url": "https://registry.npmjs.org/dsh-plugin-vetting/-/dsh-plugin-vetting-0.5.6.tgz",
+      "integrity": "sha512-SCjCHx0pgNJAtNUHQ4/g3vRcTSUSBoxjRFwgoA2udvW/MOm8WRZsTwWheSGV7CF9eubbHZzM2GRFBr81eQ6uRA==",
+      "sha256": "4b49dcc8860879a32ca4cfdc21d847473acd4d08b2f2d69bdc6977cf0a370db8"
+    },
+    {
+      "name": "dsh-pocket",
+      "version": "2.10.6",
+      "path": "offline/catalog/dsh-pocket-2.10.6.tgz",
+      "url": "https://registry.npmjs.org/dsh-pocket/-/dsh-pocket-2.10.6.tgz",
+      "integrity": "sha512-yqybeWWutozi1yBLDpSs6ien9SndFPVNK6HlmhJf8q0AOLauzcLntmFyGQ0/v3EzS3V8ftM4yvqcc/o6LcGcGA==",
+      "sha256": "3f611b8115d09bf4ed803378bc2e1b81547f7988dbd29c2d1fe241b411f12055"
+    },
+    {
+      "name": "dsh-ppt",
+      "version": "0.5.0",
+      "path": "offline/catalog/dsh-ppt-0.5.0.tgz",
+      "url": "https://registry.npmjs.org/dsh-ppt/-/dsh-ppt-0.5.0.tgz",
+      "integrity": "sha512-N3JisM5+4KKjstEBcNbanQ95RoZvzF/clmsWDoNoBUUv5D6msBZmh10wfefxBaSVibEEbnl5Mww+FpoPqy0qog==",
+      "sha256": "a1b610d79dc11224d6e11fb4d1741df4a66f70a20184b9ba0d62def34e3031a5"
+    },
+    {
+      "name": "dsh-pr-board",
+      "version": "0.11.14",
+      "path": "offline/catalog/dsh-pr-board-0.11.14.tgz",
+      "url": "https://registry.npmjs.org/dsh-pr-board/-/dsh-pr-board-0.11.14.tgz",
+      "integrity": "sha512-ojU9wKT872+8FzN/0g1PF5fKrMgoePAyQhWR5nwGxohNED4BztTyx4w5M6RCDACC7TzoXGklZnrhVHRlYyJPbA==",
+      "sha256": "5f6c3e71227c8b52070657fa580564f94a29609f27e896079c8d2b7f52e148f9"
+    },
+    {
+      "name": "@liustack/modlens",
+      "version": "3.26.5",
+      "path": "offline/catalog/liustack-modlens-3.26.5.tgz",
+      "url": "https://registry.npmjs.org/@liustack/modlens/-/modlens-3.26.5.tgz",
+      "integrity": "sha512-twMLyjFAxp0dEOELDG01a1CmPWwBqPVWbH5wZ5mWL/eUWiwwDihWJ1O14hyAu+lVFH0peNb74Eq3zSWMD0oO2A==",
+      "sha256": "bb87d1a1d0b8aa1cf620da9df12d742f235d53d7a6a3e21e65ed8352aed50762"
+    },
+    {
+      "name": "@liustack/modsearch",
+      "version": "5.10.5",
+      "path": "offline/catalog/liustack-modsearch-5.10.5.tgz",
+      "url": "https://registry.npmjs.org/@liustack/modsearch/-/modsearch-5.10.5.tgz",
+      "integrity": "sha512-SHeZ5pr0BuCEKBJSDN4no008ETwlBl3GNOuOPfDjLTkVkGriNc5NPeAz1kG91CwmG7klLzzGAvnjTrkLrRqyfw==",
+      "sha256": "7c50d07785485e4b9f5fc86de2900f973adb740a0f36809de00fd6221aeeb0cc"
+    },
+    {
+      "name": "@vectorize-io/hindsight-coding-agents",
+      "version": "0.7.0",
+      "path": "offline/catalog/vectorize-io-hindsight-coding-agents-0.7.0.tgz",
+      "url": "https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.7.0.tgz",
+      "integrity": "sha512-SyGnAPm7oYU9WP92RQQvjvyIeGAoEtugZO6nU0REj4x+VvZ8T8LMYveO4ZHRoxoAxL3fdrBVFVz/TvGNPrRlSQ==",
+      "sha256": "21461f89a087e618766f83b6a8166d8f91f6dd88f5a063a4e867948a609b45ff"
+    },
+    {
+      "name": "@wxg-prc-cpg/dsh-weknora",
+      "version": "0.1.0",
+      "path": "offline/catalog/wxg-prc-cpg-dsh-weknora-0.1.0.tgz",
+      "url": "https://registry.npmjs.org/@wxg-prc-cpg/dsh-weknora/-/dsh-weknora-0.1.0.tgz",
+      "integrity": "sha512-L6q32rNrDBU3Q8xE0SGYMlieC8sKswrp5GOslGka4UnH+f4boxLXLLMgkceE+Ub/c+C2tQ2rsaHXky9bO3pXlw==",
+      "sha256": "3c91233ab69944128c1cf0d3ed2c16ef77fbf33d397fafd5e1e3734037b687fe"
+    },
+    {
+      "name": "@deepseek-ai/dsh",
+      "version": "0.3.0-rc.4",
+      "path": "offline/engines/deepseek-ai-dsh-0.3.0-rc.4.tgz",
+      "url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.4.tgz",
+      "integrity": "sha512-oFCpk2UMNSwwVECCq7HIbOD7zwg7z9CXkaDKXhUd00AdsE7fG6WFd4P32AN+qmO+uwvloK5QqHMReu1823p37Q==",
+      "sha256": "b4fb1d441a2249ad0fbfdadbe43962dc9361ec90186921b9c8e93d615ace8382"
+    },
+    {
+      "name": "@changfenhuang/dsh-annotation",
+      "version": "1.4.10",
+      "path": "offline/npm/changfenhuang-dsh-annotation-1.4.10.tgz",
+      "url": "https://registry.npmjs.org/@changfenhuang/dsh-annotation/-/dsh-annotation-1.4.10.tgz",
+      "integrity": "sha512-6gX/0a8c6JT46xCWAMibiYwOn0hj02aqpN1STtD3fhaXrL0UJAmtswfMf1MuDgKauVlDDyvG75H/ZDrJQQSfNw==",
+      "sha256": "428e39e14873425ab0602967b8fd4c0fa73c3183865eea63c8646cf070b32d23"
+    },
+    {
+      "name": "dsh-docs-panel",
+      "version": "0.1.0",
+      "path": "offline/npm/dsh-docs-panel-0.1.0.tgz",
+      "url": "https://registry.npmjs.org/dsh-docs-panel/-/dsh-docs-panel-0.1.0.tgz",
+      "integrity": "sha512-Stml4woDK6MCOg5S692n9q+cW1vxKvpm5XnF1ovfWtEpDimAAgDgWY7gpH02M2FuKUGcnjZifGadwxvon5Q1Ow==",
+      "sha256": "64d8ec42ae65a446060e7d67597430ad10636efd0e61b9192b7de953c7e39342"
+    },
+    {
+      "name": "dsh-excel-panel",
+      "version": "0.6.1",
+      "path": "offline/npm/dsh-excel-panel-0.6.1.tgz",
+      "url": "https://registry.npmjs.org/dsh-excel-panel/-/dsh-excel-panel-0.6.1.tgz",
+      "integrity": "sha512-V0sJ3Vbc+3qOZHxjNTdFRTQ6cPXElUu0Ybr0gCMblq5vUF9QEDoTMh/3r2B+6quWTfOzLj+HXpHZG2XOWMSh+g==",
+      "sha256": "a60a90c605a7598d66e68f9a4a4c308981ffd4c74bda9308200937516877ad69"
+    },
+    {
+      "name": "dsh-undo-savepoint",
+      "version": "0.4.9",
+      "path": "offline/npm/dsh-undo-savepoint-0.4.9.tgz",
+      "url": "https://registry.npmjs.org/dsh-undo-savepoint/-/dsh-undo-savepoint-0.4.9.tgz",
+      "integrity": "sha512-K9Y5rqHkt7jiA7QlmjnGB9vVMllJK+oPov+amXViCiBtuRb8/kVknsbWG5Aw+uhWu53EZyn6FbAIRhVBjDdndQ==",
+      "sha256": "b993f64da90b6c7a0e7a65ac2a87273d9d8b512061cfee542aecbb3f46a9b668"
+    },
+    {
+      "name": "@ychris12138/dsh-usage-stats",
+      "version": "0.3.4",
+      "path": "offline/npm/ychris12138-dsh-usage-stats-0.3.4.tgz",
+      "url": "https://registry.npmjs.org/@ychris12138/dsh-usage-stats/-/dsh-usage-stats-0.3.4.tgz",
+      "integrity": "sha512-aHh2jqK89NymscB5Ooc3oKqMH1R61irpDNOKm19drvLtNK7YbqqTFj3IC/338nME556KLq63k3YBAc9nDjXY7g==",
+      "sha256": "4cc5cd1296e99f3236390281c28b856d33fe47f16dbedc7c29edb12ce8e46a25"
+    }
+  ]
+}

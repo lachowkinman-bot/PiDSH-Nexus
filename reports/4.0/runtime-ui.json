@@ -1,11 +1,13 @@
 {
-    "schemaVersion":  "1.0",
-    "gate":  "runtime-ui",
-    "startedAt":  "2026-12-16T04:15:39.3775747Z",
-    "finishedAt":  "2026-12-16T04:15:45.6705733Z",
-    "dataRoot":  "C:\\Users\\Kinman\\AppData\\Local\\Temp\\pids-nexus-qa-20261216",
-    "port":  3098,
-    "appPageStatus":  200,
-    "appPageBytes":  446688,
-    "ok":  true
+  "schemaVersion": "2.0",
+  "gate": "runtime-ui",
+  "startedAt": "2026-12-21T13:55:36.6685730Z",
+  "finishedAt": "2026-12-21T13:56:39.8625842Z",
+  "dataRoot": "[USER_PATH]",
+  "port": 3288,
+  "dshVersion": "0.3.0-rc.4",
+  "authChallengeAccepted": true,
+  "appPageStatus": 200,
+  "appPageBytes": 446688,
+  "ok": true
 }

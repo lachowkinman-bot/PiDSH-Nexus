@@ -149,6 +149,7 @@ export function buildDomainsIndex({ bundleRoot, workspaceRoot = null }) {
 // —— 升级与兼容（只读）——
 export function buildUpgradeStatus({ bundleRoot }) {
   const runtimeManifest = readJson(path.join(bundleRoot, 'manifests', 'runtime-web.package.json'), {});
+  const runtimeLock = readJson(path.join(bundleRoot, 'manifests', 'runtime-upgrade.lock.json'), {});
   const compatibility = readJson(path.join(bundleRoot, 'templates', 'runtime', 'compatibility.json'), {});
   const enginesDir = path.join(bundleRoot, 'offline', 'engines');
   const engines = fs.existsSync(enginesDir)
@@ -160,11 +161,12 @@ export function buildUpgradeStatus({ bundleRoot }) {
   const shaFile = path.join(enginesDir, 'SHA256SUMS.txt');
   const engineHashes = fs.existsSync(shaFile) ? fs.readFileSync(shaFile, 'utf8').split(/\r?\n/).filter(Boolean).slice(0, 12) : [];
 
-  const evidenceDir = path.join(bundleRoot, 'reports', 'upgrade-0.2.0-rc.2');
+  const evidenceDir = path.join(bundleRoot, 'reports', '4.0');
   const evidence = fs.existsSync(evidenceDir)
     ? fs.readdirSync(evidenceDir).map((name) => ({ file: name, bytes: fs.statSync(path.join(evidenceDir, name)).size })).sort((a, b) => b.bytes - a.bytes).slice(0, 24)
     : [];
   const adrs = [
+    'docs/4.0/DSH-0.3.0-rc.4-UPGRADE.md',
     'docs/adr/ADR-0017-dsh-0.2.0-rc.2-engine-upgrade.md',
     'docs/retro/adr/ADR-0015-dsh-0.2.0-rc.2-引擎升级.md',
   ].filter((rel) => fs.existsSync(path.join(bundleRoot, rel)));
@@ -200,7 +202,10 @@ export function buildUpgradeStatus({ bundleRoot }) {
     schema: 'pids-nexus/upgrade-status/v1',
     generated_at: new Date().toISOString(),
     engine: {
-      dsh: runtimeManifest.dependencies?.['@deepseek-ai/dsh'] || null,
+      dsh: runtimeLock.engine?.version || runtimeManifest.dependencies?.['@deepseek-ai/dsh'] || null,
+      upstream_commit: runtimeLock.engine?.upstreamCommit || null,
+      cordis: runtimeLock.toolchain?.cordis || null,
+      node: runtimeLock.toolchain?.node?.version || null,
       dependency_count: Object.keys(runtimeManifest.dependencies || {}).length,
       overrides: runtimeManifest.overrides || runtimeManifest.pnpm?.overrides || null,
       tarballs: engines,

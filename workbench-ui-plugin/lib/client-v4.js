@@ -1238,7 +1238,7 @@ window.__ModuleLoader__.load({
 						Stat("精确豁免", compatibility.exempt_packages == null ? "—" : compatibility.exempt_packages, "templates/runtime/compatibility.json"),
 						Stat("引擎工件", (engine.tarballs || []).length, (engine.tarballs || []).map((item) => item.file).join("、") || "未登记")),
 					(engine.hashes || []).length ? h("pre", { style: { maxHeight: "120px", overflow: "auto", background: "#f8fafc", border: "1px solid #e4e7ec", borderRadius: "8px", padding: "8px", marginTop: "8px" } }, (engine.hashes || []).join("\n")) : null),
-				Card("升级审计证据（0.2.0-rc.2）",
+				Card("升级审计证据（0.3.0-rc.4）",
 					(data.evidence && data.evidence.adrs || []).length ? h("div", { style: css.small }, "ADR：" + (data.evidence.adrs || []).join("、")) : null,
 					Table(["证据文件", "字节"], ((data.evidence && data.evidence.files) || []).slice(0, 12).map((item) => [item.file, item.bytes]))),
 				Card("走廊覆盖（vendor 技能 vs 当前版本）",

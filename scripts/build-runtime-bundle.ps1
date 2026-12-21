@@ -1,19 +1,10 @@
 ﻿$ErrorActionPreference = 'Stop'
 $root = (Get-Item $PSScriptRoot).Parent.FullName
 Set-Location $root
+
 function Write-Utf8NoBom([string]$Path, [string]$Text) {
-  $encoding = New-Object System.Text.UTF8Encoding($false)
-  [IO.File]::WriteAllText($Path, $Text, $encoding)
+  [IO.File]::WriteAllText($Path, $Text, (New-Object Text.UTF8Encoding($false)))
 }
-
-# Use bundled portable Node (elevated/minimal PATH sessions may lack node; measured 2026-09-30)
-$portable = Join-Path $root 'offline/node/node-v24.21.0-win-x64'
-if (Test-Path (Join-Path $portable 'node.exe')) { $env:PATH = "$portable;$env:PATH" }
-
-# 0) 由固定清单生成 package.json（缺离线 tar 包即失败，不静默降级）
-node scripts/gen-runtime-manifest.mjs
-if ($LASTEXITCODE -ne 0) { throw "生成 runtime 清单失败 exit=$LASTEXITCODE" }
-
 function Assert-UnderRoot([string]$Path, [string]$Label) {
   $resolved = [IO.Path]::GetFullPath($Path)
   $prefix = [IO.Path]::GetFullPath($root + [IO.Path]::DirectorySeparatorChar)
@@ -22,148 +13,144 @@ function Assert-UnderRoot([string]$Path, [string]$Label) {
   }
   return $resolved
 }
-
-$runtime = Assert-UnderRoot (Join-Path $root '.work/runtime-web') 'runtime-web'
-$stage = Assert-UnderRoot (Join-Path $root '.work/runtime-stage') 'runtime-stage'
-$archive = Assert-UnderRoot (Join-Path $root 'offline-3.0/runtime-web.zip') 'runtime archive'
-
-if (-not (Test-Path (Join-Path $runtime 'package.json'))) {
-  throw "缺少 runtime package.json：$runtime"
+function Remove-WorkDirectory([string]$Path, [string]$Label) {
+  $resolved = Assert-UnderRoot $Path $Label
+  $work = Assert-UnderRoot (Join-Path $root '.work') '.work'
+  if (-not $resolved.StartsWith($work + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+    throw "拒绝清理非 .work 目录：$resolved"
+  }
+  if (Test-Path -LiteralPath $resolved) {
+    Get-ChildItem -LiteralPath $resolved -Recurse -Force -ErrorAction SilentlyContinue | ForEach-Object {
+      if ($_.Attributes -band [IO.FileAttributes]::ReadOnly) { $_.Attributes = $_.Attributes -bxor [IO.FileAttributes]::ReadOnly }
+    }
+    Remove-Item -LiteralPath $resolved -Recurse -Force
+  }
+  New-Item -ItemType Directory -Force -Path $resolved | Out-Null
+  return $resolved
 }
-Copy-Item -LiteralPath (Join-Path $root 'manifests/runtime-web.package.json') -Destination (Join-Path $runtime 'package.json') -Force
+
+$lock = Get-Content -Raw -LiteralPath (Join-Path $root 'manifests/runtime-upgrade.lock.json') | ConvertFrom-Json
+$nodeDir = Assert-UnderRoot (Join-Path $root $lock.toolchain.node.directory) '便携 Node'
+$node = Join-Path $nodeDir 'node.exe'
+$pnpm = Join-Path $nodeDir 'node_modules/pnpm/bin/pnpm.cjs'
+if (-not (Test-Path -LiteralPath $node)) { throw "缺少锁定 Node $($lock.toolchain.node.version)：$node" }
+if (-not (Test-Path -LiteralPath $pnpm)) { throw "缺少锁定 pnpm $($lock.toolchain.pnpm.version)：$pnpm" }
+$actualNode = (& $node --version).Trim().TrimStart('v')
+if ($actualNode -ne $lock.toolchain.node.version) { throw "Node 版本不符：expected=$($lock.toolchain.node.version) actual=$actualNode" }
+$actualPnpm = (& $node $pnpm --version).Trim()
+if ($actualPnpm -ne $lock.toolchain.pnpm.version) { throw "pnpm 版本不符：expected=$($lock.toolchain.pnpm.version) actual=$actualPnpm" }
+$env:PATH = "$nodeDir;$env:PATH"
+
+$engine = Assert-UnderRoot (Join-Path $root $lock.engine.tarball) 'DSH 引擎'
+if (-not (Test-Path -LiteralPath $engine)) { throw "缺少锁定 DSH 引擎：$engine" }
+$engineHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $engine).Hash.ToLowerInvariant()
+if ($engineHash -ne $lock.engine.sha256) { throw "DSH 引擎 SHA256 不符：$engineHash" }
+
+& $node (Join-Path $root 'scripts/hydrate-offline-dependencies.mjs') --verify-only
+if ($LASTEXITCODE -ne 0) { throw "离线依赖校验失败 exit=$LASTEXITCODE" }
+
+$runtime = Remove-WorkDirectory (Join-Path $root '.work/runtime-web') 'runtime-web'
+Copy-Item -LiteralPath (Join-Path $root $lock.runtime.manifest) -Destination (Join-Path $runtime 'package.json') -Force
+Copy-Item -LiteralPath (Join-Path $root $lock.runtime.lockfile) -Destination (Join-Path $runtime 'pnpm-lock.yaml') -Force
 Copy-Item -LiteralPath (Join-Path $root 'templates/runtime/npmrc') -Destination (Join-Path $runtime '.npmrc') -Force
-$runtimePackageLock = Join-Path $runtime 'package-lock.json'
-if (Test-Path -LiteralPath $runtimePackageLock) {
-  Remove-Item -LiteralPath $runtimePackageLock -Force
-}
-
+Copy-Item -LiteralPath (Join-Path $root 'templates/runtime/pnpmfile.cjs') -Destination (Join-Path $runtime '.pnpmfile.cjs') -Force
 Push-Location $runtime
 try {
-  $runtimeNodeModules = Join-Path $runtime 'node_modules'
-  if (Test-Path -LiteralPath $runtimeNodeModules) {
-    Remove-Item -LiteralPath $runtimeNodeModules -Recurse -Force
-  }
-  $pnpm = Join-Path $portable 'pnpm.cmd'
-  if (-not (Test-Path -LiteralPath $pnpm)) { throw "缺少便携 pnpm：$pnpm" }
-  & $pnpm install --prod --ignore-scripts --no-frozen-lockfile --config.auto-install-peers=false --config.strict-peer-dependencies=false --registry=https://registry.npmjs.org
+  & $node $pnpm install --prod --ignore-scripts --frozen-lockfile --prefer-offline --config.node-linker=hoisted --config.auto-install-peers=false --config.strict-peer-dependencies=false --registry=https://registry.npmjs.org/
   $pnpmExit = $LASTEXITCODE
-} finally {
-  Pop-Location
-}
-if ($pnpmExit -ne 0) { throw "pnpm install 失败 exit=$pnpmExit" }
+} finally { Pop-Location }
+if ($pnpmExit -ne 0) { throw "pnpm 冻结安装失败 exit=$pnpmExit" }
 
-$pluginSource = Join-Path $root 'workbench-ui-plugin'
-$pluginTarget = Join-Path $runtime 'node_modules/@workbench/client-ui'
-New-Item -ItemType Directory -Force -Path $pluginTarget | Out-Null
-& robocopy $pluginSource $pluginTarget /MIR /XD node_modules /NFL /NDL /NJH /NJS /NP | Out-Null
-$copyExit = $LASTEXITCODE
-if ($copyExit -ge 8) { throw "复制工作台插件失败 robocopy=$copyExit" }
+$runtimePackage = Get-Content -Raw -LiteralPath (Join-Path $runtime 'package.json') | ConvertFrom-Json
+$missing = @()
+foreach ($name in $runtimePackage.dependencies.PSObject.Properties.Name) {
+  $packageJson = Join-Path $runtime ("node_modules/" + ($name.Replace('/', '\')) + '/package.json')
+  if (-not (Test-Path -LiteralPath $packageJson)) { $missing += $name }
+}
+if ($missing.Count) { throw "runtime 缺声明依赖：$($missing -join ', ')" }
+$modulesText = Get-Content -Raw -LiteralPath (Join-Path $runtime 'node_modules/.modules.yaml')
+$modulesState = $modulesText | ConvertFrom-Json
+if ($modulesState.nodeLinker -ne 'hoisted') { throw 'runtime nodeLinker 不是 hoisted' }
+$dshPackage = Get-Content -Raw -LiteralPath (Join-Path $runtime 'node_modules/@deepseek-ai/dsh/package.json') | ConvertFrom-Json
+if ($dshPackage.version -ne $lock.engine.version) { throw "runtime DSH 版本不符：$($dshPackage.version)" }
+$cuaPackage = Join-Path $runtime 'node_modules/@deepseek-ai/dsh-cua/package.json'
+if (-not (Test-Path -LiteralPath $cuaPackage)) { throw 'runtime 缺少 DSH rc.4 内置 CUA' }
 
-$runtimePackage = Get-Content -LiteralPath (Join-Path $runtime 'package.json') -Raw | ConvertFrom-Json
-$missingDependencies = foreach ($name in $runtimePackage.dependencies.PSObject.Properties.Name) {
-  $packageJson = Join-Path $runtime "node_modules/$name/package.json"
-  if (-not (Test-Path -LiteralPath $packageJson)) { $name }
-}
-if ($missingDependencies) {
-  throw "runtime 缺已声明依赖：$($missingDependencies -join ', ')"
-}
-$modulesYaml = Get-Content -LiteralPath (Join-Path $runtime 'node_modules/.modules.yaml') -Raw
-$modulesState = $modulesYaml | ConvertFrom-Json
-if ($modulesState.nodeLinker -ne 'hoisted') {
-  throw "runtime nodeLinker 不是 hoisted"
-}
-
-if (Test-Path $stage) {
-  $resolved = [IO.Path]::GetFullPath($stage)
-  if ($resolved -ne [IO.Path]::GetFullPath((Join-Path $root '.work/runtime-stage'))) {
-    throw "拒绝清理非预期目录：$resolved"
-  }
-  Remove-Item -LiteralPath $stage -Recurse -Force
-}
+$stage = Remove-WorkDirectory (Join-Path $root '.work/runtime-stage') 'runtime-stage'
 $profileStage = Join-Path $stage 'profiles/web'
 New-Item -ItemType Directory -Force -Path $profileStage | Out-Null
-
 Copy-Item -LiteralPath (Join-Path $runtime 'package.json') -Destination $profileStage -Force
-if (Test-Path (Join-Path $runtime 'pnpm-lock.yaml')) {
-  Copy-Item -LiteralPath (Join-Path $runtime 'pnpm-lock.yaml') -Destination $profileStage -Force
-}
-# 出厂 profile patch：预置「内测声明已确认」（升级时由 ensure_runtime 合并保留）
+Copy-Item -LiteralPath (Join-Path $runtime 'pnpm-lock.yaml') -Destination $profileStage -Force
 Copy-Item -LiteralPath (Join-Path $root 'templates/runtime/cordis.patch.yml') -Destination (Join-Path $profileStage 'cordis.patch.yml') -Force
 Copy-Item -LiteralPath (Join-Path $root 'templates/runtime/npmrc') -Destination (Join-Path $profileStage '.npmrc') -Force
-# 出厂版本豁免：@shaoshi/dshscan 在 0.1.7-rc.2 上按 R6 实测结论放行（否则启动时被版本护栏跳过）
+Copy-Item -LiteralPath (Join-Path $root 'templates/runtime/pnpmfile.cjs') -Destination (Join-Path $profileStage '.pnpmfile.cjs') -Force
 Copy-Item -LiteralPath (Join-Path $root 'templates/runtime/compatibility.json') -Destination (Join-Path $profileStage 'compatibility.json') -Force
 & robocopy (Join-Path $runtime 'node_modules') (Join-Path $profileStage 'node_modules') /E /NFL /NDL /NJH /NJS /NP | Out-Null
-$copyExit = $LASTEXITCODE
-if ($copyExit -ge 8) { throw "复制 runtime node_modules 失败 robocopy=$copyExit" }
-
-$offlineStage = Join-Path $stage 'offline'
-foreach ($name in @('npm', 'catalog', 'engines')) {
-  $source = Join-Path $root "offline/$name"
-  $target = Join-Path $offlineStage $name
-  if (-not (Test-Path -LiteralPath $source)) { throw "缺少离线依赖目录：$source" }
-  New-Item -ItemType Directory -Force -Path $target | Out-Null
-  & robocopy $source $target /E /NFL /NDL /NJH /NJS /NP | Out-Null
-  if ($LASTEXITCODE -ge 8) { throw "复制 offline/$name 失败 robocopy=$LASTEXITCODE" }
+if ($LASTEXITCODE -ge 8) { throw "复制 runtime node_modules 失败 robocopy=$LASTEXITCODE" }
+$offlineManifest = Get-Content -Raw -LiteralPath (Join-Path $root $lock.runtime.offlineDependencies) | ConvertFrom-Json
+foreach ($item in $offlineManifest.items) {
+  $source = Assert-UnderRoot (Join-Path $root $item.path) $item.path
+  if (-not (Test-Path -LiteralPath $source)) { throw "缺少离线依赖：$source" }
+  $target = Join-Path $stage $item.path
+  New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
+  Copy-Item -LiteralPath $source -Destination $target -Force
 }
 
-$buildFiles = @(
-  (Join-Path $root 'workbench-ui-plugin/package.json'),
-  (Join-Path $root 'workbench-ui-plugin/lib/index.js'),
-  (Join-Path $root 'workbench-ui-plugin/lib/client.js'),
-  (Join-Path $root 'workbench-ui-plugin/lib/client-v4.js'),
-  (Join-Path $root 'workbench-ui-plugin/lib/platform.mjs'),
-  (Join-Path $root 'workbench-ui-plugin/lib/delivery-service.cjs'),
-  (Join-Path $root 'manifests/strategy-model.json'),
-  (Join-Path $root 'manifests/shell-module-actions.json'),
-  (Join-Path $root 'manifests/runtime-web.package.json'),
-  (Join-Path $root 'manifests/runtime-bundles.json'),
-  (Join-Path $root 'manifests/runtime-capabilities.json'),
-  (Join-Path $root 'manifests/business-rules.json'),
-  (Join-Path $root 'manifests/benchmark-mapping.json'),
-  (Join-Path $root 'manifests/lineage.json'),
-  (Join-Path $root 'manifests/cross-domain-events.json'),
-  (Join-Path $root 'manifests/dictionaries/term-dictionary.json'),
-  (Join-Path $root 'manifests/workflow-tests/index.json'),
-  (Join-Path $root 'templates/runtime/cordis.patch.yml'),
-  (Join-Path $root 'templates/runtime/npmrc'),
-  (Join-Path $root 'templates/runtime/compatibility.json'),
-  (Join-Path $root 'offline/npm/SHA256SUMS.txt'),
-  (Join-Path $root 'offline/engines/SHA256SUMS.txt')
+& $node (Join-Path $root 'scripts/repair-profile-plugins.mjs') --root $root --profile $profileStage
+if ($LASTEXITCODE -ne 0) { throw "应用插件兼容补丁失败 exit=$LASTEXITCODE" }
+
+$fingerprintFiles = @(
+  'manifests/runtime-upgrade.lock.json',
+  $lock.runtime.manifest,
+  $lock.runtime.lockfile,
+  'templates/runtime/cordis.patch.yml',
+  'templates/runtime/compatibility.json',
+  'templates/runtime/npmrc',
+  'templates/runtime/pnpmfile.cjs',
+  'workbench-ui-plugin/package.json',
+  'workbench-ui-plugin/lib/index.js',
+  'workbench-ui-plugin/lib/client-v4.js',
+  'workbench-ui-plugin/lib/platform.mjs',
+  'workbench-ui-plugin/lib/delivery-service.cjs',
+  'scripts/repair-profile-plugins.mjs'
 )
-$buildFiles += Get-ChildItem -LiteralPath (Join-Path $root 'manifests/domain-work-design') -File | Select-Object -ExpandProperty FullName
-$buildFiles += Get-ChildItem -LiteralPath (Join-Path $root 'manifests/workflow-contracts') -File | Select-Object -ExpandProperty FullName
-$buildFiles += Get-ChildItem -LiteralPath (Join-Path $root 'manifests/typedict') -File | Select-Object -ExpandProperty FullName
-$buildFiles += Get-ChildItem -LiteralPath (Join-Path $root 'manifests/schema') -File | Select-Object -ExpandProperty FullName
-$buildFiles += (Join-Path $root 'manifests/benchmark-sources.json')
-$fingerprint = ($buildFiles | ForEach-Object {
-  "$_`n$((Get-FileHash -Algorithm SHA256 -LiteralPath $_).Hash)"
+$fingerprint = ($fingerprintFiles | ForEach-Object {
+  "$_`n$((Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root $_)).Hash)"
 }) -join "`n"
-$sha = [System.Security.Cryptography.SHA256]::Create()
+$sha = [Security.Cryptography.SHA256]::Create()
 $buildId = ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($fingerprint)))).Replace('-','').ToLowerInvariant()
 $marker = [ordered]@{
+  schema = 'pids-nexus/runtime-build/v2'
   build_id = $buildId
   built_at = (Get-Date).ToUniversalTime().ToString('o')
-  plugin_version = ([IO.File]::ReadAllText((Join-Path $root 'workbench-ui-plugin/package.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json).version
-  dsh_version = ([IO.File]::ReadAllText((Join-Path $runtime 'node_modules/@deepseek-ai/dsh/package.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json).version
+  plugin_version = ([IO.File]::ReadAllText((Join-Path $root 'workbench-ui-plugin/package.json')) | ConvertFrom-Json).version
+  dsh_version = $lock.engine.version
+  cordis_version = $lock.toolchain.cordis
+  node_version = $lock.toolchain.node.version
+  upstream_commit = $lock.engine.upstreamCommit
 }
 Write-Utf8NoBom (Join-Path $profileStage 'runtime-build.json') ($marker | ConvertTo-Json)
+New-Item -ItemType Directory -Force -Path (Join-Path $root 'offline-3.0') | Out-Null
 Set-Content -Encoding ASCII (Join-Path $root 'offline-3.0/runtime-web.build-id') $buildId
 
+$archive = Assert-UnderRoot (Join-Path $root $lock.runtime.archive) 'runtime archive'
 New-Item -ItemType Directory -Force -Path (Split-Path $archive) | Out-Null
-if (Test-Path $archive) { Remove-Item -LiteralPath $archive -Force }
+if (Test-Path -LiteralPath $archive) { Remove-Item -LiteralPath $archive -Force }
 & tar.exe -a -c -f $archive -C $stage profiles offline
 if ($LASTEXITCODE -ne 0) { throw "runtime zip 构建失败 exit=$LASTEXITCODE" }
 
-$entry = Join-Path $stage 'profiles/web/node_modules/@deepseek-ai/dsh/lib/bin.js'
-$plugin = Join-Path $stage 'profiles/web/node_modules/@workbench/client-ui/package.json'
-$bootPeer = Join-Path $stage 'profiles/web/node_modules/@deepseek-ai/cordis-plugin-group/package.json'
-if (-not (Test-Path $entry)) { throw "runtime 缺 DSH 引擎：$entry" }
-if (-not (Test-Path $bootPeer)) { throw "runtime 缺 DSH 引导 peer：$bootPeer" }
-if (-not (Test-Path $plugin)) { throw "runtime 缺工作台插件：$plugin" }
-$engine = Join-Path $stage 'offline/engines/deepseek-ai-dsh-0.2.0-rc.2.tgz'
-if (-not (Test-Path $engine)) { throw "runtime 缺离线 DSH 引擎：$engine" }
-
+$checks = @(
+  'profiles/web/node_modules/@deepseek-ai/dsh/lib/bin.js',
+  'profiles/web/node_modules/@deepseek-ai/dsh-cua/package.json',
+  'profiles/web/node_modules/@workbench/client-ui/package.json',
+  'profiles/web/node_modules/@deepseek-ai/cordis-plugin-group/package.json',
+  'profiles/web/runtime-build.json',
+  'offline/engines/deepseek-ai-dsh-0.3.0-rc.4.tgz'
+)
+foreach ($relative in $checks) {
+  if (-not (Test-Path -LiteralPath (Join-Path $stage $relative))) { throw "runtime 缺少关键文件：$relative" }
+}
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash
 $bytes = (Get-Item -LiteralPath $archive).Length
 Write-Host "RUNTIME_BUNDLE_OK $archive bytes=$bytes sha256=$hash"
-Write-Host "RUNTIME_BUILD_ID $buildId"
+Write-Host "RUNTIME_BUILD_ID $buildId DSH=$($lock.engine.version) NODE=$($lock.toolchain.node.version)"

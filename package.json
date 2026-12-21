@@ -37,7 +37,13 @@
     "upgrade:cohort-scan": "node scripts/upgrade/cohort-scan.mjs",
     "upgrade:touchpoint-scan": "node scripts/upgrade/touchpoint-scan.mjs",
     "upgrade:pluginload-report": "node scripts/upgrade/pluginload-report.mjs",
-    "upgrade:exemptions": "node scripts/upgrade/build-compatibility-exemptions.mjs"
+    "upgrade:exemptions": "node scripts/upgrade/build-compatibility-exemptions.mjs",
+    "4.0:bootstrap": "powershell -ExecutionPolicy Bypass -File scripts/4.0-bootstrap-source.ps1",
+    "4.0:verify-lock": "node scripts/verify-runtime-lock.mjs",
+    "4.0:verify-action": "node scripts/verify-action-responses.mjs",
+    "4.0:verify-dsh-behavior": "node scripts/verify-dsh-rc4-behavior.mjs",
+    "4.0:summary": "node scripts/4.0-dev12-summary.mjs",
+    "4.0:sanitize-evidence": "node scripts/sanitize-evidence.mjs reports/4.0 reports/shell-audit"
   },
   "dependencies": {
     "docx": "9.5.1",

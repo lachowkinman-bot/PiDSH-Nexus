@@ -1,25 +1,40 @@
 {
   "schema": "pids-nexus/runtime-capability-verification/v1",
-  "generated_at": "2026-12-16T04:09:17.971Z",
-  "duration_ms": 9200,
-  "profile_root": "C:\\Users\\Kinman\\AppData\\Local\\Temp\\pids-nexus-qa-20261216\\dsh-home\\profiles\\web",
+  "generated_at": "2026-12-21T11:49:34.599Z",
+  "duration_ms": 16823,
+  "profile_root": "[USER_PATH]\\dsh-home\\profiles\\web",
   "pass": true,
   "counts": {
-    "total": 173,
-    "pass_local": 145,
+    "total": 207,
+    "pass_local": 153,
     "pass_live": 0,
-    "blocked_external": 20,
-    "not_applicable": 8,
+    "blocked_external": 17,
+    "not_applicable": 37,
     "fail": 0
   },
   "records": [
     {
       "scope": "plugin",
-      "id": "@deepseek-ai/dsh-base",
+      "id": "@a9i5k4/dsh-auto-memory",
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.2.0-rc.2",
+        "version": "3.1.7",
+        "source_sha256": "df259f621671cd940aff07d401b182bd843c9ef0ee7630aca4678021909e015c",
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@anionex/dsh-vision-toolkit",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "0.1.56",
         "source_sha256": null,
         "surfaces": [
           "installed",
@@ -30,17 +45,543 @@
     },
     {
       "scope": "plugin",
-      "id": "@deepseek-ai/dsh-web-app",
+      "id": "@changfenhuang/dsh-annotation",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
+      "evidence": {
+        "version": "1.4.10",
+        "source_sha256": "428e39e14873425ab0602967b8fd4c0fa73c3183865eea63c8646cf070b32d23",
+        "surfaces": [
+          "installed",
+          "loaded",
+          "surface",
+          "invoke",
+          "restart"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@changfenhuang/dsh-genui",
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.2.0-rc.2",
+        "version": "0.18.2",
         "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
           "invoke"
         ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/cordis",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/cordis-plugin-group",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/cordis-plugin-include",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/cordis-plugin-loader",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/cordis-plugin-timer",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/cosmokit",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": "b4fb1d441a2249ad0fbfdadbe43962dc9361ec90186921b9c8e93d615ace8382"
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-anonymous-user-id",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-attachment",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-base",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "0.3.0-rc.4",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-bash-local",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-client-store",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-client-ui-primitives",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-client-ui-slots",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-compaction",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-deepseek-account",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-error",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-fs",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-hook-protocol",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-jobs",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-llm-deepseek",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-output-retention",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-ptc-runtime",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-sandbox",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-scope",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-sdk-client",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-sdk-protocol",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-session-data",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-session-persistence",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-session-query",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-session-telemetry",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-session-title-llm",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-shell",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-spill",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-util-time",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-util-workspace-path",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-web-app",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "0.3.0-rc.4",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/dsh-workflow",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@deepseek-ai/schemastery",
+      "status": "NOT_APPLICABLE",
+      "note": "按策略不加载",
+      "evidence": {
+        "source_sha256": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@linxin666/dsh-client-ui-git-graph",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "0.4.14",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@linxin666/dsh-client-ui-skill-explorer",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
+      "evidence": {
+        "version": "0.4.26",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "surface",
+          "invoke",
+          "restart"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@linxin666/dsh-client-ui-task-board",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
+      "evidence": {
+        "version": "0.4.26",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "surface",
+          "invoke",
+          "restart"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@liustack/modlens",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
+      "evidence": {
+        "version": "3.26.5",
+        "source_sha256": "bb87d1a1d0b8aa1cf620da9df12d742f235d53d7a6a3e21e65ed8352aed50762",
+        "surfaces": [
+          "installed",
+          "loaded",
+          "surface",
+          "invoke",
+          "restart"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@liustack/modsearch",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
+      "evidence": {
+        "version": "5.10.5",
+        "source_sha256": "7c50d07785485e4b9f5fc86de2900f973adb740a0f36809de00fd6221aeeb0cc",
+        "surfaces": [
+          "installed",
+          "loaded",
+          "surface",
+          "invoke",
+          "restart"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@michengai/dsh-agency-agents",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "1.6.0",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@nanmicoder/dsh-agent-teams",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "0.1.34",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@openviking/dsh-memory-plugin",
+      "status": "BLOCKED_EXTERNAL",
+      "note": "待配置：openviking_service",
+      "evidence": {
+        "activation_error": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@suifei/dsh-ai-team",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "0.4.195",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@vectorize-io/hindsight-coding-agents",
+      "status": "BLOCKED_EXTERNAL",
+      "note": "待配置：hindsight_service",
+      "evidence": {
+        "activation_error": null
       }
     },
     {
@@ -62,247 +603,6 @@
     },
     {
       "scope": "plugin",
-      "id": "dsh-excel-panel",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
-      "evidence": {
-        "version": "0.6.1",
-        "source_sha256": "a60a90c605a7598d66e68f9a4a4c308981ffd4c74bda9308200937516877ad69",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "surface",
-          "invoke",
-          "restart"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-docs-panel",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
-      "evidence": {
-        "version": "0.1.0",
-        "source_sha256": "64d8ec42ae65a446060e7d67597430ad10636efd0e61b9192b7de953c7e39342",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "surface",
-          "invoke",
-          "restart"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-undo-savepoint",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
-      "evidence": {
-        "version": "0.4.9",
-        "source_sha256": "b993f64da90b6c7a0e7a65ac2a87273d9d8b512061cfee542aecbb3f46a9b668",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "surface",
-          "invoke",
-          "restart"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@ychris12138/dsh-usage-stats",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,invoke",
-      "evidence": {
-        "version": "0.3.4",
-        "source_sha256": "4cc5cd1296e99f3236390281c28b856d33fe47f16dbedc7c29edb12ce8e46a25",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "invoke"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@changfenhuang/dsh-annotation",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,invoke",
-      "evidence": {
-        "version": "1.4.10",
-        "source_sha256": "428e39e14873425ab0602967b8fd4c0fa73c3183865eea63c8646cf070b32d23",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "invoke"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-network-settings",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,invoke",
-      "evidence": {
-        "version": "0.3.3",
-        "source_sha256": "5fea490fa46b95e0874b9b3550053e4d44f5b41b77c124c76411514fb11c25c9",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "invoke"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@changfenhuang/dsh-genui",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,invoke",
-      "evidence": {
-        "version": "0.11.1",
-        "source_sha256": "177af2419e50b0d1763d8298a00baa56cf888fe4bfff6a00e893e8ec51f5a34f",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "invoke"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@a9i5k4/dsh-auto-memory",
-      "status": "NOT_APPLICABLE",
-      "note": "首启强制向导弹窗（localStorage.tourDismissed 无法随包预置）+ 启动期访问 raw.githubusercontent/npm registry；记忆系统由 dsh-mnemon 提供",
-      "evidence": {
-        "source_sha256": "df259f621671cd940aff07d401b182bd843c9ef0ee7630aca4678021909e015c"
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@linxin666/dsh-client-ui-git-graph",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,invoke",
-      "evidence": {
-        "version": "0.4.3",
-        "source_sha256": "7e84a0059100d07c2b007f3afaea42fae9226490b5df622d710a8b7f8a65e419",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "invoke"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@linxin666/dsh-client-ui-skill-explorer",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
-      "evidence": {
-        "version": "0.4.3",
-        "source_sha256": "1294e7c5b547e196b69434b7381439b27a6b3c3bcf6e660d50be87775d665d17",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "surface",
-          "invoke",
-          "restart"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@linxin666/dsh-client-ui-task-board",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
-      "evidence": {
-        "version": "0.4.3",
-        "source_sha256": "b86c49d153c61a928200b0b0c8f6182ed546e8cc063c57f22f944c5a11396025",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "surface",
-          "invoke",
-          "restart"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@liustack/modsearch",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,invoke",
-      "evidence": {
-        "version": "5.10.5",
-        "source_sha256": "7c50d07785485e4b9f5fc86de2900f973adb740a0f36809de00fd6221aeeb0cc",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "invoke"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@liustack/modlens",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,invoke",
-      "evidence": {
-        "version": "3.26.5",
-        "source_sha256": "bb87d1a1d0b8aa1cf620da9df12d742f235d53d7a6a3e21e65ed8352aed50762",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "invoke"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@nanmicoder/dsh-agent-teams",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,invoke",
-      "evidence": {
-        "version": "0.1.21",
-        "source_sha256": "c4d4a2658b7f6a88fe0ea5dac30dee9e9204bcdea73b50f262adbbb86988da3d",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "invoke"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@openviking/dsh-memory-plugin",
-      "status": "BLOCKED_EXTERNAL",
-      "note": "待配置：openviking_service",
-      "evidence": {
-        "activation_error": null
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@steven-wu/dsh-cost-meter",
-      "status": "NOT_APPLICABLE",
-      "note": "dsh-cost-meter@1.7.39 较新",
-      "evidence": {
-        "source_sha256": "261525a7a88ebe2e8f61dc366db603c03e79d2ce7e166852ce4a51d4a3ef7c2d"
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@vectorize-io/hindsight-coding-agents",
-      "status": "BLOCKED_EXTERNAL",
-      "note": "待配置：hindsight_service",
-      "evidence": {
-        "activation_error": null
-      }
-    },
-    {
-      "scope": "plugin",
       "id": "@wxg-prc-cpg/dsh-weknora",
       "status": "BLOCKED_EXTERNAL",
       "note": "待配置：weknora_service",
@@ -312,30 +612,121 @@
     },
     {
       "scope": "plugin",
-      "id": "dsh-auto-memory",
-      "status": "NOT_APPLICABLE",
-      "note": "@a9i5k4/dsh-auto-memory@3.1.7 较新",
-      "evidence": {
-        "source_sha256": "2f264a6a1722f3778252ee0ed6110aaea60968e038877ec88ba348ee04ffe3f8"
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-artifacts",
-      "status": "NOT_APPLICABLE",
-      "note": "0.2 升级适配：插件内 assertPeerCompatible 硬断言 @deepseek-ai/dsh-tools ^0.1.0-rc.6，在 0.2.0-rc.2 宿主上抛错拒绝激活；上游无更新版本（最新 0.1.1）。随包分发、默认不加载，待上游发布 0.2 兼容版后重评（reports/upgrade-0.2.0-rc.2/pluginload-report.json 为证据）。",
-      "evidence": {
-        "source_sha256": "f3b2c7479ad9fbe66ee096d5b12b717aa75adbc24613498110944f25fd9689c8"
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-background-agents",
+      "id": "@xmanrui/dsh-im",
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.9.12",
-        "source_sha256": "8b836a06b062c5b7b77e8426eded38707aa7e5bef9462cf1e168f7525001f1d0",
+        "version": "5.14.1",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@ychris12138/dsh-usage-stats",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
+      "evidence": {
+        "version": "0.3.4",
+        "source_sha256": "4cc5cd1296e99f3236390281c28b856d33fe47f16dbedc7c29edb12ce8e46a25",
+        "surfaces": [
+          "installed",
+          "loaded",
+          "surface",
+          "invoke",
+          "restart"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "@zseven-w/dsh-crew",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "0.1.0-rc.15",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "ds-bot",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "0.4.13",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "dsh-agent-studio",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "0.2.4",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "dsh-auto-memory",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "1.13.0",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "dsh-better-sidebar",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
+      "evidence": {
+        "version": "0.35.1",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "surface",
+          "invoke",
+          "restart"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "dsh-boot-suite",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "2.16.19",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
@@ -378,12 +769,12 @@
     },
     {
       "scope": "plugin",
-      "id": "dsh-config-manager",
+      "id": "dsh-company",
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.1.64",
-        "source_sha256": "96e0a3842eedcc21e3ee7bfd9aeef14a1aaea819ff43010361728b29c75a9c61",
+        "version": "0.7.0",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
@@ -393,12 +784,27 @@
     },
     {
       "scope": "plugin",
-      "id": "dsh-computer-use",
+      "id": "dsh-config-manager",
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.3.1",
-        "source_sha256": "7415f1a91a44fea7cc795c96d866468215f264c15e4ee446a7f65231d9324426",
+        "version": "0.15.0",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "dsh-connect-workbuddy",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "5.40.1",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
@@ -412,8 +818,8 @@
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.57.0",
-        "source_sha256": "9f9fa4735ea3d291003e61538855f90ea30a54a4e1136a544d87149bb78d27e1",
+        "version": "0.97.0",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
@@ -427,8 +833,23 @@
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.2.10",
-        "source_sha256": "4fbf4b82a89374d5f90d03049fb69c4c6855702500345326d651b9d1fe3c61a5",
+        "version": "0.2.11",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "dsh-cost-meter",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "1.9.117",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
@@ -453,16 +874,18 @@
     },
     {
       "scope": "plugin",
-      "id": "dsh-cost-meter",
+      "id": "dsh-docs-panel",
       "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,invoke",
+      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
       "evidence": {
-        "version": "1.7.39",
-        "source_sha256": "94f4fe528d163a375b2ef97e766c08c9c8500b5f1e3b60c2f132785e66697cea",
+        "version": "0.1.0",
+        "source_sha256": "64d8ec42ae65a446060e7d67597430ad10636efd0e61b9192b7de953c7e39342",
         "surfaces": [
           "installed",
           "loaded",
-          "invoke"
+          "surface",
+          "invoke",
+          "restart"
         ]
       }
     },
@@ -472,8 +895,8 @@
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.9.17",
-        "source_sha256": "b499296e8d412553d81396706626c2cdd7d9fefba7bdbed17266b092a54b40e6",
+        "version": "0.9.44",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
@@ -487,8 +910,25 @@
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
       "evidence": {
-        "version": "0.38.0",
-        "source_sha256": "15938d918d408ce1cd3ddb4f3d2a6decf5c250957ab8f29ecaa1f796c3cba228",
+        "version": "0.46.0",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "surface",
+          "invoke",
+          "restart"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "dsh-excel-panel",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
+      "evidence": {
+        "version": "0.6.1",
+        "source_sha256": "a60a90c605a7598d66e68f9a4a4c308981ffd4c74bda9308200937516877ad69",
         "surfaces": [
           "installed",
           "loaded",
@@ -515,12 +955,12 @@
     },
     {
       "scope": "plugin",
-      "id": "dsh-find-plugin",
+      "id": "dsh-git-graph",
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
       "evidence": {
-        "version": "0.4.0",
-        "source_sha256": "39fc2dfd519b53bc71c9d4fb8cb7faa678d2c14ffb77c6df38daf0eedf0b56a0",
+        "version": "0.1.6",
+        "source_sha256": "3c068e8dec119bd3d45fee364ddc9a3b7de2fa8e788b0eed793ff29b2a4b42fc",
         "surfaces": [
           "installed",
           "loaded",
@@ -528,33 +968,6 @@
           "invoke",
           "restart"
         ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-git-graph",
-      "status": "NOT_APPLICABLE",
-      "note": "@linxin666/dsh-client-ui-git-graph@0.4.3 较新",
-      "evidence": {
-        "source_sha256": "3c068e8dec119bd3d45fee364ddc9a3b7de2fa8e788b0eed793ff29b2a4b42fc"
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-genui",
-      "status": "NOT_APPLICABLE",
-      "note": "@changfenhuang/dsh-genui@0.11.1 较新",
-      "evidence": {
-        "source_sha256": "fbbe9c988977bd08c7e40c3b30f10b6bb1941785b65a04f895a0b0380912aa1b"
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-github-workbench",
-      "status": "BLOCKED_EXTERNAL",
-      "note": "待配置：github_token",
-      "evidence": {
-        "activation_error": null
       }
     },
     {
@@ -568,11 +981,26 @@
     },
     {
       "scope": "plugin",
-      "id": "dsh-im",
+      "id": "dsh-github-workbench",
       "status": "BLOCKED_EXTERNAL",
-      "note": "待配置：im_credentials",
+      "note": "待配置：github_token",
       "evidence": {
         "activation_error": null
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "dsh-image-gen",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
+      "evidence": {
+        "version": "0.13.0",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
       }
     },
     {
@@ -603,11 +1031,17 @@
     },
     {
       "scope": "plugin",
-      "id": "dsh-mcp-lens",
-      "status": "BLOCKED_EXTERNAL",
-      "note": "待配置：mcp_server",
+      "id": "dsh-leader-agent",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "activation_error": null
+        "version": "0.12.0",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
       }
     },
     {
@@ -616,8 +1050,8 @@
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.2.16",
-        "source_sha256": "9c9079b44a472d8ae4bca88c0af451402ae9420e0eeb74a4b2ca946807632e36",
+        "version": "0.4.7",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
@@ -631,38 +1065,12 @@
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.5.16",
-        "source_sha256": "0ef81f4827fb52265c41f04c5a572d44933b975a456ab9111ac81f0bb490f3b9",
+        "version": "0.5.72",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
           "invoke"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-notifier",
-      "status": "BLOCKED_EXTERNAL",
-      "note": "待配置：notification_channel",
-      "evidence": {
-        "activation_error": null
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-paperclip",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
-      "evidence": {
-        "version": "0.2.5",
-        "source_sha256": "e676a37075ff0c3b96bea5c6d6973114cc6aef1030fa03342bd09ae1545e82a2",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "surface",
-          "invoke",
-          "restart"
         ]
       }
     },
@@ -681,6 +1089,15 @@
           "invoke",
           "restart"
         ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "dsh-pocket",
+      "status": "BLOCKED_EXTERNAL",
+      "note": "待配置：network_optional",
+      "evidence": {
+        "activation_error": null
       }
     },
     {
@@ -719,30 +1136,12 @@
     },
     {
       "scope": "plugin",
-      "id": "dsh-pocket",
-      "status": "BLOCKED_EXTERNAL",
-      "note": "待配置：network_optional",
-      "evidence": {
-        "activation_error": null
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-sentry",
-      "status": "NOT_APPLICABLE",
-      "note": "未配置 SENTRY_AUTH_TOKEN 时阻塞离线启动；需要时可显式启用",
-      "evidence": {
-        "source_sha256": "079bbcb149b2290e23264cff5f4e84b5f12fd2e0cd47550a77da0f10d7c6eb5c"
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-smooth-stream",
+      "id": "dsh-remote",
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.6.1",
-        "source_sha256": "4b8e6474d6c87eba82229f1e8ded489725a9d167e227c46c060bfc2e793140ca",
+        "version": "2.0.1",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
@@ -756,8 +1155,8 @@
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
       "evidence": {
-        "version": "0.5.11",
-        "source_sha256": "6e23eee6af6bf25f75762d0c70d82bccfb0eb97425c957e48cfa05f4a7906585",
+        "version": "0.5.29",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
@@ -769,11 +1168,17 @@
     },
     {
       "scope": "plugin",
-      "id": "dsh-sonarqube",
-      "status": "NOT_APPLICABLE",
-      "note": "未配置 SONARQUBE_URL 时阻塞离线启动；需要时可显式启用",
+      "id": "dsh-smooth-stream",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "source_sha256": "fc3a82c2a86ed08db31b041185b9dbf7de09751a9803abf0300194a5e4aef332"
+        "version": "0.8.0",
+        "source_sha256": null,
+        "surfaces": [
+          "installed",
+          "loaded",
+          "invoke"
+        ]
       }
     },
     {
@@ -782,12 +1187,29 @@
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.2.16",
-        "source_sha256": "49230471a9fbf287cfb53c4eca0c44ecfb446dcb2f5e09555ddbf4a68feb316c",
+        "version": "0.3.17",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
           "invoke"
+        ]
+      }
+    },
+    {
+      "scope": "plugin",
+      "id": "dsh-undo-savepoint",
+      "status": "PASS_LOCAL",
+      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
+      "evidence": {
+        "version": "0.4.9",
+        "source_sha256": "b993f64da90b6c7a0e7a65ac2a87273d9d8b512061cfee542aecbb3f46a9b668",
+        "surfaces": [
+          "installed",
+          "loaded",
+          "surface",
+          "invoke",
+          "restart"
         ]
       }
     },
@@ -797,8 +1219,8 @@
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
       "evidence": {
-        "version": "0.3.5",
-        "source_sha256": "4d31430f522880b0501b713e57f0b6c97d4d26e4838b53bdd2ba6193d9d85071",
+        "version": "0.8.0",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
@@ -810,80 +1232,16 @@
     },
     {
       "scope": "plugin",
-      "id": "billion-context",
+      "id": "dsh-whale-widget",
       "status": "PASS_LOCAL",
       "note": "已加载；验证范围：installed,loaded,invoke",
       "evidence": {
-        "version": "0.1.158",
-        "source_sha256": "6076e9072699c2750a6c5b93bfc9d20b02ae47f5f746184ea3c96f348eb65c5b",
+        "version": "0.4.2",
+        "source_sha256": null,
         "surfaces": [
           "installed",
           "loaded",
           "invoke"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "@shaoshi/dshscan",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,invoke",
-      "evidence": {
-        "version": "0.5.0",
-        "source_sha256": "db62d1fb00272fd174cd6d8650a432a25a16103ec11b4f1a4bc78d6c31d70dc5",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "invoke"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "pi2dsh",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,invoke",
-      "evidence": {
-        "version": "0.25.2",
-        "source_sha256": "2b41c9eb6f02293fe7290e22386ac8c9a526e04e895e003b99c58647d66e92f2",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "invoke"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-better-sidebar",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
-      "evidence": {
-        "version": "0.21.1",
-        "source_sha256": "d0960735a41b0c3db478b93a8e0b0319ffab0cc0c82995df9d3d26e4ca692580",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "surface",
-          "invoke",
-          "restart"
-        ]
-      }
-    },
-    {
-      "scope": "plugin",
-      "id": "dsh-plugin",
-      "status": "PASS_LOCAL",
-      "note": "已加载；验证范围：installed,loaded,surface,invoke,restart",
-      "evidence": {
-        "version": "1.4.8",
-        "source_sha256": "940cabbf82c8422d80f216519117aec1337d6a77a7204e5cb9265ae4e7b271e5",
-        "surfaces": [
-          "installed",
-          "loaded",
-          "surface",
-          "invoke",
-          "restart"
         ]
       }
     },

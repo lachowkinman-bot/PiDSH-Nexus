@@ -1,8 +1,8 @@
 {
-    "schemaVersion":  "1.0",
-    "command":  "scripts/workbench.ps1 -Cmd install",
-    "exitCode":  0,
-    "dataRoot":  "C:\\Users\\Kinman\\AppData\\Local\\Temp\\pids-nexus-qa-20261216",
-    "dshHome":  "C:\\Users\\Kinman\\AppData\\Local\\Temp\\pids-nexus-qa-20261216\\dsh-home",
-    "finishedAt":  "2026-12-16T03:48:49.4714406Z"
+  "schemaVersion": "1.0",
+  "command": "scripts/workbench.ps1 -Cmd install",
+  "exitCode": 0,
+  "dataRoot": "[USER_PATH]",
+  "dshHome": "[USER_PATH]\\dsh-home",
+  "finishedAt": "2026-12-21T13:54:08.4811486Z"
 }

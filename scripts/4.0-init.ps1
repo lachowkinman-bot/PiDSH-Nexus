@@ -1,13 +1,15 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
   [string]$DataRoot = $env:UNIVERSAL_WORKBENCH_DATA_ROOT,
   [switch]$SkipRuntimeInstall,
+  [switch]$OfflineQa,
   [switch]$Start
 )
 
 $ErrorActionPreference = 'Stop'
 $Root = (Get-Item $PSScriptRoot).Parent.FullName
 Set-Location $Root
+$RuntimeLock = Get-Content -Raw -LiteralPath (Join-Path $Root 'manifests/runtime-upgrade.lock.json') | ConvertFrom-Json
 
 if (-not $DataRoot) {
   $DataRoot = Join-Path $env:LOCALAPPDATA 'UniversalWorkbench\4.0'
@@ -60,7 +62,7 @@ if ((Test-Path $seed) -and -not (Test-Path (Join-Path $workspace '.initialized')
   Add-Step 'workspace-seed' 'WARN' 'no templates/workspace seed found'
 }
 
-$portable = Join-Path $Root 'offline\node\node-v24.21.0-win-x64'
+$portable = Join-Path $Root $RuntimeLock.toolchain.node.directory
 if (Test-Path (Join-Path $portable 'node.exe')) {
   $env:PATH = "$portable;$env:PATH"
 }
@@ -68,9 +70,16 @@ if (Test-Path (Join-Path $portable 'node.exe')) {
 $env:UNIVERSAL_WORKBENCH_ROOT = $Root
 $env:UNIVERSAL_WORKBENCH_DATA_ROOT = $DataRoot
 $env:DSH_HOME = Join-Path $DataRoot 'dsh-home'
+if ($OfflineQa) {
+  Get-ChildItem Env: | Where-Object { $_.Name -match '(?i)(API_KEY|AUTH_TOKEN|ACCESS_TOKEN|SECRET_KEY|PASSWORD|COOKIE)$' } | ForEach-Object { Remove-Item "Env:$($_.Name)" -ErrorAction SilentlyContinue }
+  $env:WORKBENCH_ALLOW_MODEL_STUB = '1'
+  $env:UNIVERSAL_WORKBENCH_OFFLINE_ONLY = '1'
+}
 
 $modelConfig = Join-Path $Root 'config\model-provider.json'
-if (Test-Path $modelConfig) {
+if ($OfflineQa) {
+  Add-Step 'model-config' 'SKIPPED' 'OfflineQa: provider credentials are not inherited'
+} elseif (Test-Path $modelConfig) {
   $env:WORKBENCH_MODEL_CONFIG = $modelConfig
   Add-Step 'model-config' 'PASS' $modelConfig
 } else {
@@ -117,6 +126,8 @@ if (-not $SkipRuntimeInstall) {
 $result = [pscustomobject]@{
   schemaVersion = '1.0'
   gate = 'init'
+  candidate = $RuntimeLock.candidate.channel
+  dshVersion = $RuntimeLock.engine.version
   root = $Root
   dataRoot = $DataRoot
   dshHome = $env:DSH_HOME

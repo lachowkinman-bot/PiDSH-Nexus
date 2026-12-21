@@ -1,5 +1,14 @@
 # Universal Workbench 4.0 Status
 
+## 2026-12-21 · 4.0.0-dev12 / DSH 0.3.0-rc.4（本机与隔离全绿，clean VM 待办）
+
+- 唯一基线：DSH `0.3.0-rc.4` / commit `22a53e17…`，Node `26.15.0`，pnpm `10.32.1`，Cordis `4.2.1`，Schemastery `3.20.1`；见 `manifests/runtime-upgrade.lock.json`。
+- 运行集：61 个激活 bundle；`billion-context`、第三方 `dsh-computer-use`、`agy-staff` 已排除，`dsh-notifier` 为可选不可用。冷启动无 skipped/activation error；`dsh-whale-widget` 仅保留一条自带回环/同源校验说明。
+- 本机证据：runtime lock 24/24；干净源码副本重建 PASS；离线初始化与认证 app-page PASS；Action 12/12；app 45/45；UI 43/43；主壳 105/105（1156 控件，unknown=0）；写 Action 16/16；交付 UI 23/23；workflow 549/549 与 546/546；delivery 117/117；capabilities local=153 / blocked=17 / n/a=37 / fail=0；Tauri native 5/5。
+- Tauri：未认证 `runtime-status` 的 401 视为存活；存活服务短时 HTTP 超时不触发杀进程；关闭主窗口后端口与进程树释放。锁版本由 Tauri 同时校验 Node/DSH。
+- 源码路径：`scripts/4.0-bootstrap-source.ps1` 只联网获取锁定公开依赖，随后冻结安装与离线运行；完全断网目标机使用 Release 完整交付资产。
+- 未完成阻断：Windows 10 22H2 / Windows 11 无开发工具 clean VM 完整矩阵、物理 CUA 输入释放/UWP/缩放截图、Windows 10 升级回滚冒烟、用户质量确认。因此仍为 pre-release candidate，不宣称 preview/stable 完成。
+- 机器可读汇总：`reports/4.0/dev12-acceptance.json`；设计与限制：`docs/4.0/DSH-0.3.0-rc.4-UPGRADE.md`。
 ## 2026-10-11 · DSH 引擎升级 0.1.7-rc.2 → 0.2.0-rc.2（本机全绿）
 
 - 引擎 0.2.0-rc.2（npm 官方 tarball）；runtime build-id `507f1c223c9adbb54f0127f4eec0783f955af2356cd1b14ed3560c6ab4e9ba62`；安装器 `UniversalWorkbench-Setup.exe`（594,280,122 B，sha256 `09AFF1CD…F5659`；旧版保留为 `…-0.1.7-prev.exe`）。

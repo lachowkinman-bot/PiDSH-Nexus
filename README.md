@@ -1,190 +1,125 @@
-# PiDSH Nexus 4.0（Universal Workbench）
+# PiDSH Nexus 4.0.0-dev12（Universal Workbench）
 
-Windows 10 22H2 / Windows 11 x64 单机交付型工作台与代理环境：**Tauri 桌面壳 + DeepSeek Harness（DSH）+ `workbench-ui-plugin` + 业务域模型、场景、工作流与本地 Action 验收**。
+Windows 10 22H2 / Windows 11 x64 单机离线优先企业工作台与代理环境：**Tauri 2 原生壳 + DeepSeek Harness `0.3.0-rc.4` + `workbench-ui-plugin` + 本地业务域、工作流、交付物与 Action 契约**。
 
-本仓库是项目**源码、契约、脚本、文档与验收证据**的入口，不是完整离线运行包。完整离线运行时、安装器和大体积 support 源材料不进入 Git；复现前请先阅读下方的「仓库包含与不包含」。
+> 当前候选：`4.0.0-dev12`，GitHub 发布通道为预发布 `v4.0.0-dev12`，不宣称 stable。Windows 10/11 clean VM 与一次性 VM 内的物理 CUA 输入验收仍未完成；本机、隔离运行和源码重建证据见 [`reports/4.0/dev12-acceptance.json`](reports/4.0/dev12-acceptance.json)。
 
-> 当前状态：`4.0.0-dev11` 是本机验收候选，不等于 preview/stable。Windows clean VM、外部模型/登录和用户质量确认仍未完成；状态以 [`CURRENT-RELEASE.md`](CURRENT-RELEASE.md)、[`docs/4.0/STATUS.md`](docs/4.0/STATUS.md) 和交付包内的 `reports/4.0/` 为准。
+## 1. 锁定基线
 
-## 1. 项目边界
+| 组件 | 锁定值 |
+|---|---|
+| DeepSeek Harness | `@deepseek-ai/dsh@0.3.0-rc.4` |
+| 上游标签 / 提交 | `dsh-v0.3.0-rc.4` / `22a53e17f6b4c38096bfa655da76c46f2f9887b3` |
+| Cordis / Schemastery | `4.2.1` / `3.20.1` |
+| Node / pnpm | `26.15.0` / `10.32.1` |
+| 工作台 UI 插件 | `@workbench/client-ui@4.0.0`，DSH engines `>=0.3.0-rc.2 <0.4.0-0` |
+| 激活 bundles | 61 |
+| 外部阻断能力 | 17 项，缺少用户凭据或服务时返回明确不可用状态 |
 
-- **项目性质**：Windows 单机交付型应用与代理环境，离线优先、程序与用户数据分离；不是在线服务模板、npm 库或纯前端 Demo。
-- **桌面壳**：`src/` 与 `src-tauri/`，生成 `UniversalWorkbench.exe`，默认以应用窗口而非浏览器标签打开。
-- **运行时**：DSH（DeepSeek Harness）profile、Cordis 插件栈，以及 `workbench-ui-plugin/` 工作台 UI 插件。
-- **业务层**：13 个内置业务域、14 个随包场景、78 条索引工作流（具体以 `manifests/` 和运行时 API 为准），包含审批、交付物、审计、数据台账与本地 Action。
-- **四层包**：`runtime-pack`（运行）、`source-pack`（源码/开发）、`agent-pack`（最小代理上下文）、`support-source-pack`（可选 support 源材料，默认不安装）。
-- **外部能力**：真实模型、Lark/IM 登录、付费图片生成、`agy` CLI 等依赖用户自备凭据或外部程序，不属于离线基线。
+唯一事实源是 [`manifests/runtime-upgrade.lock.json`](manifests/runtime-upgrade.lock.json)。它锁定上游提交、npm integrity、DSH tarball SHA-256、Node/pnpm、runtime 清单、冻结 pnpm 锁和离线依赖；Tauri、构建脚本与验收脚本都读取它，不再维护源码与应用安装态两套版本。
 
-## 2. 仓库包含与不包含
+## 2. 源码包复现（只需下载源码）
 
-GitHub 仓库只跟踪适合版本管理的文件：
-
-| 内容 | GitHub 仓库 | 完整离线交付包 |
-|---|---|---|
-| 源码、`src-tauri/`、`workbench-ui-plugin/` | 是 | 是 |
-| `manifests/`、`config/` 示例、`templates/`、`scripts/`、`docs/`、`samples/` | 是 | 是 |
-| `agent-pack/`、`agent-task-pack.md`、`GOAL-PACK-4.0.md` | 是 | 是 |
-| `offline/`（便携 Node、引擎、离线 npm 包） | **否（被 .gitignore 排除）** | 是 |
-| `offline-3.0/runtime-web.zip` | **否（被 .gitignore 排除）** | 是 |
-| `installer-output/UniversalWorkbench-Setup.exe` | **否（被 .gitignore 排除）** | 是 |
-| `packs/support-source-pack/support-source-pack.7z` | **否（被 .gitignore 排除）** | 是（完整门禁需要） |
-| `node_modules/`、`.dsh-home/`、`.work/`、`deliverables/`、`releases/`、`inputs/` | 否 | 按交付规则提供或运行时生成 |
-| `config/model-provider.json` 与任何 API Key、Token、Cookie、会话库、浏览器 profile | **否** | 由目标机用户自行配置，绝不复制 |
-
-因此，**只执行 `git clone` 不能直接离线启动**。如果全量交付包存在，以下检查应全部为 `True`；若为 `False`，说明你只有源码仓库，需要从发布方取得与 4.0 匹配的完整离线交付包或安装包（不要把它当成已经可离线运行的安装目录）：
+GitHub 源码包包含源码、契约、脚本、文档和验收证据，不包含大体积 runtime、Node 与安装器。源码路径允许联网取得**公开且按哈希锁定**的依赖，不需要全局安装 Node、pnpm、Git、Rust 或 Inno Setup：
 
 ```powershell
-Test-Path .\offline
-Test-Path .\offline-3.0\runtime-web.zip
-Test-Path .\installer-output\UniversalWorkbench-Setup.exe
-Test-Path .\packs\support-source-pack\support-source-pack.7z
+# 解压 PiDSH-Nexus-4.0.0-dev12-source.zip 后，在源码根目录执行
+powershell -ExecutionPolicy Bypass -File .\scripts\4.0-bootstrap-source.ps1
+
+$qa = Join-Path $env:TEMP 'PiDSH-Nexus-4.0-dev12-qa'
+powershell -ExecutionPolicy Bypass -File .\scripts\4.0-init.ps1 -DataRoot $qa -OfflineQa
+powershell -ExecutionPolicy Bypass -File .\scripts\4.0-smoke-runtime.ps1 -DataRoot $qa -Port 3098
+powershell -ExecutionPolicy Bypass -File .\scripts\4.0-verify.ps1 -DataRoot $qa -SkipRuntimeInstall -SourceOnly -RuntimeSmoke
 ```
 
-> 注意：GitHub Releases 上的历史 preview 资产不等同于当前 4.0 完整离线包。若当前 Releases 未提供 4.0 runtime/installer，请使用交付方提供的离线介质；源码仓库中的脚本不会凭空包含被 `.gitignore` 排除的大文件。
+`4.0-bootstrap-source.ps1` 会：
 
-## 3. 版本基线（不要混用）
+1. 下载并校验 Node `26.15.0` 与 pnpm `10.32.1`；
+2. 读取 `manifests/runtime-offline-dependencies.json`，下载并校验 runtime 所需的 24 个公开 npm tarball；
+3. 使用 `templates/runtime/runtime-web.pnpm-lock.yaml` 冻结安装全部依赖；
+4. 生成 `offline-3.0/runtime-web.zip` 与 `reports/4.0/source-reproduction.json`。
 
-仓库中存在两条需要区分的运行线：
+完成后初始化、启动和本地验证不再需要网络。真实模型、Lark/IM 与付费图片服务仍需要用户自行提供凭据，不属于离线基线。源码干净副本重建已实测通过；跨机器压缩时间戳可能不同，因此以 `build_id`、锁定依赖、清单和功能验收为准，不要求 ZIP 字节级一致。
 
-| 运行线 | DSH | Cordis | Node | 依据 |
-|---|---:|---:|---:|---|
-| 源码 / 离线交付基准 | `0.2.0-rc.2` | `4.0.4` | `24.21.0` | `manifests/runtime-web.package.json`、`offline/node/node-v24.21.0-win-x64`、`CURRENT-RELEASE.md` |
-| 本机安装态已验收快照（2026-12-19，不随 Git 分发） | `0.3.0-rc.2` | `4.2.0` | `26.15.0` | 本机安装目录 `.dsh-home/profiles/web` 实测；64 个 profile bundles |
+## 3. 完整离线交付包
 
-源码包的离线运行时归档与安装态升级候选不是同一个版本。复现时请以你拿到的**完整交付包**及其 BOM/版本说明为准；不要把 `0.3.0-rc.2` 写成源码仓库的默认依赖，也不要把源码的 `0.2.0-rc.2` 当成安装态当前版本。
+完全断网的 Windows 10/11 目标机应使用 GitHub Release `v4.0.0-dev12` 的完整资产，而不是只复制 GitHub 源码 zip。发布资产包括：
 
-## 4. 路径一：本机安装态复现与全组件验收（推荐产品/QA 验收）
+- `PiDSH-Nexus-4.0.0-dev12-source.zip`：源码、契约、脚本与脱敏证据；
+- `PiDSH-Nexus-4.0.0-dev12-full-delivery-core.zip`：安装器、runtime、BOM/SBOM、SHA-256 和验收汇总；
+- `UniversalWorkbench-Setup-4.0.0-dev12.exe`；
+- `PiDSH-Nexus-4.0.0-dev12-runtime-web.zip`；
+- `PiDSH-Nexus-4.0.0-dev12-evidence.zip`；
+- `BOM.json`、`SBOM.json`、`SHA256SUMS.txt`、`THIRD_PARTY_NOTICES.md`；
+- 可选 support 源材料超过 GitHub 单资产限制时，发布固定大小分卷及重组脚本。
 
-### 4.1 安装与启动
-
-1. 先正常关闭正在运行的 `UniversalWorkbench.exe`（应用使用单实例锁）。
-2. 从**完整交付包**运行安装器，或直接启动已安装程序：
-   ```powershell
-   & "$env:LOCALAPPDATA\Programs\UniversalWorkbench\UniversalWorkbench.exe"
-   ```
-3. 程序与数据位置分离：
-   - 程序根目录：`%LOCALAPPDATA%\Programs\UniversalWorkbench`
-   - DSH profile、日志：`%LOCALAPPDATA%\Programs\UniversalWorkbench\.dsh-home\logs` 与 `.dsh-home\profiles\web`
-   - 真实用户工作台数据：`%LOCALAPPDATA%\PiDSH Nexus\workspace`
-   - 源码/便携 QA 数据根：由 `UNIVERSAL_WORKBENCH_DATA_ROOT` 指定，默认 `%LOCALAPPDATA%\UniversalWorkbench\4.0`
-4. 默认后端只监听回环地址 `127.0.0.1:3080`（端口范围 `3080-3180`，跳过第三方插件常用的 `3081/3082`）；`dsh-pocket` 代理使用 `3081` 或其后的空闲端口。若被占用，以启动日志中的实际端口为准。
-
-### 4.2 首次打开界面的两个正常现象
-
-- `dsh-boot-suite` 启动动画可能显示在首页：点击右上角 `SKIP ▸` 或按 `Esc` 可跳过，不是故障。
-- 安装态默认先显示 **DS Bot** 团队界面。若要使用 DSH 原始主壳和 `⟡ 工作台`，打开左下角账户菜单（`aria-label="账户"`）→ **经典 Agent 模式**。此时侧栏出现 `插件/Agent 中心/专家/自动化任务/IM机器人/画廊/上下文洞察/任务看板/文渊阁/公司/技能中心/记忆系统/⟡ 工作台/更多` 等入口。
-
-### 4.3 DSH 0.3 的认证规则
-
-DSH `0.3.0-rc.2` 为每个启动进程生成独立 token，未认证访问 `/workbench/api/runtime-status` 返回 **401 是正常健康状态**，不是服务故障。带 token 的入口 URL 会写入：
-
-```text
-%LOCALAPPDATA%\Programs\UniversalWorkbench\.dsh-home\logs\tauri-web.log
-```
-
-token 只应在当前本机会话中使用；不要贴到 Issue、README、提交记录或终端共享日志中。下面的验收脚本会用该 URL 换取浏览器 Cookie；不要手工把 token 写进命令历史。
-
-### 4.4 在隔离 QA 工作区运行写 Action 验收
-
-写 Action（任务看板 CRUD、技能 CRUD、工作台状态写入等）必须在隔离工作区进行，不能直接指向真实的 `PiDSH Nexus\workspace`。先正常关闭应用，再以独立工作区启动：
+校验并安装：
 
 ```powershell
-$qa = Join-Path $env:LOCALAPPDATA 'PiDSH Nexus\qa-repro-workspace'
-New-Item -ItemType Directory -Force -Path $qa | Out-Null
-$env:UNIVERSAL_WORKBENCH_WORKSPACE = $qa
-Start-Process "$env:LOCALAPPDATA\Programs\UniversalWorkbench\UniversalWorkbench.exe"
-Remove-Item Env:UNIVERSAL_WORKBENCH_WORKSPACE -ErrorAction SilentlyContinue
+Get-FileHash -Algorithm SHA256 .\UniversalWorkbench-Setup-4.0.0-dev12.exe
+.\UniversalWorkbench-Setup-4.0.0-dev12.exe
 ```
 
-等待应用启动完成，然后在同一个项目根目录执行只读与写 Action 验收：
+默认安装到 `%LOCALAPPDATA%\Programs\UniversalWorkbench`，无需管理员权限。应用关闭后会清理其 DSH 子进程树；再次验证原生壳可执行：
 
 ```powershell
-$log = Join-Path $env:LOCALAPPDATA 'Programs\UniversalWorkbench\.dsh-home\logs\tauri-web.log'
-$line = Select-String -LiteralPath $log -Pattern 'dsh web: http://127\.0\.0\.1:\d+/\?token=' | Select-Object -Last 1
-if (-not $line) { throw '等待 DSH 写入本次 token URL 后重试；不要共享 token' }
-$url = [regex]::Match($line.Line, 'http://127\.0\.0\.1:\d+/\?token=\S+').Value
-$env:WORKBENCH_URL = $url
-$env:PIDSH_VERIFY_URL = $url
-
-# 如 PATH 没有 Node，可使用安装目录的便携 Node；目录名按实际安装版本调整
-$node = Join-Path $env:LOCALAPPDATA 'Programs\UniversalWorkbench\offline\node\node-v26.15.0-win-x64\node.exe'
-
-# 1) API、13 域、勾稽、交付与审计（45 项）
-& $node .\scripts\verify-app.mjs --out .\reports\4.0\app-qa.json
-
-# 2) 真实 Chromium UI 旅程；在干净 QA 工作区会自动安装随包样例工作台
-& $node .\scripts\verify-workbench-ui-v4.mjs
-
-# 3) 11 个侧栏模块、只读 Action、控件/未注册控件检查
-& $node .\scripts\verify-shell-modules.mjs --strict --exercise-reads --out .\reports\shell-audit\qa.json
-
-# 4) 真实写 Action：任务看板、技能中心、用量导出；脚本自行清理测试记录
-& $node .\scripts\verify-shell-writes.mjs
+powershell -ExecutionPolicy Bypass -File .\scripts\verify-tauri-native.ps1 `
+  -InstallDir "$env:LOCALAPPDATA\Programs\UniversalWorkbench"
 ```
 
-**顺序要求**：在一个全新的 QA 工作区中，先运行 `verify-workbench-ui-v4.mjs`（它会通过 API 安装样例工作台），再运行 `verify-shell-modules.mjs --strict`；否则 `workbench.local-entry` 可能因样例未安装而失败。`verify-shell-writes.mjs` 仅应在隔离 QA 工作区运行。
+DSH `0.3.0-rc.4` 每次启动生成独立 token。未认证请求 `/workbench/api/runtime-status` 返回 **401 是健康状态**；token URL 只写入本机 `.dsh-home/logs/tauri-web.log`，不得复制到 Issue、README 或普通终端日志。
 
-**通过标准**：以脚本返回码 `0` 和生成的 JSON 中 `pass: true`、`local_failed: 0`、`unknown_controls: 0` 为准。下列是 2026-12-19 本机安装态快照，数字会随清单和插件增加而变化，不应写死为永久常量：
+## 4. 兼容、CUA 与 Action 约定
 
-| 验收脚本 | 本次已测结果 |
+- **CUA**：跟随上游 rc.3/rc.4 默认启用，保留首次使用说明、应用授权与操作确认。第三方 `dsh-computer-use@0.3.1` 不激活，避免两套桌面控制实现并存。物理输入释放、UWP 过滤和缩放截图仍需在一次性 clean VM 中最终复验。
+- **Bash**：执行契约允许省略 `description`；显式传入空字符串仍报校验错误。工作台本地 Action 不依赖该可选字段。
+- **Action 响应**：成功响应保持原实例外壳；失败响应统一为 `{ ok:false, status, code, error, action, retryable }`。`ACTION_REJECTED`、`ACTION_CANCELLED`、`ACTION_TIMEOUT`、`ACTION_UNAVAILABLE`、`ACTION_FAILED` 不会把拒绝、取消、超时或依赖缺失伪装成成功；错误文本会脱敏 token、Bearer、API key 与密码。
+- **默认运行集**：`billion-context@0.1.219` 未验证 DSH 0.3 且产生 bili 代理循环失败，不默认激活；`agy-staff` 缺少外部 `agy` CLI 且需 Git 依赖，不进入离线集；`dsh-notifier@0.13.1` 只声明旧版兼容，标记为可选不可用。对应能力由内置 compaction、CUA、continuable subagent、插件市场与通知替代路径承担。
+- **版本豁免**：只保留 `dsh-github-intelligence@2.9.0` 对 `0.3.0-rc.4` 的精确版本豁免；不使用宽范围版本放行。
+
+## 5. 验收与证据
+
+`reports/4.0/` 中的机器可读 JSON 是事实源，Markdown 只做汇总。2026-12-21 的本机/隔离结果：
+
+| 门禁 | 结果 |
 |---|---:|
-| `verify-app.mjs` | `45/45 PASS` |
-| `verify-workbench-ui-v4.mjs` | `43/43 PASS` |
-| `verify-shell-modules.mjs --strict --exercise-reads` | `105/105 PASS`，11 模块，1297 控件，`unknown_controls=0` |
-| `verify-shell-writes.mjs` | `16/16 PASS` |
+| runtime 锁、哈希与离线依赖 | 24/24 PASS |
+| 干净源码副本重建 runtime | PASS |
+| 离线初始化与认证 app-page | PASS，61 bundles |
+| `verify-app.mjs` | 45/45 PASS |
+| `verify-workbench-ui-v4.mjs` | 43/43 PASS |
+| Action 响应契约 | 12/12 PASS |
+| 主壳严格模块/控件清单 | 105/105 PASS，11 模块，1156 控件，unknown=0 |
+| 主壳写 Action | 16/16 PASS |
+| 跨域交付 UI | 23/23 PASS |
+| workflow contracts / delivery | 549/549 / 546/546 PASS |
+| delivery matrix | 117/117 PASS，91 产物 |
+| runtime capabilities | local=153，blocked=17，n/a=37，fail=0 |
+| Tauri 原生启动、401、watchdog、关闭回收 | 5/5 PASS |
 
-安装态验收不要在源码基线的 DSH `0.2` 上照搬 `4.0-smoke-runtime.ps1` 的无认证 `app-page=200` 断言：DSH `0.3` 未认证返回 `401` 是预期行为；应使用带 token URL 的 `verify-app.mjs` 和浏览器验收脚本。验收报告、截图与临时 QA 工作区不得包含真实凭据；提交前清理或仅保留脱敏汇总。
+不能由单机测试替代的 clean VM 项仍是发布阻断：Windows 11/Windows 10 22H2 无开发工具 clean VM 完整矩阵、断网安装、物理 CUA 输入测试、Windows 10 升级回滚冒烟及用户质量确认。完整门禁定义见 [`docs/4.0/CLEAN-VM-RUNBOOK.md`](docs/4.0/CLEAN-VM-RUNBOOK.md) 与 [`docs/4.0/RELEASE-CHECKLIST.md`](docs/4.0/RELEASE-CHECKLIST.md)。
 
-## 5. 路径二：完整交付目录的离线源码复现
+## 6. 安全与数据边界
 
-此路径要求拿到**完整交付目录**（即本仓库源码 + 被 Git 忽略的运行资产），而不是裸 GitHub clone。目标机无需管理员权限，也不需要全局安装 Node、pnpm、Git、Rust 或 Inno Setup 即可完成离线初始化与运行验证；修改源码、重建桌面壳和安装器则需要对应的开发工具链。
+- 真实 `.env`、API Key、OAuth Token、Cookie、会话库、浏览器 profile、`config/model-provider.json` 与未脱敏业务数据从不进入仓库、发布包或证据。
+- 验收只使用独立 `OfflineQa` 数据根与隔离工作区；模型凭据环境变量在离线验收子进程中显式移除，并设置模型桩，不发起外部模型请求。
+- 证据脚本会替换用户路径、临时 QA 路径、token、Cookie 与 Bearer；提交前仍应运行 `scripts/4.0-scan-secrets.mjs`。
+- DSH 与工作台服务默认只绑定 `127.0.0.1`。不得在未增加认证的情况下改为局域网监听。
+- 第三方插件与依赖许可不统一；再分发或商用前核对 `LICENSE`、`NOTICE`、第三方声明与 SBOM。
 
-### 5.1 初始化与离线门禁
+## 7. 开发重建
+
+修改源码后先运行相关验证脚本。重建离线 runtime：
 
 ```powershell
-$qa = Join-Path $env:LOCALAPPDATA 'UniversalWorkbench\4.0-qa'
-powershell -ExecutionPolicy Bypass -File .\scripts\4.0-init.ps1 -DataRoot $qa
-powershell -ExecutionPolicy Bypass -File .\scripts\4.0-verify.ps1 -DataRoot $qa -SkipRuntimeInstall -RuntimeSmoke
+powershell -ExecutionPolicy Bypass -File .\scripts\build-runtime-bundle.ps1
 ```
 
-说明：
-
-- `4.0-init.ps1` 会调用 `scripts\workbench.ps1 -Cmd install`，从完整交付包的 `offline-3.0\runtime-web.zip` 恢复隔离的 DSH profile，并把 `workbench-ui-plugin` 链入 profile；数据根必须位于源码目录之外（脚本会拒绝源码内数据根）。
-- `-RuntimeSmoke` 会启动隔离运行时的 DSH 服务（端口 3098）并检查 `app-page`；请先确保 3098 没有被占用。
-- 关键证据文件：`reports\4.0\init.json`、`runtime-offline.json`、`runtime-ui.json`、`verify.json`。离线基线应得到 `ok=true`；`4.0-verify` 的完整门禁还要求 `packs\support-source-pack\support-source-pack.7z` 存在，缺失会如实报 FAIL，不应删掉该检查或假装通过。
-
-### 5.2 可选：模型能力探测与在线门禁
-
-离线基线不需要模型配置；要验证目标机自选模型，先复制并编辑示例文件，再通过环境变量注入密钥：
+重建 Tauri 壳与安装器需要 Rust 与 Inno Setup：
 
 ```powershell
-Copy-Item .\config\model-provider.example.json .\config\model-provider.json
-# 编辑 provider / model / baseUrl / protocol / capabilities；保持 apiKeyEnv 指向环境变量名
-$env:WORKBENCH_MODEL_API_KEY = '<user-supplied-key>'
-$node = .\offline\node\node-v24.21.0-win-x64\node.exe
-& $node .\tools\model-adapter\cli.mjs --probe
-powershell -ExecutionPolicy Bypass -File .\scripts\4.0-verify.ps1 -DataRoot $qa -SkipRuntimeInstall -RequireOnline -LiveWorkflow
+cargo build --release --locked --manifest-path .\src-tauri\Cargo.toml
+& 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' .\scripts\installer\win\setup.iss
 ```
 
-`config/model-provider.json` 已被 `.gitignore` 排除；API Key 只应来自环境变量或 Windows 凭据管理器，不能写入配置文件、README、聊天记录或提交历史。`-RequireOnline` 与 `-LiveWorkflow` 只验证外部模型路径，不应作为离线基线启动的前置条件。
-
-### 5.3 开发、重建与发布
-
-- 源码修改后先重新运行相关验收脚本；涉及发布包时使用 `scripts/4.0-pack.ps1` 等打包脚本，并重新生成 BOM/SHA256 与第三方声明。
-- `manifests/runtime-web.package.json` 与 `manifests/runtime-bundles.json` 记录锁定版本；不要用未登记的新版本覆盖离线运行时。
-- 当前仓库验证的是**本机候选基线**，不等于 Windows 10/11 clean VM 完整矩阵、跨机重建和用户质量验收已通过。发布前请按 [`docs/4.0/CLEAN-VM-RUNBOOK.md`](docs/4.0/CLEAN-VM-RUNBOOK.md) 执行，并遵守 [`docs/4.0/RELEASE-CHECKLIST.md`](docs/4.0/RELEASE-CHECKLIST.md)。
-
-## 6. 当前已知边界
-
-- **通知模块**：`dsh-notifier@0.13.1` 的兼容声明只覆盖 DSH `0.1.7-*`，与当前安装态 DSH `0.3.0-rc.2` 不兼容，已在 0.3 基线中按策略不安装，验收清单将其标记为可选不可用项；不要把它当作本地 Action 失败，也不要在 0.3 上强行越过预检。
-- **外部能力**：真实模型供应商、Lark/飞书/IM 登录、付费生图 provider 需要用户自己的凭据；`agy-staff` 需要本机安装 `agy` CLI，当前无该 CLI。上述能力的 UI 入口/插件加载与工具注册可以验证，但没有真实凭据时不宣称外部调用成功。
-- **版本提示**：`billion-context@0.1.219` 对 DSH `0.3.0-rc.2` 会记录“高于其测试上限 `0.2.0-rc.2`”的非阻断警告；`[whale-balance]` 等插件提示也可能记录宿主信任栅栏回退提示。它们不影响离线初始化和本地 Action，但在升级前应复核。
-- **clean VM 与发布状态**：Windows 10/11 clean VM、目标机开发重建、跨机升级/回滚和用户质量确认尚未全部完成；因此当前不能宣称 4.0 已达到 stable，release 结论以 `reports/4.0/` 与 `docs/4.0/STATUS.md` 为准。
-- **第三方许可**：根目录 [`LICENSE`](LICENSE)、[`NOTICE`](NOTICE)、[`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)、[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 以及 support 归档内部声明必须一并保留；第三方插件/依赖许可不统一，再分发或商用前请逐项核对。
-
-## 7. 安全
-
-- 不提交、不复制、不输出真实 `.env`、API Key、OAuth Token、Cookie、会话库、浏览器 profile、`config/model-provider.json` 或未脱敏业务数据。
-- 验收写入仅使用隔离 QA 数据根或独立 `UNIVERSAL_WORKBENCH_WORKSPACE`；完成验收后确认真实工作区没有 QA 收藏、测试审批人、测试任务或测试技能残留。
-- 安装第三方插件、登录个人机器人/IM 账号或连接远程服务前，确认来源、许可证、权限和数据处理边界；不要使用来源不明的插件包。
-- DSH Web 默认只绑定 `127.0.0.1`；如需修改监听地址或开放局域网访问，必须自行增加认证和访问控制。
+升级与兼容设计、排除项及待办见 [`docs/4.0/DSH-0.3.0-rc.4-UPGRADE.md`](docs/4.0/DSH-0.3.0-rc.4-UPGRADE.md)。

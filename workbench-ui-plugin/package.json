@@ -9,8 +9,12 @@
     "./client": "./lib/client-v4.js"
   },
   "dsh": {
-    "engines": { "dsh": ">=0.1.7-rc.2 <0.4.0-0" },
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "engines": {
+      "dsh": ">=0.3.0-rc.2 <0.4.0-0"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "inject": [
         "@deepseek-ai/dsh-client-connection",
@@ -25,9 +29,15 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.1.7-rc.2 <0.4.0-0",
+    "@deepseek-ai/dsh": ">=0.3.0-rc.2 <0.4.0-0",
     "react": "^18.2.0"
   },
-  "files": ["lib/**/*.js", "lib/**/*.cjs", "lib/**/*.mjs", "cordis.patch.yml", "README.md"],
+  "files": [
+    "lib/**/*.js",
+    "lib/**/*.cjs",
+    "lib/**/*.mjs",
+    "cordis.patch.yml",
+    "README.md"
+  ],
   "license": "Apache-2.0"
 }

@@ -1,15 +1,277 @@
 {
   "schema": "pids-nexus/runtime-capabilities/v1",
-  "generated_at": "2026-10-11T04:13:01.749Z",
+  "generated_at": "2026-12-21T11:49:17.690Z",
   "plugin_scope": {
-    "runtime_total": 64,
-    "loaded": 56,
-    "shipped_not_loaded": 8
+    "runtime_total": 98,
+    "loaded": 61,
+    "shipped_not_loaded": 37
   },
   "plugins": [
     {
+      "name": "@a9i5k4/dsh-auto-memory",
+      "version": "3.1.7",
+      "source": "offline/catalog/a9i5k4-dsh-auto-memory-3.1.7.tgz",
+      "source_sha256": "df259f621671cd940aff07d401b182bd843c9ef0ee7630aca4678021909e015c",
+      "license": "BSD-3-Clause",
+      "kind": "memory",
+      "capability": "automatic_memory",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L3",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "invoke"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "memory-integration"
+    },
+    {
+      "name": "@anionex/dsh-vision-toolkit",
+      "version": "0.1.56",
+      "source": "npm:@anionex/dsh-vision-toolkit@0.1.56",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "invoke"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@changfenhuang/dsh-annotation",
+      "version": "1.4.10",
+      "source": "offline/npm/changfenhuang-dsh-annotation-1.4.10.tgz",
+      "source_sha256": "428e39e14873425ab0602967b8fd4c0fa73c3183865eea63c8646cf070b32d23",
+      "license": "MIT",
+      "kind": "ui",
+      "capability": "ui",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "surface",
+        "invoke",
+        "restart"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "ui-surface"
+    },
+    {
+      "name": "@changfenhuang/dsh-genui",
+      "version": "0.18.2",
+      "source": "npm:@changfenhuang/dsh-genui@0.18.2",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "invoke"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/cordis",
+      "version": "4.2.1",
+      "source": "npm:@deepseek-ai/cordis@4.2.1",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-group",
+      "version": "1.2.1",
+      "source": "npm:@deepseek-ai/cordis-plugin-group@1.2.1",
+      "source_sha256": null,
+      "license": null,
+      "kind": "ui",
+      "capability": "ui",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "ui-surface"
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-include",
+      "version": "1.2.1",
+      "source": "npm:@deepseek-ai/cordis-plugin-include@1.2.1",
+      "source_sha256": null,
+      "license": null,
+      "kind": "ui",
+      "capability": "ui",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "ui-surface"
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-loader",
+      "version": "1.2.1",
+      "source": "npm:@deepseek-ai/cordis-plugin-loader@1.2.1",
+      "source_sha256": null,
+      "license": null,
+      "kind": "ui",
+      "capability": "ui",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "ui-surface"
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-timer",
+      "version": "1.3.1",
+      "source": "npm:@deepseek-ai/cordis-plugin-timer@1.3.1",
+      "source_sha256": null,
+      "license": null,
+      "kind": "ui",
+      "capability": "ui",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L3",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "ui-surface"
+    },
+    {
+      "name": "@deepseek-ai/cosmokit",
+      "version": "1.8.5",
+      "source": "npm:@deepseek-ai/cosmokit@1.8.5",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh",
+      "version": "0.3.0-rc.4",
+      "source": "offline/engines/deepseek-ai-dsh-0.3.0-rc.4.tgz",
+      "source_sha256": "b4fb1d441a2249ad0fbfdadbe43962dc9361ec90186921b9c8e93d615ace8382",
+      "license": "MIT",
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-anonymous-user-id",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-anonymous-user-id@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-attachment",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-attachment@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
       "name": "@deepseek-ai/dsh-base",
-      "version": "0.2.0-rc.2",
+      "version": "0.3.0-rc.4",
       "source": "builtin",
       "source_sha256": null,
       "license": "MIT",
@@ -28,8 +290,528 @@
       "test_case": "load-and-probe"
     },
     {
+      "name": "@deepseek-ai/dsh-bash-local",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-bash-local@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-store",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-client-store@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-primitives",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-client-ui-primitives@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L3",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-slots",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-client-ui-slots@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-compaction",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-compaction@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-deepseek-account",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-deepseek-account@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-error",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-error@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-fs",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-fs@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-hook-protocol",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-hook-protocol@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-jobs",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-jobs@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm-deepseek",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-llm-deepseek@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-output-retention",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-output-retention@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-ptc-runtime",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-ptc-runtime@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L3",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-sandbox",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-sandbox@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-scope",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-scope@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-client",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-sdk-client@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-protocol",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-sdk-protocol@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-data",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-session-data@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-persistence",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-session-persistence@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-query",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-session-query@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-telemetry",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-session-telemetry@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-title-llm",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-session-title-llm@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-shell",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-shell@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-spill",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-spill@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-util-time",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-util-time@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L3",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/dsh-util-workspace-path",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-util-workspace-path@0.3.0-rc.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
       "name": "@deepseek-ai/dsh-web-app",
-      "version": "0.2.0-rc.2",
+      "version": "0.3.0-rc.4",
       "source": "builtin",
       "source_sha256": null,
       "license": "MIT",
@@ -48,198 +830,50 @@
       "test_case": "load-and-probe"
     },
     {
-      "name": "@workbench/client-ui",
-      "version": "4.0.0",
-      "source": "builtin",
+      "name": "@deepseek-ai/dsh-workflow",
+      "version": "0.3.0-rc.4",
+      "source": "npm:@deepseek-ai/dsh-workflow@0.3.0-rc.4",
       "source_sha256": null,
-      "license": "Apache-2.0",
-      "kind": "workbench",
-      "capability": "strategy_domain_workbench",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "surface",
-        "invoke",
-        "restart"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "ui-surface"
-    },
-    {
-      "name": "dsh-excel-panel",
-      "version": "0.6.1",
-      "source": "offline/npm/dsh-excel-panel-0.6.1.tgz",
-      "source_sha256": "a60a90c605a7598d66e68f9a4a4c308981ffd4c74bda9308200937516877ad69",
-      "license": null,
-      "kind": "ui",
-      "capability": "spreadsheet_panel",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "surface",
-        "invoke",
-        "restart"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "ui-surface"
-    },
-    {
-      "name": "dsh-docs-panel",
-      "version": "0.1.0",
-      "source": "offline/npm/dsh-docs-panel-0.1.0.tgz",
-      "source_sha256": "64d8ec42ae65a446060e7d67597430ad10636efd0e61b9192b7de953c7e39342",
-      "license": null,
-      "kind": "ui",
-      "capability": "document_panel",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "surface",
-        "invoke",
-        "restart"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "ui-surface"
-    },
-    {
-      "name": "dsh-undo-savepoint",
-      "version": "0.4.9",
-      "source": "offline/npm/dsh-undo-savepoint-0.4.9.tgz",
-      "source_sha256": "b993f64da90b6c7a0e7a65ac2a87273d9d8b512061cfee542aecbb3f46a9b668",
-      "license": null,
-      "kind": "ui",
-      "capability": "snapshot_restore",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "surface",
-        "invoke",
-        "restart"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "ui-surface"
-    },
-    {
-      "name": "@ychris12138/dsh-usage-stats",
-      "version": "0.3.4",
-      "source": "offline/npm/ychris12138-dsh-usage-stats-0.3.4.tgz",
-      "source_sha256": "4cc5cd1296e99f3236390281c28b856d33fe47f16dbedc7c29edb12ce8e46a25",
-      "license": null,
-      "kind": "tool",
-      "capability": "provider_balance_usage",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "invoke"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "load-and-probe"
-    },
-    {
-      "name": "@changfenhuang/dsh-annotation",
-      "version": "1.4.10",
-      "source": "offline/npm/changfenhuang-dsh-annotation-1.4.10.tgz",
-      "source_sha256": "428e39e14873425ab0602967b8fd4c0fa73c3183865eea63c8646cf070b32d23",
       "license": null,
       "kind": "tool",
       "capability": "tool",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "invoke"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "load-and-probe"
-    },
-    {
-      "name": "dsh-network-settings",
-      "version": "0.3.3",
-      "source": "offline/npm/dsh-network-settings-0.3.3.tgz",
-      "source_sha256": "5fea490fa46b95e0874b9b3550053e4d44f5b41b77c124c76411514fb11c25c9",
-      "license": null,
-      "kind": "connector",
-      "capability": "network_diagnostics",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "invoke"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "connector-or-blocked"
-    },
-    {
-      "name": "@changfenhuang/dsh-genui",
-      "version": "0.11.1",
-      "source": "offline/catalog/changfenhuang-dsh-genui-0.11.1.tgz",
-      "source_sha256": "177af2419e50b0d1763d8298a00baa56cf888fe4bfff6a00e893e8ec51f5a34f",
-      "license": null,
-      "kind": "tool",
-      "capability": "tool",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "invoke"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "load-and-probe"
-    },
-    {
-      "name": "@a9i5k4/dsh-auto-memory",
-      "version": "3.1.7",
-      "source": "offline/catalog/a9i5k4-dsh-auto-memory-3.1.7.tgz",
-      "source_sha256": "df259f621671cd940aff07d401b182bd843c9ef0ee7630aca4678021909e015c",
-      "license": null,
-      "kind": "memory",
-      "capability": "automatic_memory",
       "loaded": false,
-      "disabled_reason": "首启强制向导弹窗（localStorage.tourDismissed 无法随包预置）+ 启动期访问 raw.githubusercontent/npm registry；记忆系统由 dsh-mnemon 提供",
+      "disabled_reason": null,
       "external_dependencies": [],
-      "data_level": "L3",
+      "data_level": "L2",
       "expected_surfaces": [
         "installed",
         "disabled_reason",
         "replacement_or_isolation"
       ],
       "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "memory-integration"
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "@deepseek-ai/schemastery",
+      "version": "3.20.1",
+      "source": "npm:@deepseek-ai/schemastery@3.20.1",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": false,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "disabled_reason",
+        "replacement_or_isolation"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
     },
     {
       "name": "@linxin666/dsh-client-ui-git-graph",
-      "version": "0.4.3",
-      "source": "offline/catalog/linxin666-dsh-client-ui-git-graph-0.4.3.tgz",
-      "source_sha256": "7e84a0059100d07c2b007f3afaea42fae9226490b5df622d710a8b7f8a65e419",
+      "version": "0.4.14",
+      "source": "npm:@linxin666/dsh-client-ui-git-graph@0.4.14",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "tool",
@@ -257,9 +891,9 @@
     },
     {
       "name": "@linxin666/dsh-client-ui-skill-explorer",
-      "version": "0.4.3",
-      "source": "offline/catalog/linxin666-dsh-client-ui-skill-explorer-0.4.3.tgz",
-      "source_sha256": "1294e7c5b547e196b69434b7381439b27a6b3c3bcf6e660d50be87775d665d17",
+      "version": "0.4.26",
+      "source": "npm:@linxin666/dsh-client-ui-skill-explorer@0.4.26",
+      "source_sha256": null,
       "license": null,
       "kind": "ui",
       "capability": "ui",
@@ -279,10 +913,32 @@
     },
     {
       "name": "@linxin666/dsh-client-ui-task-board",
-      "version": "0.4.3",
-      "source": "offline/catalog/linxin666-dsh-client-ui-task-board-0.4.3.tgz",
-      "source_sha256": "b86c49d153c61a928200b0b0c8f6182ed546e8cc063c57f22f944c5a11396025",
+      "version": "0.4.26",
+      "source": "npm:@linxin666/dsh-client-ui-task-board@0.4.26",
+      "source_sha256": null,
       "license": null,
+      "kind": "ui",
+      "capability": "ui",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "surface",
+        "invoke",
+        "restart"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "ui-surface"
+    },
+    {
+      "name": "@liustack/modlens",
+      "version": "3.26.5",
+      "source": "offline/catalog/liustack-modlens-3.26.5.tgz",
+      "source_sha256": "bb87d1a1d0b8aa1cf620da9df12d742f235d53d7a6a3e21e65ed8352aed50762",
+      "license": "MIT",
       "kind": "ui",
       "capability": "ui",
       "loaded": true,
@@ -304,9 +960,9 @@
       "version": "5.10.5",
       "source": "offline/catalog/liustack-modsearch-5.10.5.tgz",
       "source_sha256": "7c50d07785485e4b9f5fc86de2900f973adb740a0f36809de00fd6221aeeb0cc",
-      "license": null,
-      "kind": "tool",
-      "capability": "tool",
+      "license": "MIT",
+      "kind": "ui",
+      "capability": "ui",
       "loaded": true,
       "disabled_reason": null,
       "external_dependencies": [],
@@ -314,16 +970,18 @@
       "expected_surfaces": [
         "installed",
         "loaded",
-        "invoke"
+        "surface",
+        "invoke",
+        "restart"
       ],
       "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "load-and-probe"
+      "test_case": "ui-surface"
     },
     {
-      "name": "@liustack/modlens",
-      "version": "3.26.5",
-      "source": "offline/catalog/liustack-modlens-3.26.5.tgz",
-      "source_sha256": "bb87d1a1d0b8aa1cf620da9df12d742f235d53d7a6a3e21e65ed8352aed50762",
+      "name": "@michengai/dsh-agency-agents",
+      "version": "1.6.0",
+      "source": "npm:@michengai/dsh-agency-agents@1.6.0",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "tool",
@@ -341,9 +999,9 @@
     },
     {
       "name": "@nanmicoder/dsh-agent-teams",
-      "version": "0.1.21",
-      "source": "offline/catalog/nanmicoder-dsh-agent-teams-0.1.21.tgz",
-      "source_sha256": "c4d4a2658b7f6a88fe0ea5dac30dee9e9204bcdea73b50f262adbbb86988da3d",
+      "version": "0.1.34",
+      "source": "npm:@nanmicoder/dsh-agent-teams@0.1.34",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "tool",
@@ -361,9 +1019,9 @@
     },
     {
       "name": "@openviking/dsh-memory-plugin",
-      "version": "0.5.8",
-      "source": "offline/catalog/openviking-dsh-memory-plugin-0.5.8.tgz",
-      "source_sha256": "bbd26782e9c99bc28802a5f1ff2969453a595deb91da218b6b7b88a367c1352f",
+      "version": "1.0.5",
+      "source": "npm:@openviking/dsh-memory-plugin@1.0.5",
+      "source_sha256": null,
       "license": null,
       "kind": "memory",
       "capability": "openviking_memory",
@@ -382,21 +1040,21 @@
       "test_case": "memory-integration"
     },
     {
-      "name": "@steven-wu/dsh-cost-meter",
-      "version": "0.1.0-rc.3",
-      "source": "offline/catalog/steven-wu-dsh-cost-meter-0.1.0-rc.3.tgz",
-      "source_sha256": "261525a7a88ebe2e8f61dc366db603c03e79d2ce7e166852ce4a51d4a3ef7c2d",
+      "name": "@suifei/dsh-ai-team",
+      "version": "0.4.195",
+      "source": "npm:@suifei/dsh-ai-team@0.4.195",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "tool",
-      "loaded": false,
-      "disabled_reason": "dsh-cost-meter@1.7.39 较新",
+      "loaded": true,
+      "disabled_reason": null,
       "external_dependencies": [],
       "data_level": "L2",
       "expected_surfaces": [
         "installed",
-        "disabled_reason",
-        "replacement_or_isolation"
+        "loaded",
+        "invoke"
       ],
       "status_policy": "PASS_LOCAL_REQUIRED",
       "test_case": "load-and-probe"
@@ -424,11 +1082,33 @@
       "test_case": "memory-integration"
     },
     {
+      "name": "@workbench/client-ui",
+      "version": "4.0.0",
+      "source": "builtin",
+      "source_sha256": null,
+      "license": "Apache-2.0",
+      "kind": "workbench",
+      "capability": "strategy_domain_workbench",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "surface",
+        "invoke",
+        "restart"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "ui-surface"
+    },
+    {
       "name": "@wxg-prc-cpg/dsh-weknora",
       "version": "0.1.0",
       "source": "offline/catalog/wxg-prc-cpg-dsh-weknora-0.1.0.tgz",
       "source_sha256": "3c91233ab69944128c1cf0d3ed2c16ef77fbf33d397fafd5e1e3734037b687fe",
-      "license": null,
+      "license": "MIT",
       "kind": "memory",
       "capability": "memory",
       "loaded": true,
@@ -446,53 +1126,157 @@
       "test_case": "memory-integration"
     },
     {
-      "name": "dsh-auto-memory",
-      "version": "0.3.0",
-      "source": "offline/catalog/dsh-auto-memory-0.3.0.tgz",
-      "source_sha256": "2f264a6a1722f3778252ee0ed6110aaea60968e038877ec88ba348ee04ffe3f8",
+      "name": "@xmanrui/dsh-im",
+      "version": "5.14.1",
+      "source": "npm:@xmanrui/dsh-im@5.14.1",
+      "source_sha256": null,
       "license": null,
-      "kind": "memory",
-      "capability": "memory",
-      "loaded": false,
-      "disabled_reason": "@a9i5k4/dsh-auto-memory@3.1.7 较新",
+      "kind": "connector",
+      "capability": "connector",
+      "loaded": true,
+      "disabled_reason": null,
       "external_dependencies": [],
       "data_level": "L3",
       "expected_surfaces": [
         "installed",
-        "disabled_reason",
-        "replacement_or_isolation"
+        "loaded",
+        "invoke"
       ],
       "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "memory-integration"
+      "test_case": "connector-or-blocked"
     },
     {
-      "name": "dsh-artifacts",
-      "version": "0.1.1",
-      "source": "offline/catalog/dsh-artifacts-0.1.1.tgz",
-      "source_sha256": "f3b2c7479ad9fbe66ee096d5b12b717aa75adbc24613498110944f25fd9689c8",
-      "license": null,
-      "kind": "delivery",
-      "capability": "artifact_registry",
-      "loaded": false,
-      "disabled_reason": "0.2 升级适配：插件内 assertPeerCompatible 硬断言 @deepseek-ai/dsh-tools ^0.1.0-rc.6，在 0.2.0-rc.2 宿主上抛错拒绝激活；上游无更新版本（最新 0.1.1）。随包分发、默认不加载，待上游发布 0.2 兼容版后重评（reports/upgrade-0.2.0-rc.2/pluginload-report.json 为证据）。",
+      "name": "@ychris12138/dsh-usage-stats",
+      "version": "0.3.4",
+      "source": "offline/npm/ychris12138-dsh-usage-stats-0.3.4.tgz",
+      "source_sha256": "4cc5cd1296e99f3236390281c28b856d33fe47f16dbedc7c29edb12ce8e46a25",
+      "license": "MIT",
+      "kind": "ui",
+      "capability": "provider_balance_usage",
+      "loaded": true,
+      "disabled_reason": null,
       "external_dependencies": [],
       "data_level": "L2",
       "expected_surfaces": [
         "installed",
-        "disabled_reason",
-        "replacement_or_isolation"
+        "loaded",
+        "surface",
+        "invoke",
+        "restart"
       ],
       "status_policy": "PASS_LOCAL_REQUIRED",
       "test_case": "ui-surface"
     },
     {
-      "name": "dsh-background-agents",
-      "version": "0.9.12",
-      "source": "offline/catalog/dsh-background-agents-0.9.12.tgz",
-      "source_sha256": "8b836a06b062c5b7b77e8426eded38707aa7e5bef9462cf1e168f7525001f1d0",
+      "name": "@zseven-w/dsh-crew",
+      "version": "0.1.0-rc.15",
+      "source": "npm:@zseven-w/dsh-crew@0.1.0-rc.15",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
-      "capability": "background_jobs",
+      "capability": "tool",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "invoke"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "ds-bot",
+      "version": "0.4.13",
+      "source": "npm:ds-bot@0.4.13",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "invoke"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "dsh-agent-studio",
+      "version": "0.2.4",
+      "source": "npm:dsh-agent-studio@0.2.4",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "invoke"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "dsh-auto-memory",
+      "version": "1.13.0",
+      "source": "npm:dsh-auto-memory@1.13.0",
+      "source_sha256": null,
+      "license": null,
+      "kind": "memory",
+      "capability": "memory",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L3",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "invoke"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "memory-integration"
+    },
+    {
+      "name": "dsh-better-sidebar",
+      "version": "0.35.1",
+      "source": "npm:dsh-better-sidebar@0.35.1",
+      "source_sha256": null,
+      "license": null,
+      "kind": "ui",
+      "capability": "ui",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "surface",
+        "invoke",
+        "restart"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "ui-surface"
+    },
+    {
+      "name": "dsh-boot-suite",
+      "version": "2.16.19",
+      "source": "npm:dsh-boot-suite@2.16.19",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
       "loaded": true,
       "disabled_reason": null,
       "external_dependencies": [],
@@ -510,7 +1294,7 @@
       "version": "0.1.0-rc.17",
       "source": "offline/catalog/dsh-bridge-0.1.0-rc.17.tgz",
       "source_sha256": "f6fcbd2f99fbe408fa1eeb9a8a3fbbe74b7a3c2043d6324b9128176a551e774e",
-      "license": null,
+      "license": "MIT",
       "kind": "connector",
       "capability": "external_bridge",
       "loaded": true,
@@ -530,7 +1314,7 @@
       "version": "0.1.0",
       "source": "offline/catalog/dsh-browser-0.1.0.tgz",
       "source_sha256": "46817db073bd85e2e2aa97847a9b5fb07d30140c92605ce24e282be648b12570",
-      "license": null,
+      "license": "MIT",
       "kind": "connector",
       "capability": "browser_tools",
       "loaded": true,
@@ -549,9 +1333,9 @@
     },
     {
       "name": "dsh-builtin-browser",
-      "version": "0.1.22",
-      "source": "offline/catalog/dsh-builtin-browser-0.1.22.tgz",
-      "source_sha256": "9570c056a4af8747a8bc66ced8155c1d210d4a10dd0c0b0292e4600996ecdcac",
+      "version": "1.2.2",
+      "source": "npm:dsh-builtin-browser@1.2.2",
+      "source_sha256": null,
       "license": null,
       "kind": "connector",
       "capability": "browser_tools",
@@ -570,10 +1354,10 @@
       "test_case": "connector-or-blocked"
     },
     {
-      "name": "dsh-config-manager",
-      "version": "0.1.64",
-      "source": "offline/catalog/dsh-config-manager-0.1.64.tgz",
-      "source_sha256": "96e0a3842eedcc21e3ee7bfd9aeef14a1aaea819ff43010361728b29c75a9c61",
+      "name": "dsh-company",
+      "version": "0.7.0",
+      "source": "npm:dsh-company@0.7.0",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "tool",
@@ -590,10 +1374,30 @@
       "test_case": "load-and-probe"
     },
     {
-      "name": "dsh-computer-use",
-      "version": "0.3.1",
-      "source": "offline/catalog/dsh-computer-use-0.3.1.tgz",
-      "source_sha256": "7415f1a91a44fea7cc795c96d866468215f264c15e4ee446a7f65231d9324426",
+      "name": "dsh-config-manager",
+      "version": "0.15.0",
+      "source": "npm:dsh-config-manager@0.15.0",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "invoke"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "dsh-connect-workbuddy",
+      "version": "5.40.1",
+      "source": "npm:dsh-connect-workbuddy@5.40.1",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "tool",
@@ -611,9 +1415,9 @@
     },
     {
       "name": "dsh-context",
-      "version": "0.57.0",
-      "source": "offline/catalog/dsh-context-0.57.0.tgz",
-      "source_sha256": "9f9fa4735ea3d291003e61538855f90ea30a54a4e1136a544d87149bb78d27e1",
+      "version": "0.97.0",
+      "source": "npm:dsh-context@0.97.0",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "context_insight",
@@ -631,29 +1435,9 @@
     },
     {
       "name": "dsh-conversation-navigator",
-      "version": "0.2.10",
-      "source": "offline/catalog/dsh-conversation-navigator-0.2.10.tgz",
-      "source_sha256": "4fbf4b82a89374d5f90d03049fb69c4c6855702500345326d651b9d1fe3c61a5",
-      "license": null,
-      "kind": "tool",
-      "capability": "tool",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "invoke"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "load-and-probe"
-    },
-    {
-      "name": "dsh-deja",
-      "version": "0.21.2",
-      "source": "offline/catalog/dsh-deja-0.21.2.tgz",
-      "source_sha256": "2cf25b0359cc75b3e255b5635d4eec01879baa66a33543fca94d3e3c384134a0",
+      "version": "0.2.11",
+      "source": "npm:dsh-conversation-navigator@0.2.11",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "tool",
@@ -671,9 +1455,9 @@
     },
     {
       "name": "dsh-cost-meter",
-      "version": "1.7.39",
-      "source": "offline/catalog/dsh-cost-meter-1.7.39.tgz",
-      "source_sha256": "94f4fe528d163a375b2ef97e766c08c9c8500b5f1e3b60c2f132785e66697cea",
+      "version": "1.9.117",
+      "source": "npm:dsh-cost-meter@1.9.117",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "usage_and_cost",
@@ -690,10 +1474,52 @@
       "test_case": "load-and-probe"
     },
     {
+      "name": "dsh-deja",
+      "version": "0.21.2",
+      "source": "offline/catalog/dsh-deja-0.21.2.tgz",
+      "source_sha256": "2cf25b0359cc75b3e255b5635d4eec01879baa66a33543fca94d3e3c384134a0",
+      "license": "MIT",
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "invoke"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "dsh-docs-panel",
+      "version": "0.1.0",
+      "source": "offline/npm/dsh-docs-panel-0.1.0.tgz",
+      "source_sha256": "64d8ec42ae65a446060e7d67597430ad10636efd0e61b9192b7de953c7e39342",
+      "license": "MIT",
+      "kind": "ui",
+      "capability": "document_panel",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "surface",
+        "invoke",
+        "restart"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "ui-surface"
+    },
+    {
       "name": "dsh-doublecheck",
-      "version": "0.9.17",
-      "source": "offline/catalog/dsh-doublecheck-0.9.17.tgz",
-      "source_sha256": "b499296e8d412553d81396706626c2cdd7d9fefba7bdbed17266b092a54b40e6",
+      "version": "0.9.44",
+      "source": "npm:dsh-doublecheck@0.9.44",
+      "source_sha256": null,
       "license": null,
       "kind": "security",
       "capability": "dual_check",
@@ -711,12 +1537,34 @@
     },
     {
       "name": "dsh-excel-chat",
-      "version": "0.38.0",
-      "source": "offline/catalog/dsh-excel-chat-0.38.0.tgz",
-      "source_sha256": "15938d918d408ce1cd3ddb4f3d2a6decf5c250957ab8f29ecaa1f796c3cba228",
+      "version": "0.46.0",
+      "source": "npm:dsh-excel-chat@0.46.0",
+      "source_sha256": null,
       "license": null,
       "kind": "delivery",
       "capability": "delivery",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "surface",
+        "invoke",
+        "restart"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "ui-surface"
+    },
+    {
+      "name": "dsh-excel-panel",
+      "version": "0.6.1",
+      "source": "offline/npm/dsh-excel-panel-0.6.1.tgz",
+      "source_sha256": "a60a90c605a7598d66e68f9a4a4c308981ffd4c74bda9308200937516877ad69",
+      "license": "MIT",
+      "kind": "ui",
+      "capability": "spreadsheet_panel",
       "loaded": true,
       "disabled_reason": null,
       "external_dependencies": [],
@@ -736,7 +1584,7 @@
       "version": "0.1.3",
       "source": "offline/catalog/dsh-file-drop-0.1.3.tgz",
       "source_sha256": "bb69ab69222ab6cf3269aa6e64f3c8e70eb3155ab8d2fc774cf6dc9c24540b99",
-      "license": null,
+      "license": "BSD-3-Clause",
       "kind": "connector",
       "capability": "file_intake",
       "loaded": true,
@@ -752,11 +1600,11 @@
       "test_case": "connector-or-blocked"
     },
     {
-      "name": "dsh-find-plugin",
-      "version": "0.4.0",
-      "source": "offline/catalog/dsh-find-plugin-0.4.0.tgz",
-      "source_sha256": "39fc2dfd519b53bc71c9d4fb8cb7faa678d2c14ffb77c6df38daf0eedf0b56a0",
-      "license": null,
+      "name": "dsh-git-graph",
+      "version": "0.1.6",
+      "source": "offline/catalog/dsh-git-graph-0.1.6.tgz",
+      "source_sha256": "3c068e8dec119bd3d45fee364ddc9a3b7de2fa8e788b0eed793ff29b2a4b42fc",
+      "license": "MIT",
       "kind": "ui",
       "capability": "ui",
       "loaded": true,
@@ -774,51 +1622,33 @@
       "test_case": "ui-surface"
     },
     {
-      "name": "dsh-git-graph",
-      "version": "0.1.6",
-      "source": "offline/catalog/dsh-git-graph-0.1.6.tgz",
-      "source_sha256": "3c068e8dec119bd3d45fee364ddc9a3b7de2fa8e788b0eed793ff29b2a4b42fc",
-      "license": null,
-      "kind": "tool",
-      "capability": "tool",
-      "loaded": false,
-      "disabled_reason": "@linxin666/dsh-client-ui-git-graph@0.4.3 较新",
-      "external_dependencies": [],
-      "data_level": "L2",
+      "name": "dsh-github-intelligence",
+      "version": "2.9.0",
+      "source": "offline/catalog/dsh-github-intelligence-2.9.0.tgz",
+      "source_sha256": "d2b817740452d8fd2b8f31434c6f4a20e5ab7c1e999ed307f3e18bc44f2730b6",
+      "license": "MIT",
+      "kind": "connector",
+      "capability": "connector",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [
+        "github_token"
+      ],
+      "data_level": "L3",
       "expected_surfaces": [
         "installed",
-        "disabled_reason",
-        "replacement_or_isolation"
+        "loaded",
+        "invoke"
       ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "load-and-probe"
-    },
-    {
-      "name": "dsh-genui",
-      "version": "0.2.1",
-      "source": "offline/catalog/dsh-genui-0.2.1.tgz",
-      "source_sha256": "fbbe9c988977bd08c7e40c3b30f10b6bb1941785b65a04f895a0b0380912aa1b",
-      "license": null,
-      "kind": "tool",
-      "capability": "tool",
-      "loaded": false,
-      "disabled_reason": "@changfenhuang/dsh-genui@0.11.1 较新",
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "disabled_reason",
-        "replacement_or_isolation"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "load-and-probe"
+      "status_policy": "PASS_LIVE_OR_BLOCKED_EXTERNAL",
+      "test_case": "connector-or-blocked"
     },
     {
       "name": "dsh-github-workbench",
       "version": "0.3.0",
       "source": "offline/catalog/dsh-github-workbench-0.3.0.tgz",
       "source_sha256": "5416dbb1d3bfcaf2581c48e9df8d3e9d7abadb1aec44573e54906b7c6502c0b2",
-      "license": null,
+      "license": "MIT",
       "kind": "connector",
       "capability": "connector",
       "loaded": true,
@@ -836,55 +1666,31 @@
       "test_case": "connector-or-blocked"
     },
     {
-      "name": "dsh-github-intelligence",
-      "version": "2.9.0",
-      "source": "offline/catalog/dsh-github-intelligence-2.9.0.tgz",
-      "source_sha256": "d2b817740452d8fd2b8f31434c6f4a20e5ab7c1e999ed307f3e18bc44f2730b6",
+      "name": "dsh-image-gen",
+      "version": "0.13.0",
+      "source": "npm:dsh-image-gen@0.13.0",
+      "source_sha256": null,
       "license": null,
-      "kind": "connector",
-      "capability": "connector",
+      "kind": "tool",
+      "capability": "tool",
       "loaded": true,
       "disabled_reason": null,
-      "external_dependencies": [
-        "github_token"
-      ],
+      "external_dependencies": [],
       "data_level": "L3",
       "expected_surfaces": [
         "installed",
         "loaded",
         "invoke"
       ],
-      "status_policy": "PASS_LIVE_OR_BLOCKED_EXTERNAL",
-      "test_case": "connector-or-blocked"
-    },
-    {
-      "name": "dsh-im",
-      "version": "1.0.5",
-      "source": "offline/catalog/dsh-im-1.0.5.tgz",
-      "source_sha256": "23875de57a006a5442cc1585071fc7c0e4d5b1dbd782230a31aa8f5c758f9380",
-      "license": null,
-      "kind": "connector",
-      "capability": "connector",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [
-        "im_credentials"
-      ],
-      "data_level": "L3",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "invoke"
-      ],
-      "status_policy": "PASS_LIVE_OR_BLOCKED_EXTERNAL",
-      "test_case": "connector-or-blocked"
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
     },
     {
       "name": "dsh-inspiration-deck-workshop",
       "version": "0.1.1",
       "source": "offline/catalog/dsh-inspiration-deck-workshop-0.1.1.tgz",
       "source_sha256": "b18b1cc0c6c7a90c642f949816df8a8da4935f251efabed882636cd774b4a7db",
-      "license": null,
+      "license": "MIT",
       "kind": "delivery",
       "capability": "delivery",
       "loaded": true,
@@ -906,7 +1712,7 @@
       "version": "0.19.16",
       "source": "offline/catalog/dsh-lark-bot-0.19.16.tgz",
       "source_sha256": "924ca66bb8561f2cf6d8201d94fa5586330a06fafb1df84ccb5ea5afdf6c78ef",
-      "license": null,
+      "license": "AGPL-3.0",
       "kind": "connector",
       "capability": "connector",
       "loaded": true,
@@ -924,32 +1730,30 @@
       "test_case": "connector-or-blocked"
     },
     {
-      "name": "dsh-mcp-lens",
-      "version": "0.1.0-rc.9",
-      "source": "offline/catalog/dsh-mcp-lens-0.1.0-rc.9.tgz",
-      "source_sha256": "a8e4bf8389d0107379c13c845feb3c7c0c26d4aa3312391640e1fed074d39dbc",
+      "name": "dsh-leader-agent",
+      "version": "0.12.0",
+      "source": "npm:dsh-leader-agent@0.12.0",
+      "source_sha256": null,
       "license": null,
-      "kind": "connector",
-      "capability": "mcp_diagnostics",
+      "kind": "tool",
+      "capability": "tool",
       "loaded": true,
       "disabled_reason": null,
-      "external_dependencies": [
-        "mcp_server"
-      ],
+      "external_dependencies": [],
       "data_level": "L2",
       "expected_surfaces": [
         "installed",
         "loaded",
         "invoke"
       ],
-      "status_policy": "PASS_LIVE_OR_BLOCKED_EXTERNAL",
-      "test_case": "connector-or-blocked"
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
     },
     {
       "name": "dsh-library",
-      "version": "0.2.16",
-      "source": "offline/catalog/dsh-library-0.2.16.tgz",
-      "source_sha256": "9c9079b44a472d8ae4bca88c0af451402ae9420e0eeb74a4b2ca946807632e36",
+      "version": "0.4.7",
+      "source": "npm:dsh-library@0.4.7",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "tool",
@@ -967,9 +1771,9 @@
     },
     {
       "name": "dsh-mnemon",
-      "version": "0.5.16",
-      "source": "offline/catalog/dsh-mnemon-0.5.16.tgz",
-      "source_sha256": "0ef81f4827fb52265c41f04c5a572d44933b975a456ab9111ac81f0bb490f3b9",
+      "version": "0.5.72",
+      "source": "npm:dsh-mnemon@0.5.72",
+      "source_sha256": null,
       "license": null,
       "kind": "memory",
       "capability": "three_tier_memory_control_plane",
@@ -986,55 +1790,11 @@
       "test_case": "memory-integration"
     },
     {
-      "name": "dsh-notifier",
-      "version": "0.13.1",
-      "source": "offline/catalog/dsh-notifier-0.13.1.tgz",
-      "source_sha256": "bd8b3424226424d63a5540579c407fa05ba30d446c8942c2c7e0f28e1aa683f3",
-      "license": null,
-      "kind": "connector",
-      "capability": "notification_channels",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [
-        "notification_channel"
-      ],
-      "data_level": "L3",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "invoke"
-      ],
-      "status_policy": "PASS_LIVE_OR_BLOCKED_EXTERNAL",
-      "test_case": "connector-or-blocked"
-    },
-    {
-      "name": "dsh-paperclip",
-      "version": "0.2.5",
-      "source": "offline/catalog/dsh-paperclip-0.2.5.tgz",
-      "source_sha256": "e676a37075ff0c3b96bea5c6d6973114cc6aef1030fa03342bd09ae1545e82a2",
-      "license": null,
-      "kind": "delivery",
-      "capability": "delivery",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "surface",
-        "invoke",
-        "restart"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "ui-surface"
-    },
-    {
       "name": "dsh-plugin-vetting",
       "version": "0.5.6",
       "source": "offline/catalog/dsh-plugin-vetting-0.5.6.tgz",
       "source_sha256": "4b49dcc8860879a32ca4cfdc21d847473acd4d08b2f2d69bdc6977cf0a370db8",
-      "license": null,
+      "license": "MIT",
       "kind": "ui",
       "capability": "plugin_security_review",
       "loaded": true,
@@ -1052,11 +1812,35 @@
       "test_case": "ui-surface"
     },
     {
+      "name": "dsh-pocket",
+      "version": "2.10.6",
+      "source": "offline/catalog/dsh-pocket-2.10.6.tgz",
+      "source_sha256": "3f611b8115d09bf4ed803378bc2e1b81547f7988dbd29c2d1fe241b411f12055",
+      "license": "GPL-2.0",
+      "kind": "ui",
+      "capability": "ui",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [
+        "network_optional"
+      ],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "surface",
+        "invoke",
+        "restart"
+      ],
+      "status_policy": "PASS_LIVE_OR_BLOCKED_EXTERNAL",
+      "test_case": "ui-surface"
+    },
+    {
       "name": "dsh-ppt",
       "version": "0.5.0",
       "source": "offline/catalog/dsh-ppt-0.5.0.tgz",
       "source_sha256": "a1b610d79dc11224d6e11fb4d1741df4a66f70a20184b9ba0d62def34e3031a5",
-      "license": null,
+      "license": "MIT",
       "kind": "delivery",
       "capability": "presentation_delivery",
       "loaded": true,
@@ -1078,7 +1862,7 @@
       "version": "0.11.14",
       "source": "offline/catalog/dsh-pr-board-0.11.14.tgz",
       "source_sha256": "5f6c3e71227c8b52070657fa580564f94a29609f27e896079c8d2b7f52e148f9",
-      "license": null,
+      "license": "MIT",
       "kind": "ui",
       "capability": "pull_request_board",
       "loaded": true,
@@ -1096,54 +1880,10 @@
       "test_case": "ui-surface"
     },
     {
-      "name": "dsh-pocket",
-      "version": "2.10.6",
-      "source": "offline/catalog/dsh-pocket-2.10.6.tgz",
-      "source_sha256": "3f611b8115d09bf4ed803378bc2e1b81547f7988dbd29c2d1fe241b411f12055",
-      "license": null,
-      "kind": "tool",
-      "capability": "tool",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [
-        "network_optional"
-      ],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "invoke"
-      ],
-      "status_policy": "PASS_LIVE_OR_BLOCKED_EXTERNAL",
-      "test_case": "load-and-probe"
-    },
-    {
-      "name": "dsh-sentry",
-      "version": "0.1.0",
-      "source": "offline/catalog/dsh-sentry-0.1.0.tgz",
-      "source_sha256": "079bbcb149b2290e23264cff5f4e84b5f12fd2e0cd47550a77da0f10d7c6eb5c",
-      "license": null,
-      "kind": "security",
-      "capability": "error_monitoring",
-      "loaded": false,
-      "disabled_reason": "未配置 SENTRY_AUTH_TOKEN 时阻塞离线启动；需要时可显式启用",
-      "external_dependencies": [
-        "sentry_auth_token"
-      ],
-      "data_level": "L3",
-      "expected_surfaces": [
-        "installed",
-        "disabled_reason",
-        "replacement_or_isolation"
-      ],
-      "status_policy": "PASS_LIVE_OR_BLOCKED_EXTERNAL",
-      "test_case": "load-and-probe"
-    },
-    {
-      "name": "dsh-smooth-stream",
-      "version": "0.6.1",
-      "source": "offline/catalog/dsh-smooth-stream-0.6.1.tgz",
-      "source_sha256": "4b8e6474d6c87eba82229f1e8ded489725a9d167e227c46c060bfc2e793140ca",
+      "name": "dsh-remote",
+      "version": "2.0.1",
+      "source": "npm:dsh-remote@2.0.1",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "tool",
@@ -1161,9 +1901,9 @@
     },
     {
       "name": "dsh-skill-picker",
-      "version": "0.5.11",
-      "source": "offline/catalog/dsh-skill-picker-0.5.11.tgz",
-      "source_sha256": "6e23eee6af6bf25f75762d0c70d82bccfb0eb97425c957e48cfa05f4a7906585",
+      "version": "0.5.29",
+      "source": "npm:dsh-skill-picker@0.5.29",
+      "source_sha256": null,
       "license": null,
       "kind": "ui",
       "capability": "skill_center",
@@ -1182,32 +1922,10 @@
       "test_case": "ui-surface"
     },
     {
-      "name": "dsh-sonarqube",
-      "version": "0.1.0",
-      "source": "offline/catalog/dsh-sonarqube-0.1.0.tgz",
-      "source_sha256": "fc3a82c2a86ed08db31b041185b9dbf7de09751a9803abf0300194a5e4aef332",
-      "license": null,
-      "kind": "security",
-      "capability": "code_quality",
-      "loaded": false,
-      "disabled_reason": "未配置 SONARQUBE_URL 时阻塞离线启动；需要时可显式启用",
-      "external_dependencies": [
-        "sonarqube_url"
-      ],
-      "data_level": "L3",
-      "expected_surfaces": [
-        "installed",
-        "disabled_reason",
-        "replacement_or_isolation"
-      ],
-      "status_policy": "PASS_LIVE_OR_BLOCKED_EXTERNAL",
-      "test_case": "load-and-probe"
-    },
-    {
-      "name": "dsh-translate",
-      "version": "0.2.16",
-      "source": "offline/catalog/dsh-translate-0.2.16.tgz",
-      "source_sha256": "49230471a9fbf287cfb53c4eca0c44ecfb446dcb2f5e09555ddbf4a68feb316c",
+      "name": "dsh-smooth-stream",
+      "version": "0.8.0",
+      "source": "npm:dsh-smooth-stream@0.8.0",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "tool",
@@ -1224,10 +1942,52 @@
       "test_case": "load-and-probe"
     },
     {
+      "name": "dsh-translate",
+      "version": "0.3.17",
+      "source": "npm:dsh-translate@0.3.17",
+      "source_sha256": null,
+      "license": null,
+      "kind": "tool",
+      "capability": "tool",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "invoke"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "load-and-probe"
+    },
+    {
+      "name": "dsh-undo-savepoint",
+      "version": "0.4.9",
+      "source": "offline/npm/dsh-undo-savepoint-0.4.9.tgz",
+      "source_sha256": "b993f64da90b6c7a0e7a65ac2a87273d9d8b512061cfee542aecbb3f46a9b668",
+      "license": "MIT",
+      "kind": "ui",
+      "capability": "snapshot_restore",
+      "loaded": true,
+      "disabled_reason": null,
+      "external_dependencies": [],
+      "data_level": "L2",
+      "expected_surfaces": [
+        "installed",
+        "loaded",
+        "surface",
+        "invoke",
+        "restart"
+      ],
+      "status_policy": "PASS_LOCAL_REQUIRED",
+      "test_case": "ui-surface"
+    },
+    {
       "name": "dsh-univer-office",
-      "version": "0.3.5",
-      "source": "offline/catalog/dsh-univer-office-0.3.5.tgz",
-      "source_sha256": "4d31430f522880b0501b713e57f0b6c97d4d26e4838b53bdd2ba6193d9d85071",
+      "version": "0.8.0",
+      "source": "npm:dsh-univer-office@0.8.0",
+      "source_sha256": null,
       "license": null,
       "kind": "delivery",
       "capability": "delivery",
@@ -1246,10 +2006,10 @@
       "test_case": "ui-surface"
     },
     {
-      "name": "billion-context",
-      "version": "0.1.158",
-      "source": "offline/catalog/billion-context-0.1.158.tgz",
-      "source_sha256": "6076e9072699c2750a6c5b93bfc9d20b02ae47f5f746184ea3c96f348eb65c5b",
+      "name": "dsh-whale-widget",
+      "version": "0.4.2",
+      "source": "npm:dsh-whale-widget@0.4.2",
+      "source_sha256": null,
       "license": null,
       "kind": "tool",
       "capability": "tool",
@@ -1264,90 +2024,6 @@
       ],
       "status_policy": "PASS_LOCAL_REQUIRED",
       "test_case": "load-and-probe"
-    },
-    {
-      "name": "@shaoshi/dshscan",
-      "version": "0.5.0",
-      "source": "offline/catalog/shaoshi-dshscan-0.5.0.tgz",
-      "source_sha256": "db62d1fb00272fd174cd6d8650a432a25a16103ec11b4f1a4bc78d6c31d70dc5",
-      "license": null,
-      "kind": "security",
-      "capability": "security",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "invoke"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "load-and-probe"
-    },
-    {
-      "name": "pi2dsh",
-      "version": "0.25.2",
-      "source": "offline/npm/pi2dsh-0.25.2.tgz",
-      "source_sha256": "2b41c9eb6f02293fe7290e22386ac8c9a526e04e895e003b99c58647d66e92f2",
-      "license": null,
-      "kind": "tool",
-      "capability": "tool",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "invoke"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "load-and-probe"
-    },
-    {
-      "name": "dsh-better-sidebar",
-      "version": "0.21.1",
-      "source": "offline/catalog/dsh-better-sidebar-0.21.1.tgz",
-      "source_sha256": "d0960735a41b0c3db478b93a8e0b0319ffab0cc0c82995df9d3d26e4ca692580",
-      "license": null,
-      "kind": "ui",
-      "capability": "ui",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "surface",
-        "invoke",
-        "restart"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "ui-surface"
-    },
-    {
-      "name": "dsh-plugin",
-      "version": "1.4.8",
-      "source": "offline/npm/dsh-plugin-1.4.8.tgz",
-      "source_sha256": "940cabbf82c8422d80f216519117aec1337d6a77a7204e5cb9265ae4e7b271e5",
-      "license": null,
-      "kind": "ui",
-      "capability": "plugin_center",
-      "loaded": true,
-      "disabled_reason": null,
-      "external_dependencies": [],
-      "data_level": "L2",
-      "expected_surfaces": [
-        "installed",
-        "loaded",
-        "surface",
-        "invoke",
-        "restart"
-      ],
-      "status_policy": "PASS_LOCAL_REQUIRED",
-      "test_case": "ui-surface"
     }
   ],
   "skills": {
@@ -4470,7 +5146,7 @@
         "id": "mnemon-native",
         "package": "dsh-mnemon-provider-mnemon-native",
         "installed": true,
-        "version": "0.5.5",
+        "version": "0.5.13",
         "capabilities": [
           "create",
           "read",
@@ -4490,7 +5166,7 @@
         "id": "openviking",
         "package": "dsh-mnemon-provider-openviking",
         "installed": true,
-        "version": "0.5.6",
+        "version": "0.5.14",
         "capabilities": [
           "create",
           "read",
@@ -4512,7 +5188,7 @@
         "id": "honcho",
         "package": "dsh-mnemon-provider-honcho",
         "installed": true,
-        "version": "0.5.4",
+        "version": "0.5.8",
         "capabilities": [
           "create",
           "read",
@@ -4534,7 +5210,7 @@
         "id": "mem0",
         "package": "dsh-mnemon-provider-mem0",
         "installed": true,
-        "version": "0.5.4",
+        "version": "0.5.8",
         "capabilities": [
           "create",
           "read",
@@ -4555,7 +5231,7 @@
         "id": "hindsight",
         "package": "dsh-mnemon-provider-hindsight",
         "installed": true,
-        "version": "0.5.4",
+        "version": "0.5.11",
         "capabilities": [
           "create",
           "read",
@@ -4576,7 +5252,7 @@
         "id": "holographic",
         "package": "dsh-mnemon-provider-holographic",
         "installed": true,
-        "version": "0.5.4",
+        "version": "0.5.12",
         "capabilities": [
           "create",
           "read",
@@ -4594,7 +5270,7 @@
         "id": "retaindb",
         "package": "dsh-mnemon-provider-retaindb",
         "installed": true,
-        "version": "0.5.4",
+        "version": "0.5.10",
         "capabilities": [
           "create",
           "read",
@@ -4616,7 +5292,7 @@
         "id": "byterover",
         "package": "dsh-mnemon-provider-byterover",
         "installed": true,
-        "version": "0.5.4",
+        "version": "0.5.13",
         "capabilities": [
           "status",
           "query",
@@ -4635,7 +5311,7 @@
         "id": "supermemory",
         "package": "dsh-mnemon-provider-supermemory",
         "installed": true,
-        "version": "0.5.4",
+        "version": "0.5.9",
         "capabilities": [
           "create",
           "read",

@@ -149,8 +149,14 @@ function controlKey(control) {
 async function collectControls(page) {
   return page.locator('button, a[href], input, select, textarea, [role="button"], [role="tab"], [role="switch"]').evaluateAll((nodes) => {
     const clean = (value) => String(value || '').replace(/\s+/g, ' ').trim();
+    const modal = [...document.querySelectorAll('[role="dialog"], [aria-modal="true"]')].find((node) => {
+      const style = getComputedStyle(node);
+      const rect = node.getBoundingClientRect();
+      return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 1 && rect.height > 1;
+    }) || null;
     return nodes
       .filter((node) => {
+        if (modal && !modal.contains(node)) return false;
         const style = getComputedStyle(node);
         const rect = node.getBoundingClientRect();
         return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 1 && rect.height > 1;
@@ -189,20 +195,63 @@ async function bodyText(page) {
   return (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
 }
 
-async function dismissFirstRun(page) {
-  for (const label of ['关闭提示', '知道了', '跳过向导', '保留当前显示', '开启简化显示', '稍后配置', '暂不开启']) {
-    try {
-      const target = page.getByText(label, { exact: false }).first();
-      if (await target.isVisible({ timeout: 700 })) {
-        await target.click({ timeout: 1500 });
-        await sleep(250);
-      }
-    } catch {
-      // Optional first-run prompts.
+async function skipBootSplash(page, timeoutMs = 15000) {
+  await page.waitForTimeout(400);
+  if (!(await page.locator('#dsh-startup-root').count().catch(() => 0))) return null;
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const root = page.locator('#dsh-startup-root');
+    if (!(await root.count().catch(() => 0))) return true;
+    const skip = page.locator('#dsh-startup-root .dsu-skip').first();
+    if (await skip.isVisible().catch(() => false)) {
+      await skip.click({ timeout: 2500 }).catch(() => {});
+    } else {
+      await page.keyboard.press('Escape').catch(() => {});
     }
+    const gone = await page
+      .waitForFunction(() => !document.getElementById('dsh-startup-root'), null, { timeout: 3500 })
+      .then(() => true)
+      .catch(() => false);
+    if (gone) return true;
+    await page.waitForTimeout(250);
   }
+  return false;
+}
+async function ensureClassicShell(target) {
+  const workbench = target.getByText('⟡ 工作台', { exact: false }).first();
+  if (await workbench.isVisible({ timeout: 1200 }).catch(() => false)) return true;
+  const account = target.locator('button.bt-account[aria-label="账户"]:visible').last();
+  if (!(await account.isVisible({ timeout: 2500 }).catch(() => false))) return false;
+  await account.click({ timeout: 3000 }).catch(() => {});
+  await target.waitForTimeout(300);
+  const classic = target.getByText(/经典 Agent 模式|Classic Agent mode/).first();
+  if (!(await classic.isVisible({ timeout: 2500 }).catch(() => false))) return false;
+  await classic.click({ timeout: 3500 }).catch(() => {});
+  await workbench.waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
+  return workbench.isVisible({ timeout: 1500 }).catch(() => false);
 }
 
+async function dismissFirstRun(page) {
+  const boot = await skipBootSplash(page);
+  const botSurface = (await page.locator('button.bt-account[aria-label="账户"]:visible').count().catch(() => 0)) > 0;
+  const closePrompts = async () => {
+    for (const label of ['关闭提示', '知道了', '跳过向导', '跳过', '保留当前显示', '开启简化显示', '稍后配置', '暂不开启', '暂不启用']) {
+      try {
+        const target = page.getByText(label, { exact: false }).first();
+        if (await target.isVisible({ timeout: 700 })) {
+          await target.click({ timeout: 1500 });
+          await sleep(250);
+        }
+      } catch {
+        // Optional first-run prompts.
+      }
+    }
+  };
+  await closePrompts();
+  const classic = await ensureClassicShell(page);
+  await closePrompts();
+  return { boot, botSurface, classic };
+}
 async function clickModuleEntry(page, module) {
   const labels = [module.sidebar_label, module.label, module.entry?.text].filter(Boolean);
   for (const label of labels) {
@@ -225,11 +274,25 @@ async function clickModuleEntry(page, module) {
       }
     }
   }
+  if (module.id === 'settings') {
+    const accountMenu = page.locator('button[aria-label="账号菜单"]:visible').last();
+    if (await accountMenu.isVisible().catch(() => false)) {
+      await accountMenu.click({ timeout: Math.min(TIMEOUT, 3000) }).catch(() => {});
+      await sleep(300);
+      const settingsItem = page.getByRole('menuitem', { name: /^设置/ }).first();
+      if (await settingsItem.isVisible({ timeout: 1500 }).catch(() => false)) {
+        await settingsItem.click({ timeout: Math.min(TIMEOUT, 3000) });
+        await sleep(700);
+        return true;
+      }
+    }
+  }
   return false;
 }
 
 async function clickReadOnlyAction(page, action, matched) {
   if (!matched.length || action.tier !== 'local') return { attempted: false, reason: 'not-local-or-not-visible' };
+  if (action.kind === 'navigate' || action.id.endsWith('.open')) return { attempted: false, reason: 'module-open-already-verified' };
   const readOnly = !action.write && !action.output && !action.persistence && !['form_submit', 'file_upload', 'restore'].includes(action.kind);
   if (!readOnly) return { attempted: false, reason: 'write-action-requires---mutate' };
   if (['fill', 'compose_submit'].includes(action.kind) && action.input) {
@@ -244,14 +307,41 @@ async function clickReadOnlyAction(page, action, matched) {
     if (!(await select.count())) return { attempted: false, reason: 'select-not-visible' };
     return { attempted: true, effect: 'select-visible' };
   }
-  const first = matched[0];
-  const text = first.ariaLabel || first.label || first.text;
-  if (!text) return { attempted: false, reason: 'control-without-label' };
-  const locator = page.getByText(text, { exact: true }).first();
-  if (!(await locator.isVisible({ timeout: 800 }).catch(() => false))) return { attempted: false, reason: 'locator-not-visible' };
-  await locator.click({ timeout: TIMEOUT });
-  await sleep(450);
-  return { attempted: true, effect: 'clicked', label: text };
+  const selectors = (action.selectors || []).map(normalize).filter(Boolean);
+  const dialog = page.locator('[role="dialog"]:visible, [aria-modal="true"]:visible').last();
+  const scope = (await dialog.count().catch(() => 0)) ? dialog : page;
+  const ranked = [...matched].sort((a, b) => {
+    const aExact = selectors.some((s) => normalize(a.label) === s || normalize(a.ariaLabel) === s || normalize(a.text) === s) ? 1 : 0;
+    const bExact = selectors.some((s) => normalize(b.label) === s || normalize(b.ariaLabel) === s || normalize(b.text) === s) ? 1 : 0;
+    return bExact - aExact;
+  });
+  for (const item of ranked) {
+    const text = item.ariaLabel || item.label || item.text;
+    if (!text) continue;
+    const locators = [
+      scope.getByRole('button', { name: text, exact: true }),
+      scope.getByRole('tab', { name: text, exact: true }),
+      scope.getByRole('menuitem', { name: text, exact: true }),
+      scope.getByText(text, { exact: true }),
+    ];
+    for (const locator of locators) {
+      const count = await locator.count().catch(() => 0);
+      for (let i = count - 1; i >= 0; i--) {
+        const candidate = locator.nth(i);
+        if (!(await candidate.isVisible().catch(() => false))) continue;
+        if (!(await candidate.isEnabled().catch(() => true))) continue;
+        try {
+          await candidate.scrollIntoViewIfNeeded().catch(() => {});
+          await candidate.click({ timeout: Math.min(TIMEOUT, 3000) });
+          await sleep(350);
+          return { attempted: true, effect: 'clicked', label: text, matchedIndex: i, matchedCount: count };
+        } catch {
+          // Try the next exact, visible locator.
+        }
+      }
+    }
+  }
+  return { attempted: false, reason: 'no-clickable-exact-locator', labels: ranked.map((item) => item.ariaLabel || item.label || item.text).filter(Boolean).slice(0, 6) };
 }
 
 async function inspectWorkbenchApi(page) {
@@ -299,7 +389,10 @@ page.on('requestfailed', (request) => {
 try {
   await page.goto(URL_ARG, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await sleep(7000);
-  await dismissFirstRun(page);
+  const initialSurface = await dismissFirstRun(page);
+  check('shell.boot-suite.skip', initialSurface.boot !== false, initialSurface.boot === null ? 'boot splash not shown' : 'boot splash skipped', 'local');
+  check('ds-bot.bot-surface', initialSurface.botSurface, initialSurface.botSurface ? 'DS Bot surface rendered' : 'DS Bot surface not rendered', 'local');
+  check('ds-bot.classic-mode', initialSurface.classic, initialSurface.classic ? 'classic DSH shell restored' : 'classic DSH shell unavailable', 'local');
   await page.screenshot({ path: path.join(SHOTS, 'shell-home.png') });
   check('shell.load', true, 'main shell loaded');
   check('shell.welcome-modal', !(await bodyText(page)).includes('内测声明'), 'welcome notice must not block the shell');
@@ -320,6 +413,19 @@ try {
     await sleep(12000);
     await dismissFirstRun(page);
     moduleResult.opened = await clickModuleEntry(page, module);
+    if (moduleResult.opened) await dismissFirstRun(page);
+    if (!moduleResult.opened && module.optional === true) {
+      moduleResult.skipped = true;
+      moduleResult.skip_reason = module.unavailable_reason || 'optional module dependency unavailable';
+      const skippedShot = `${module.id}.png`;
+      await page.screenshot({ path: path.join(SHOTS, skippedShot), fullPage: false });
+      moduleResult.screenshot = path.posix.join('reports/shell-audit/shots', skippedShot);
+      moduleResult.text_sample = (await bodyText(page)).slice(0, 1200);
+      result.modules.push(moduleResult);
+      result.conditional.push({ module: module.id, reason: moduleResult.skip_reason });
+      console.log(`[shell-verify] module=${module.id} skipped=${moduleResult.skip_reason}`);
+      continue;
+    }
     check(`module.${module.id}.open`, moduleResult.opened, moduleResult.opened ? 'entry clicked' : 'entry not found', module.tier);
     if (moduleResult.opened) {
       const expected = MODULE_READY_TEXT[module.id] || [];
@@ -428,6 +534,20 @@ try {
   if (!KEEP_OPEN) await browser.close();
 }
 
+function redactEvidenceText(value) {
+  return String(value ?? '')
+    .replace(/cookie:\s*[^\r\n]+/gi, 'cookie: [REDACTED]')
+    .replace(/dsh-auth-[A-Za-z0-9._-]+=[^;\s"']+/g, 'dsh-auth-[REDACTED]')
+    .replace(/token=[^&\s"']+/gi, 'token=***')
+    .replace(/Bearer\s+[A-Za-z0-9._~-]+/gi, 'Bearer ***');
+}
+for (const item of result.checks) {
+  item.note = redactEvidenceText(item.note);
+  item.detail = redactEvidenceText(item.detail);
+}
+for (const key of ['console_errors', 'page_errors', 'network_failures']) {
+  if (Array.isArray(result[key])) result[key] = result[key].map(redactEvidenceText);
+}
 const total = result.checks.length;
 const passed = result.checks.filter((item) => item.pass).length;
 const localFailures = result.checks.filter((item) => !item.pass && item.tier === 'local');

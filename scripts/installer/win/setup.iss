@@ -4,7 +4,7 @@
 ; Agent 按 U14 实构建后固化；本文件为基线模板（F1/F11 的载体）
 
 #define MyAppName "PiDSH Nexus"
-#define MyAppVersion "3.0.0"
+#define MyAppVersion "4.0.0"
 #define MyAppExeName "UniversalWorkbench"
 
 [Setup]
@@ -21,7 +21,7 @@ DefaultGroupName={#MyAppName}
 ;   DefaultDirName={autopf}\UniversalWorkbench 一字不改。多用户本就是 PRD §4 的非目标。
 PrivilegesRequired=lowest
 OutputDir=..\..\..\installer-output
-OutputBaseFilename=UniversalWorkbench-Setup
+OutputBaseFilename=UniversalWorkbench-Setup-4.0.0-dev12
 SetupIconFile=..\..\..\src-tauri\icons\icon.ico
 Compression=zip
 SolidCompression=no
@@ -38,18 +38,15 @@ ArchitecturesInstallIn64BitMode=x64compatible
 
 [Files]
 Source: "..\..\..\src-tauri\target\release\universal-workbench.exe"; DestDir: "{app}"; DestName: "UniversalWorkbench.exe"; Flags: ignoreversion
-Source: "..\..\..\offline\node\node-v24.21.0-win-x64\node.exe"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64"; Flags: ignoreversion
-Source: "..\..\..\offline\node\node-v24.21.0-win-x64\npm*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64"; Flags: ignoreversion
-Source: "..\..\..\offline\node\node-v24.21.0-win-x64\npx*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64"; Flags: ignoreversion
-Source: "..\..\..\offline\node\node-v24.21.0-win-x64\corepack*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64"; Flags: ignoreversion
-Source: "..\..\..\offline\node\node-v24.21.0-win-x64\pnpm*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64"; Flags: ignoreversion
+Source: "..\..\..\offline\node\node-v26.15.0-win-x64\node.exe"; DestDir: "{app}\offline\node\node-v26.15.0-win-x64"; Flags: ignoreversion
+Source: "..\..\..\offline\node\node-v26.15.0-win-x64\npm*"; DestDir: "{app}\offline\node\node-v26.15.0-win-x64"; Flags: ignoreversion
+Source: "..\..\..\offline\node\node-v26.15.0-win-x64\npx*"; DestDir: "{app}\offline\node\node-v26.15.0-win-x64"; Flags: ignoreversion
 ; 2026-10-11（0.2 升级修复说明）：便携 Node 的全局 DSH 闭包仍不入包——ISCC 对 @aws-sdk 等
 ;   深层路径触发 Windows 长路径限制（编译中止，实测）。改为：Tauri `node_and_dsh` 与
 ;   `scripts/launch.ps1` 都优先使用 profile 内引擎（.dsh-home/profiles/web/node_modules/@deepseek-ai/dsh），
 ;   机器上残留的旧全局引擎不再参与启动，避免"旧引擎引导新 profile"。
-Source: "..\..\..\offline\node\node-v24.21.0-win-x64\node_modules\npm\*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64\node_modules\npm"; Flags: recursesubdirs ignoreversion
-Source: "..\..\..\offline\node\node-v24.21.0-win-x64\node_modules\corepack\*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64\node_modules\corepack"; Flags: recursesubdirs ignoreversion
-Source: "..\..\..\offline\node\node-v24.21.0-win-x64\node_modules\pnpm\*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64\node_modules\pnpm"; Flags: recursesubdirs ignoreversion
+Source: "..\..\..\offline\node\node-v26.15.0-win-x64\node_modules\npm\*"; DestDir: "{app}\offline\node\node-v26.15.0-win-x64\node_modules\npm"; Flags: recursesubdirs ignoreversion
+Source: "..\..\..\offline\node\node-v26.15.0-win-x64\node_modules\pnpm\*"; DestDir: "{app}\offline\node\node-v26.15.0-win-x64\node_modules\pnpm"; Flags: recursesubdirs ignoreversion
 Source: "..\..\..\offline-3.0\runtime-web.zip"; DestDir: "{app}\offline-3.0"; Flags: ignoreversion
 ; runtime 构建标识必须随包分发：缺失会让 Tauri 判定"安装包不完整"并阻断启动（2026-09-30 R9 修复，
 ; 旧版缺此文件 → ensure_runtime 把"无期望值"当作已就绪，旧 profile 永远不刷新，模块全缺）。

@@ -609,6 +609,36 @@ const readBody = (req) => new Promise((resolve) => {
   req.on('end', () => { try { resolve(raw ? JSON.parse(raw) : {}); } catch { resolve({}); } });
 });
 const query = (req, key) => { try { return new URL(req.url, 'http://x').searchParams.get(key) || ''; } catch { return ''; } };
+function redactActionText(value) {
+  return String(value || '未知错误')
+    .slice(0, 600)
+    .replace(/token=[^\s&]+/gi, 'token=***')
+    .replace(/Bearer\s+[A-Za-z0-9._~-]+/gi, 'Bearer ***')
+    .replace(/((?:api[_-]?key|password|secret)\s*[:=]\s*)[^\s,;]+/gi, '$1***');
+}
+export function actionFailure(error, action = '') {
+  const message = redactActionText(error && error.message ? error.message : error);
+  let status = 'failed';
+  let code = 'ACTION_FAILED';
+  let retryable = true;
+  if (/取消|cancel|abort/i.test(message)) {
+    status = 'cancelled'; code = 'ACTION_CANCELLED'; retryable = false;
+  } else if (/超时|timeout|timed\s*out/i.test(message)) {
+    status = 'timeout'; code = 'ACTION_TIMEOUT';
+  } else if (/不可用|unavailable|not\s+available|ENOENT|缺失|missing/i.test(message)) {
+    status = 'unavailable'; code = 'ACTION_UNAVAILABLE';
+  } else if (/必填|非法|不存在|不支持|不允许|拒绝|不具备|不满足|不能|必须|校验|invalid|required|not\s+found|forbidden/i.test(message)) {
+    status = 'rejected'; code = 'ACTION_REJECTED'; retryable = false;
+  }
+  return {
+    ok: false,
+    status,
+    code,
+    error: message,
+    action: String(action || '').slice(0, 120),
+    retryable,
+  };
+}
 function registerDeliveryTool(ctx) {
   if (!ctx?.tools || typeof ctx.tools.register !== 'function') return null;
   const disposer = ctx.tools.register({
@@ -874,7 +904,7 @@ function registerWorkbenchSkill(ctx) {
 export function makeRoutes() {
   const exact = (path, fn) => ({
     kind: 'exact', path,
-    handler: async (req, res) => { try { await fn(req, res); } catch (e) { json(res, 500, { error: String(e && e.message || e) }); } },
+    handler: async (req, res) => { try { await fn(req, res); } catch (e) { const failure = actionFailure(e); json(res, 500, failure); } },
   });
   return [
     exact('/workbench/api/scenes', (req, res) => json(res, 200, listScenes())),
@@ -917,7 +947,15 @@ export function makeRoutes() {
       }));
     }),
     exact('/workbench/api/workflow-instances/start', async (req, res) => json(res, 200, (await platformService()).start(await readBody(req)))),
-    exact('/workbench/api/workflow-instances/actions', async (req, res) => json(res, 200, await (await platformService()).act(await readBody(req)))),
+    exact('/workbench/api/workflow-instances/actions', async (req, res) => {
+      const body = await readBody(req);
+      try {
+        const result = await (await platformService()).act(body);
+        json(res, 200, result);
+      } catch (error) {
+        json(res, 200, actionFailure(error, body.action));
+      }
+    }),
     exact('/workbench/api/imports', async (req, res) => json(res, 200, (await platformService()).importTable(await readBody(req)))),
     exact('/workbench/api/metrics', async (req, res) => json(res, 200, (await platformService()).metrics({
       domain: query(req, 'domain'),

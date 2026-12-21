@@ -13,7 +13,7 @@
 ; 构建命令：subst X: <项目根> && iscc X:\scripts\installer\win\setup-x.iss
 
 #define MyAppName "PiDSH Nexus"
-#define MyAppVersion "3.0.0"
+#define MyAppVersion "4.0.0"
 #define MyAppExeName "UniversalWorkbench"
 
 [Setup]
@@ -25,7 +25,7 @@ DefaultGroupName={#MyAppName}
 ; 每用户安装（理由见 setup.iss）：运行期写入都在安装目录内，Program Files + 非管理员会 EPERM/EACCES。
 PrivilegesRequired=lowest
 OutputDir=X:\installer-output
-OutputBaseFilename=UniversalWorkbench-Setup
+OutputBaseFilename=UniversalWorkbench-Setup-4.0.0-dev12
 SetupIconFile=X:\src-tauri\icons\icon.ico
 Compression=zip
 SolidCompression=no
@@ -34,14 +34,11 @@ ArchitecturesInstallIn64BitMode=x64compatible
 
 [Files]
 Source: "X:\src-tauri\target\release\universal-workbench.exe"; DestDir: "{app}"; DestName: "UniversalWorkbench.exe"; Flags: ignoreversion
-Source: "X:\offline\node\node-v24.21.0-win-x64\node.exe"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64"; Flags: ignoreversion
-Source: "X:\offline\node\node-v24.21.0-win-x64\npm*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64"; Flags: ignoreversion
-Source: "X:\offline\node\node-v24.21.0-win-x64\npx*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64"; Flags: ignoreversion
-Source: "X:\offline\node\node-v24.21.0-win-x64\corepack*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64"; Flags: ignoreversion
-Source: "X:\offline\node\node-v24.21.0-win-x64\pnpm*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64"; Flags: ignoreversion
-Source: "X:\offline\node\node-v24.21.0-win-x64\node_modules\npm\*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64\node_modules\npm"; Flags: recursesubdirs ignoreversion
-Source: "X:\offline\node\node-v24.21.0-win-x64\node_modules\corepack\*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64\node_modules\corepack"; Flags: recursesubdirs ignoreversion
-Source: "X:\offline\node\node-v24.21.0-win-x64\node_modules\pnpm\*"; DestDir: "{app}\offline\node\node-v24.21.0-win-x64\node_modules\pnpm"; Flags: recursesubdirs ignoreversion
+Source: "X:\offline\node\node-v26.15.0-win-x64\node.exe"; DestDir: "{app}\offline\node\node-v26.15.0-win-x64"; Flags: ignoreversion
+Source: "X:\offline\node\node-v26.15.0-win-x64\npm*"; DestDir: "{app}\offline\node\node-v26.15.0-win-x64"; Flags: ignoreversion
+Source: "X:\offline\node\node-v26.15.0-win-x64\npx*"; DestDir: "{app}\offline\node\node-v26.15.0-win-x64"; Flags: ignoreversion
+Source: "X:\offline\node\node-v26.15.0-win-x64\node_modules\npm\*"; DestDir: "{app}\offline\node\node-v26.15.0-win-x64\node_modules\npm"; Flags: recursesubdirs ignoreversion
+Source: "X:\offline\node\node-v26.15.0-win-x64\node_modules\pnpm\*"; DestDir: "{app}\offline\node\node-v26.15.0-win-x64\node_modules\pnpm"; Flags: recursesubdirs ignoreversion
 Source: "X:\offline-3.0\runtime-web.zip"; DestDir: "{app}\offline-3.0"; Flags: ignoreversion
 ; runtime 构建标识必须随包分发（R9 修复，见 setup.iss 同处注释）
 Source: "X:\offline-3.0\runtime-web.build-id"; DestDir: "{app}\offline-3.0"; Flags: ignoreversion

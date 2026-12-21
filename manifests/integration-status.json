@@ -1,6 +1,6 @@
 {
   "schema": "pids-nexus/integration-status/v1",
-  "updated_at": "2026-10-11",
+  "updated_at": "2026-12-21",
   "note": "三个参考项目的采纳痕迹与来源登记：adopted=已落地；in-progress=本轮落地中；planned=已登记待办；not-adopted=明确不采纳（附原因）。证据路径相对仓库根。",
   "projects": [
     {
@@ -27,11 +27,12 @@
           ]
         },
         {
-          "item": "DSH 0.2.0-rc.2 引擎升级按走廊纪律执行（peer 审计 / cohort 扫描 / 触点扫描 / 豁免表）",
+          "item": "DSH 0.3.0-rc.4 引擎升级按走廊纪律执行（runtime 锁 / peer / cohort / 触点 / 豁免 / 行为矩阵）",
           "status": "adopted",
           "evidence": [
-            "reports/upgrade-0.2.0-rc.2/",
-            "docs/adr/ADR-0017-dsh-0.2.0-rc.2-engine-upgrade.md",
+            "manifests/runtime-upgrade.lock.json",
+            "reports/4.0/dev12-acceptance.json",
+            "docs/4.0/DSH-0.3.0-rc.4-UPGRADE.md",
             "templates/runtime/compatibility.json"
           ]
         },
@@ -49,7 +50,7 @@
           "evidence": []
         }
       ],
-      "attribution": "技能内容按 MIT 许可 vendor；升级审计证据（r12-peer-audit、touchpoint-scan 等）由本仓生成，方法论来自该技能集。"
+      "attribution": "技能内容按 MIT 许可 vendor；rc.4 升级审计与证据由本仓生成，方法论来自该技能集。"
     },
     {
       "id": "dataelement/dsh-desktop",

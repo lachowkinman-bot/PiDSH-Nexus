@@ -1,12 +1,15 @@
 ﻿# scripts/launch.ps1 — 桌面启动器（F1：双击图标启动）
 # 行为：确保 DSH 运行（仅 127.0.0.1:3080）→ 打开工作台窗口；失败时给出 ERR-INST-002 指引
-# 3.0 修复：不再 npx 联网拉取（离线安装契约，§10.1）；dsh 启动语法为 `dsh --profile web`（0.1.7-rc.2 实测）；优先用安装目录内便携 Node 的 dsh
+# 3.0 修复：不再 npx 联网拉取（离线安装契约，§10.1）；dsh 启动语法为 `dsh --profile web`（运行时锁版本实测）；优先用安装目录内便携 Node 的 dsh
 $ErrorActionPreference = 'SilentlyContinue'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
+$RuntimeLock = Get-Content -Raw -LiteralPath (Join-Path $root 'manifests/runtime-upgrade.lock.json') | ConvertFrom-Json
+$tauriExe = Join-Path $root 'UniversalWorkbench.exe'
+if (Test-Path -LiteralPath $tauriExe) { Start-Process -FilePath $tauriExe; exit 0 }
 
 # 0) 项目内便携 Node 优先入 PATH（含随安装预置的 dsh 引擎）
-$portable = Join-Path $root 'offline\node\node-v24.21.0-win-x64'
+$portable = Join-Path $root $RuntimeLock.toolchain.node.directory
 if (Test-Path (Join-Path $portable 'dsh.cmd')) { $env:PATH = "$portable;$env:PATH" }
 if (-not $env:UNIVERSAL_WORKBENCH_DATA_ROOT) {
   $env:UNIVERSAL_WORKBENCH_DATA_ROOT = Join-Path $env:LOCALAPPDATA 'UniversalWorkbench\4.0'
@@ -35,8 +38,8 @@ if ((Test-Path $applyManifest) -and (Test-Path (Join-Path $env:DSH_HOME 'profile
 }
 
 # 2) DSH 是否已在 3080 端口
-& curl.exe -sS --fail --max-time 3 http://127.0.0.1:3080 2>$null | Out-Null
-$up = ($LASTEXITCODE -eq 0)
+$code = (& curl.exe -sS -o NUL -w '%{http_code}' --max-time 3 http://127.0.0.1:3080 2>$null)
+$up = ($code -eq '200' -or $code -eq '401')
 
 if (-not $up) {
   Write-Host "[launch] 启动 DSH Web（仅绑定 127.0.0.1:3080）…"

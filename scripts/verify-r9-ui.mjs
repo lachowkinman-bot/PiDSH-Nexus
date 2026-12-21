@@ -50,7 +50,7 @@ const shot = async (name) => {
 await page.goto(URL_ARG, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForTimeout(9000);
 // 关掉第三方首启提示（不构成证据的一部分，只为露出主界面与侧栏品牌）
-for (const label of ['跳过向导', '保留当前显示', '稍后配置']) {
+for (const label of ['跳过向导', '保留当前显示', '稍后配置', '暂不启用']) {
   try {
     const target = page.getByText(label, { exact: false }).first();
     if (await target.isVisible({ timeout: 1500 })) await target.click({ timeout: 3000 });

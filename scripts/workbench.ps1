@@ -16,6 +16,8 @@ if ($PSVersionTable.PSVersion.Major -ge 7) { $PSNativeCommandUseErrorActionPrefe
 # 而 reports/ offline/ manifests/ 都是相对路径 → 此前安装器路径上日志会写错位置甚至直接抛错终止。
 $Root = (Get-Item $PSScriptRoot).Parent.FullName
 Set-Location $Root
+$RuntimeLock = Get-Content -Raw -LiteralPath (Join-Path $Root 'manifests/runtime-upgrade.lock.json') | ConvertFrom-Json
+$EngineTar = Split-Path $RuntimeLock.engine.tarball -Leaf
 function Write-Utf8NoBom([string]$Path, [string]$Text) {
   $encoding = New-Object System.Text.UTF8Encoding($false)
   [IO.File]::WriteAllText($Path, $Text, $encoding)
@@ -88,7 +90,7 @@ function Get-MissingRuntimeDependencies([string]$ProfileRoot,[string]$RuntimeMan
 
 function Repair-ProfilePatch([string]$Root,[string]$DshHome){
   $profile = Assert-UnderDshHome (Join-Path $DshHome 'profiles/web') $DshHome
-  $node = Join-Path $Root 'offline/node/node-v24.21.0-win-x64/node.exe'
+  $node = Join-Path (Join-Path $Root $RuntimeLock.toolchain.node.directory) 'node.exe'
   $script = Join-Path $Root 'scripts/repair-profile-patch.mjs'
   $factory = Join-Path $Root 'templates/runtime/cordis.patch.yml'
   if (-not (Test-Path $node) -or -not (Test-Path $script) -or -not (Test-Path $factory)) { return 0 }
@@ -101,7 +103,7 @@ function Repair-ProfilePatch([string]$Root,[string]$DshHome){
 
 function Repair-ProfilePlugins([string]$Root,[string]$DshHome){
   $profile = Assert-UnderDshHome (Join-Path $DshHome 'profiles/web') $DshHome
-  $node = Join-Path $Root 'offline/node/node-v24.21.0-win-x64/node.exe'
+  $node = Join-Path (Join-Path $Root $RuntimeLock.toolchain.node.directory) 'node.exe'
   $script = Join-Path $Root 'scripts/repair-profile-plugins.mjs'
   if (-not (Test-Path -LiteralPath $node) -or -not (Test-Path -LiteralPath $script)) { return 1 }
   if (-not (Test-Path -LiteralPath (Join-Path $profile 'package.json'))) { return 0 }
@@ -175,7 +177,7 @@ function Repair-ProfileDependencies([string]$Root,[string]$DshHome){
   if ((Test-Path -LiteralPath $bootDir) -and -not (Test-Path -LiteralPath $bootEntry)) {
     Remove-Item -LiteralPath $bootDir -Recurse -Force
   }
-  $portable = Join-Path $Root 'offline/node/node-v24.21.0-win-x64'
+  $portable = Join-Path $Root $RuntimeLock.toolchain.node.directory
   $pnpm = Join-Path $portable 'pnpm.cmd'
   if (-not (Test-Path -LiteralPath $pnpm)) { return 1 }
   $logDir = Join-Path $DshHome 'logs'
@@ -205,7 +207,7 @@ function Repair-RuntimeLinks([string]$Root,[string]$DshHome){
   $dshRoot = [IO.Path]::GetFullPath($DshHome)
   $pluginSource = [IO.Path]::GetFullPath((Join-Path $Root 'workbench-ui-plugin'))
   $offline = Join-Path $dshRoot 'offline'
-  if (-not (Test-Path -LiteralPath (Join-Path $offline 'engines/deepseek-ai-dsh-0.2.0-rc.2.tgz'))) {
+  if (-not (Test-Path -LiteralPath (Join-Path $offline ("engines/$EngineTar")))) {
     Ensure-DirectoryJunction (Join-Path $Root 'offline') $offline 'offline 资源'
   }
   Ensure-DirectoryJunction $pluginSource (Join-Path $dshRoot 'workbench-ui-plugin') 'workbench-ui-plugin 资源'
@@ -227,7 +229,7 @@ function Invoke-RuntimeRefresh([string]$Archive,[string]$BuildId,[string]$DshHom
   $staged = Join-Path $stage 'profiles/web'
   $stagedOffline = Join-Path $stage 'offline'
   if (-not (Test-Path (Join-Path $staged 'package.json')) -or
-      -not (Test-Path (Join-Path $stagedOffline 'engines/deepseek-ai-dsh-0.2.0-rc.2.tgz'))) {
+      -not (Test-Path (Join-Path $stagedOffline ("engines/$EngineTar")))) {
     Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
     return 2
   }
@@ -344,12 +346,12 @@ switch ($Cmd) {
   # 脚本在安装第一步（npm i -g 引擎）即退出，profile 一个包都装不上。
   # 本文件顶部硬规则即"native 命令成败只认 $LASTEXITCODE"，故此处按该规则执行；关键结果另有显式断言。
   $ErrorActionPreference = 'Continue'
-  $portable = Join-Path $Root 'offline/node/node-v24.21.0-win-x64'
+  $portable = Join-Path $Root $RuntimeLock.toolchain.node.directory
   if (Test-Path (Join-Path $portable 'node.exe')) { $env:PATH = "$portable;$env:PATH" }   # 项目便携 Node（≥24.19）优先
   if (-not $env:UNIVERSAL_WORKBENCH_DATA_ROOT) {
     $env:UNIVERSAL_WORKBENCH_DATA_ROOT = Join-Path $env:LOCALAPPDATA 'UniversalWorkbench\4.0'
   }
-  if (-not $env:DSH_HOME) { $env:DSH_HOME = Join-Path $env:UNIVERSAL_WORKBENCH_DATA_ROOT 'dsh-home' }
+  if (-not $env:DSH_HOME) { $env:DSH_HOME = Join-Path $Root '.dsh-home' }
   $profileWeb = Join-Path $env:DSH_HOME 'profiles/web'
   # 原生 3.0：优先解压构建期已解析的 runtime profile，目标机不再访问 npm/pnpm registry。
   $runtimeArchive = Join-Path $Root 'offline-3.0/runtime-web.zip'
@@ -432,11 +434,11 @@ switch ($Cmd) {
     $method = 'dsh-plugin-add-web'; $rc = 0
     if (-not (Test-Path $t)) { Write-Gap $p.npm $p.tier 'tarball 缺失' '—' '先跑 fetch'; $log += "$($p.name),GAP"; Add-Content -Encoding UTF8 $csv "$($p.name),$($p.npm),none,127,$(Get-Date -Format s)"; continue }
     if ($p.npm -eq '@deepseek-ai/dsh') {
-      # 016 §2 重锁（0.2 升级）：引擎只从离线 tarball 安装（禁 registry 降级）；装后断言 0.2.0-rc.2 起的 0.2 线
+      # runtime 锁唯一真源：引擎只从离线 tarball 安装，装后必须精确等于锁定版本。
       $method = 'npm-i-g-offline-tgz'
       & cmd /c ("npm i -g " + "`"$t`"") 2>&1 | Out-Null; $rc = $LASTEXITCODE
-      if ($rc -eq 0) { $v = (& dsh --version 2>$null | Select-Object -First 1)
-        $ok = ($v -match '^0\.2\.') -and ($v -notmatch '^0\.2\.0-rc\.(0|1)$')
+      if ($rc -eq 0) { $v = ((& dsh --version 2>$null | Select-Object -First 1) -replace '^v','').Trim()
+        $ok = ($v -eq $RuntimeLock.engine.version)
         if (-not $ok) { $rc = 9 } }
     } else {
       Get-ChildItem $profileWeb -Filter 'package.json.lock' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
@@ -537,7 +539,7 @@ switch ($Cmd) {
 'repair' {
   if (-not $Package) { throw 'repair 需要 -Package <name>' }
   $ErrorActionPreference = 'Continue'   # 同 install：native stderr 不得升级为终止错误（5.1 陷阱）
-  $portable = Join-Path $Root 'offline/node/node-v24.21.0-win-x64'
+  $portable = Join-Path $Root $RuntimeLock.toolchain.node.directory
   if (Test-Path (Join-Path $portable 'node.exe')) { $env:PATH = "$portable;$env:PATH" }
   if (-not $env:DSH_HOME) { $env:DSH_HOME = Join-Path $Root '.dsh-home' }
   $profileWeb = Join-Path $env:DSH_HOME 'profiles/web'

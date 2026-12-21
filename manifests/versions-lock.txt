@@ -1,8 +1,14 @@
-LOCK: pi=0.87.1 (@earendil-works/pi-coding-agent) | dsh=0.1.5-rc.3 (@deepseek-ai/dsh) | node>=24.19 LTS（2026-09-27 实测 nodejs.org latest-v24.x=v24.21.0，满足 pi-vault-mind engines>=24.19.0） | pnpm>=10 | 锁定日 2026-09-27
-4977d29233a5928a4ef1c16e44bdc19d77bbf38f16823d54ec87c5b0198830bf *offline/engines/deepseek-ai-dsh-0.1.5-rc.3.tgz
-1423ee3c61e7c96464e1cbf3c8dc24d3056cb3410995c3671a98c3ecc527540f *offline/engines/earendil-works-pi-coding-agent-0.87.1.tgz
-
-# 决策台账（2026-09-27 用户确认）
-# 1. U3/U4/U10-U14 六道执行期门禁由执行 Agent 实跑闭合（未跑即交付=V1）
-# 2. 10 Runner 中 9 个 UNVERIFIED：矩阵照发、实测回填，交付物不得宣称 10/10 支持
-# 3. Node 基线改锁 24.19 LTS（保住 KG 向量主力包 pi-vault-mind@0.16.36，engines node>=24.19.0；nodejs.org latest-v24.x=v24.21.0 实测满足）
+# PiDSH Nexus runtime lock (generated summary; authoritative data is JSON)\nLOCK_SOURCE=manifests/runtime-upgrade.lock.json
+CANDIDATE=4.0.0-dev12
+TAG=v4.0.0-dev12
+DSH=0.3.0-rc.4
+DSH_UPSTREAM_TAG=dsh-v0.3.0-rc.4
+DSH_UPSTREAM_COMMIT=22a53e17f6b4c38096bfa655da76c46f2f9887b3
+DSH_NPM_INTEGRITY=sha512-oFCpk2UMNSwwVECCq7HIbOD7zwg7z9CXkaDKXhUd00AdsE7fG6WFd4P32AN+qmO+uwvloK5QqHMReu1823p37Q==
+DSH_TARBALL_SHA256=b4fb1d441a2249ad0fbfdadbe43962dc9361ec90186921b9c8e93d615ace8382
+CORDIS=4.2.1
+SCHEMASTERY=3.20.1
+NODE=26.15.0
+NODE_WIN_X64_ZIP_SHA256=879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97f53
+PNPM=10.32.1
+PNPM_TGZ_SHA256=9b943b94bc8f55efb993aad8e44b538e6b091e60a9e4a944dcde869855f233e3

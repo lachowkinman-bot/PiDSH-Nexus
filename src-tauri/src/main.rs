@@ -17,6 +17,59 @@ use std::os::windows::process::CommandExt;
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 const UNHEALTHY_CHECK_LIMIT: u8 = 5;
 
+#[derive(Debug, Clone, serde::Deserialize)]
+struct RuntimeEngineLock {
+    #[serde(rename = "version")]
+    version: String,
+    #[serde(rename = "tarball")]
+    tarball: String,
+}
+
+#[derive(Debug, Clone, serde::Deserialize)]
+struct RuntimeNodeLock {
+    #[serde(rename = "version")]
+    version: String,
+    #[serde(rename = "directory")]
+    directory: String,
+}
+
+#[derive(Debug, Clone, serde::Deserialize)]
+struct RuntimeToolchainLock {
+    node: RuntimeNodeLock,
+}
+
+#[derive(Debug, Clone, serde::Deserialize)]
+struct RuntimeLockFile {
+    engine: RuntimeEngineLock,
+    toolchain: RuntimeToolchainLock,
+}
+
+fn runtime_lock(root: &Path) -> Result<RuntimeLockFile, String> {
+    let path = root.join("manifests/runtime-upgrade.lock.json");
+    let text = fs::read_to_string(&path)
+        .map_err(|error| format!("无法读取运行时锁 {}：{error}", path.display()))?;
+    serde_json::from_str(&text)
+        .map_err(|error| format!("运行时锁格式非法 {}：{error}", path.display()))
+}
+
+fn runtime_node_dir(root: &Path) -> Result<PathBuf, String> {
+    Ok(root.join(&runtime_lock(root)?.toolchain.node.directory))
+}
+
+fn runtime_node_exe(root: &Path) -> Result<PathBuf, String> {
+    let node = runtime_node_dir(root)?.join("node.exe");
+    if !node.is_file() {
+        return Err(format!("缺少锁定 Node 便携运行时：{}", node.display()));
+    }
+    Ok(node)
+}
+
+fn package_version(entry: &Path) -> Option<String> {
+    let manifest = entry.parent()?.parent()?.join("package.json");
+    let text = fs::read_to_string(manifest).ok()?;
+    let value: serde_json::Value = serde_json::from_str(&text).ok()?;
+    value.get("version").and_then(|item| item.as_str()).map(str::to_string)
+}
 struct ServerState {
     child: Mutex<Option<Child>>,
     port: Mutex<u16>,
@@ -47,23 +100,23 @@ fn app_root() -> Result<PathBuf, String> {
 }
 
 fn node_and_dsh(root: &Path) -> Result<(PathBuf, PathBuf), String> {
-    let node_root = root.join("offline/node/node-v26.15.0-win-x64");
+    let lock = runtime_lock(root)?;
+    let node_root = runtime_node_dir(root)?;
     let node = node_root.join("node.exe");
     if !node.is_file() {
-        return Err(format!("缺少便携 Node：{}", node.display()));
+        return Err(format!("缺少锁定 Node {}：{}", lock.toolchain.node.version, node.display()));
     }
-    // 2026-10-11（0.2 升级）：profile 内引擎优先——机器上可能残留旧版全局引擎（如 0.1.7），
-    // 若先命中全局路径，会用旧引擎引导新 profile（实测 61 个插件 pending、启动失败）。
+    // Profile 内引擎优先，且版本必须与 manifests/runtime-upgrade.lock.json 完全一致。
     let candidates = [
         root.join(".dsh-home/profiles/web/node_modules/@deepseek-ai/dsh/lib/bin.js"),
         node_root.join("node_modules/@deepseek-ai/dsh/lib/bin.js"),
     ];
     for dsh in candidates {
-        if dsh.is_file() {
+        if dsh.is_file() && package_version(&dsh).as_deref() == Some(lock.engine.version.as_str()) {
             return Ok((node, dsh));
         }
     }
-    Err("缺少 DSH 引擎；runtime-web.zip 未解压且便携 Node 未安装引擎".to_string())
+    Err(format!("缺少 DSH {} 入口；runtime-web.zip 未解压或版本与锁不一致", lock.engine.version))
 }
 
 fn read_build_id(marker: &Path) -> Option<String> {
@@ -124,7 +177,7 @@ fn repair_profile_patch(root: &Path) -> Result<(), String> {
     if !profile.join("package.json").is_file() {
         return Ok(());
     }
-    let node = root.join("offline/node/node-v26.15.0-win-x64/node.exe");
+    let node = runtime_node_exe(root)?;
     let script = root.join("scripts/repair-profile-patch.mjs");
     let factory = root.join("templates/runtime/cordis.patch.yml");
     if !node.is_file() || !script.is_file() || !factory.is_file() {
@@ -165,7 +218,7 @@ fn repair_profile_plugins(root: &Path) -> Result<(), String> {
     if !profile.join("package.json").is_file() {
         return Ok(());
     }
-    let node = root.join("offline/node/node-v26.15.0-win-x64/node.exe");
+    let node = runtime_node_exe(root)?;
     let script = root.join("scripts/repair-profile-plugins.mjs");
     if !node.is_file() || !script.is_file() {
         return Err(format!(
@@ -254,10 +307,13 @@ fn repair_pnpm_state(root: &Path) -> Result<(), String> {
 }
 
 fn runtime_profile_ready(root: &Path) -> bool {
+    let Ok(lock) = runtime_lock(root) else {
+        return false;
+    };
     let profile = root.join(".dsh-home/profiles/web");
-    profile
-        .join("node_modules/@deepseek-ai/dsh/lib/bin.js")
-        .is_file()
+    let entry = profile.join("node_modules/@deepseek-ai/dsh/lib/bin.js");
+    entry.is_file()
+        && package_version(&entry).as_deref() == Some(lock.engine.version.as_str())
         && profile
             .join("node_modules/@deepseek-ai/dsh-app-boot/lib/index.js")
             .is_file()
@@ -298,7 +354,7 @@ fn plugin_operation_active(root: &Path) -> bool {
 fn repair_profile_dependencies(root: &Path) -> Result<(), String> {
     let dsh_home = root.join(".dsh-home");
     let profile = dsh_home.join("profiles/web");
-    let portable = root.join("offline/node/node-v26.15.0-win-x64");
+    let portable = runtime_node_dir(root)?;
     let node = portable.join("node.exe");
     let pnpm = portable.join("node_modules/pnpm/bin/pnpm.cjs");
     if !pnpm.is_file() {
@@ -429,10 +485,12 @@ fn relink_workbench_plugin(root: &Path) -> Result<(), String> {
     let dsh_home = root.join(".dsh-home");
     let plugin = root.join("workbench-ui-plugin");
     let offline = dsh_home.join("offline");
-    if !offline
-        .join("engines/deepseek-ai-dsh-0.2.0-rc.2.tgz")
-        .is_file()
-    {
+    let lock = runtime_lock(root)?;
+    let engine_name = Path::new(&lock.engine.tarball)
+        .file_name()
+        .and_then(|value| value.to_str())
+        .ok_or_else(|| "运行时锁的 DSH tarball 文件名非法".to_string())?;
+    if !offline.join("engines").join(engine_name).is_file() {
         ensure_directory_junction(&root.join("offline"), &offline, "offline 资源")?;
     }
     ensure_directory_junction(
@@ -669,13 +727,16 @@ fn refresh_runtime(root: &Path, archive: &Path, expected: &str) -> Result<(), St
     }
     let staged_profile = stage.join("profiles/web");
     let staged_offline = stage.join("offline");
+    let lock = runtime_lock(root)?;
+    let staged_entry = staged_profile.join("node_modules/@deepseek-ai/dsh/lib/bin.js");
+    let engine_name = Path::new(&lock.engine.tarball)
+        .file_name()
+        .and_then(|value| value.to_str())
+        .ok_or_else(|| "运行时锁的 DSH tarball 文件名非法".to_string())?;
     if !staged_profile.join("package.json").is_file()
-        || !staged_profile
-            .join("node_modules/@deepseek-ai/dsh/lib/bin.js")
-            .is_file()
-        || !staged_offline
-            .join("engines/deepseek-ai-dsh-0.2.0-rc.2.tgz")
-            .is_file()
+        || !staged_entry.is_file()
+        || package_version(&staged_entry).as_deref() != Some(lock.engine.version.as_str())
+        || !staged_offline.join("engines").join(engine_name).is_file()
     {
         let _ = fs::remove_dir_all(&stage);
         return Err(
@@ -784,6 +845,7 @@ fn ensure_runtime(root: &Path) -> Result<(), String> {
         }
     }
     if engine.is_file()
+        && runtime_profile_ready(root)
         && installed.as_deref() == Some(expected.as_str())
         && missing_dependencies.is_empty()
         && pnpm_ready
@@ -852,7 +914,7 @@ fn spawn_server(root: &Path, port: u16) -> Result<Child, String> {
     }
     let (node, dsh) = node_and_dsh(root)?;
     let dsh_home = root.join(".dsh-home");
-    let portable_node = root.join("offline/node/node-v26.15.0-win-x64");
+    let portable_node = runtime_node_dir(root)?;
     let mut path_entries = vec![portable_node];
     if let Some(existing) = std::env::var_os("PATH") {
         path_entries.extend(std::env::split_paths(&existing));
@@ -1017,7 +1079,7 @@ fn start_watchdog(app: tauri::AppHandle) {
         if state.exiting.load(Ordering::SeqCst) || state.supervision_stopped.load(Ordering::SeqCst) {
             return;
         }
-        let mut exited_code = {
+        let exited_code = {
             let mut guard = state.child.lock().expect("server mutex poisoned");
             match guard.as_mut() {
                 Some(child) => match child.try_wait() {
@@ -1043,31 +1105,36 @@ fn start_watchdog(app: tauri::AppHandle) {
             drop(guard);
             continue;
         }
-        let mut restart_reason = "process_exit";
+        let restart_reason = "process_exit";
         if exited_code.is_none() && !plugin_operation {
             if http_ready(port, "/workbench/api/runtime-status") {
                 state.unhealthy_checks.store(0, Ordering::SeqCst);
             } else {
+                // A live child may be busy during a large plugin operation or a
+                // heavy WebView test. Never kill it merely because an HTTP probe
+                // timed out: 401/200 is liveness evidence, and a missing probe is
+                // only a degraded health signal while the child PID is alive.
                 let misses = state
                     .unhealthy_checks
                     .fetch_add(1, Ordering::SeqCst)
                     .saturating_add(1);
-                if misses >= UNHEALTHY_CHECK_LIMIT {
-                    eprintln!(
-                        "[universal-workbench] 服务进程仍存活但 HTTP 连续 {misses} 次不可达，停止并准备重启"
+                if misses == UNHEALTHY_CHECK_LIMIT {
+                    append_line(
+                        &dsh_logs_dir(&root).join("server-health.log"),
+                        &format!(
+                            "{{\"at\":\"{}\",\"port\":{},\"pid\":{},\"misses\":{},\"action\":\"observe-only\"}}",
+                            iso_utc(),
+                            port,
+                            state.child.lock().expect("server mutex poisoned").as_ref().map(|child| child.id()).unwrap_or(0),
+                            misses
+                        ),
                     );
-                    let mut guard = state.child.lock().expect("server mutex poisoned");
-                    if let Some(child) = guard.as_mut() {
-                        kill_tree(child);
-                    }
-                    drop(guard);
-                    state.unhealthy_checks.store(0, Ordering::SeqCst);
-                    exited_code = Some(-1);
-                    restart_reason = "http_unavailable";
+                    eprintln!(
+                        "[universal-workbench] 服务进程仍存活但 HTTP 连续 {misses} 次超时；仅记录降级，不重启进程"
+                    );
                 }
             }
-        }
-        let Some(code) = exited_code else { continue };
+        }        let Some(code) = exited_code else { continue };
         let exit_at = iso_utc();
         append_line(
             &dsh_logs_dir(&root).join("server-exit.log"),

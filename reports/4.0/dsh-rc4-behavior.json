@@ -1,0 +1,71 @@
+{
+  "schema": "pids-nexus/dsh-rc4-behavior/v1",
+  "generated_at": "2026-12-21T14:09:27.346Z",
+  "profile": "[QA_PROFILE]",
+  "pass": true,
+  "release_gate_complete": false,
+  "passed": 11,
+  "total": 11,
+  "checks": [
+    {
+      "id": "dsh.version",
+      "pass": true,
+      "detail": "0.3.0-rc.4"
+    },
+    {
+      "id": "cua.default-package",
+      "pass": true,
+      "detail": "0.3.0-rc.4"
+    },
+    {
+      "id": "cua.windows-package",
+      "pass": true,
+      "detail": "0.3.0-rc.4"
+    },
+    {
+      "id": "cua.windows-native",
+      "pass": true,
+      "detail": "node_modules\\@deepseek-ai\\dsh-cua-windows\\native\\bin\\win-x64\\dsh-cua-windows.exe"
+    },
+    {
+      "id": "bash.command-required",
+      "pass": true,
+      "detail": "command remains required"
+    },
+    {
+      "id": "bash.description-optional-execution",
+      "pass": true,
+      "detail": "undefined description is accepted; explicit blank remains invalid"
+    },
+    {
+      "id": "bash.model-guidance-retained",
+      "pass": true,
+      "detail": "model-facing guidance still requests description"
+    },
+    {
+      "id": "startup.no-skipped-bundles",
+      "pass": true,
+      "detail": "activation log"
+    },
+    {
+      "id": "startup.no-activation-errors",
+      "pass": true,
+      "detail": "activation log"
+    },
+    {
+      "id": "startup.no-external-model-call",
+      "pass": true,
+      "detail": "OfflineQa did not list provider models"
+    },
+    {
+      "id": "startup.known-fallback-only",
+      "pass": true,
+      "detail": "whale-balance loopback guard fallback only"
+    }
+  ],
+  "pending_clean_vm": [
+    "CUA physical key/mouse release after cancel/failure",
+    "UWP temporary-window exclusion",
+    "scaled capture and virtual pointer"
+  ]
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Apply the small compatibility shims required by the bundled DSH 0.2.0 runtime.
+ * Apply the small compatibility shims required by the bundled DSH 0.3 runtime.
  *
  * The script is intentionally idempotent and only rewrites exact known code
  * fingerprints. Each original file is backed up once before a patch is applied.
@@ -118,6 +118,37 @@ function patchGenuiIcon() {
   })
 }
 
+function patchCrewGenerateImage() {
+  const file = join(
+    profile,
+    'node_modules',
+    '@zseven-w',
+    'dsh-crew',
+    'src',
+    'hub',
+    'index.mjs',
+  )
+  const oldBlock = [
+    "    for (const tool of createMultimodalTools(() => readGlobalConfig())) {",
+    "      disposers.push(ctx.effect(() => ctx.tools.register(tool), `dsh-crew: ${tool.name} tool`));",
+    "    }",
+  ].join('\n')
+  const newBlock = [
+    "    const skipGenerateImage = config?.disableGenerateImage === true || config?.multimodal?.generateImage === false;",
+    "    for (const tool of createMultimodalTools(() => readGlobalConfig())) {",
+    "      if (tool.name === 'generate_image' && skipGenerateImage) {",
+    "        ctx.logger?.info?.('dsh-crew: generate_image tool skipped (disableGenerateImage=true)');",
+    "        continue;",
+    "      }",
+    "      disposers.push(ctx.effect(() => ctx.tools.register(tool), `dsh-crew: ${tool.name} tool`));",
+    "    }",
+  ].join('\n')
+  patchFile('dsh-crew-generate-image', file, (text) => {
+    if (text.includes("tool.name === 'generate_image' && skipGenerateImage")) return text
+    if (!text.includes(oldBlock)) return text
+    return text.replace(oldBlock, newBlock)
+  })
+}
 function patchPluginManager() {
   const packageDir = join(profile, 'node_modules', '@deepseek-ai', 'dsh-plugin-manager')
   const version = packageVersion(packageDir)
@@ -257,6 +288,13 @@ function verifyPatches() {
       : 'verify-hindsight-v4=unrecognized')
   }
 
+  const crew = join(profile, 'node_modules', '@zseven-w', 'dsh-crew', 'src', 'hub', 'index.mjs')
+  if (existsSync(crew)) {
+    const text = readFileSync(crew, 'utf8')
+    results.push(text.includes("tool.name === 'generate_image' && skipGenerateImage")
+      ? 'verify-dsh-crew-generate-image=ok'
+      : 'verify-dsh-crew-generate-image=unrecognized')
+  }
   const genui = join(profile, 'node_modules', 'dsh-genui', 'lib', 'client.js')
   if (existsSync(genui)) {
     const text = readFileSync(genui, 'utf8')
@@ -270,6 +308,7 @@ try {
   if (existsSync(join(profile, 'package.json'))) {
     patchHindsight()
     patchGenuiIcon()
+    patchCrewGenerateImage()
     patchPluginManager()
     patchPluginHubCatalog()
     verifyPatches()

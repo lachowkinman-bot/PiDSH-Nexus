@@ -1,0 +1,32 @@
+[
+  {
+    "test": "scripts/verify-workflow-contracts-v2.mjs",
+    "exit": 0,
+    "tail": "(Use `node --trace-warnings ...` to show where the warning was created)"
+  },
+  {
+    "test": "scripts/verify-workflow-delivery-matrix.mjs",
+    "exit": 0,
+    "tail": "WORKFLOW_DELIVERY_MATRIX PASS 546/546 -> reports/r12-workflow-delivery-matrix.json"
+  },
+  {
+    "test": "scripts/verify-delivery-matrix.mjs",
+    "exit": 0,
+    "tail": "DELIVERY_MATRIX 117/117 PASS artifacts=91 fail=0 -> reports/delivery-matrix.json"
+  },
+  {
+    "test": "scripts/verify-workflow-platform.mjs",
+    "exit": 0,
+    "tail": "(Use `node --trace-warnings ...` to show where the warning was created)"
+  },
+  {
+    "test": "scripts/verify-domain-work-design.mjs",
+    "exit": 0,
+    "tail": "DOMAIN_WORK_DESIGN PASS 21/21 -> reports/domain-work-design-validation.json"
+  },
+  {
+    "test": "scripts/custom/verify-fixtures.mjs",
+    "exit": 0,
+    "tail": "PASS 10-runtime-uninstall draft=- "
+  }
+]
