@@ -46,7 +46,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\4.0-verify.ps1 -DataRoot $qa 
 完全断网的 Windows 10/11 目标机应使用 GitHub Release `v4.0.0-dev12` 的完整资产，而不是只复制 GitHub 源码 zip。发布资产包括：
 
 - `PiDSH-Nexus-4.0.0-dev12-source.zip`：源码、契约、脚本与脱敏证据；
-- `PiDSH-Nexus-4.0.0-dev12-full-delivery-core.zip`：安装器、runtime、BOM/SBOM、SHA-256 和验收汇总；
+- 同一 Release 的**完整离线资产集**：安装器、离线 runtime、证据、BOM/SBOM、许可证声明与 SHA-256（不重复封装第二份同内容大压缩包）；
 - `UniversalWorkbench-Setup-4.0.0-dev12.exe`；
 - `PiDSH-Nexus-4.0.0-dev12-runtime-web.zip`；
 - `PiDSH-Nexus-4.0.0-dev12-evidence.zip`；

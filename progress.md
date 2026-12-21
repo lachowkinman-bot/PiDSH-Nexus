@@ -384,5 +384,5 @@
 - [x] Action：成功外壳保持兼容；失败新增稳定 `ok/status/code/retryable` 并脱敏错误；工单、技能、导出与 workflow Action 实测通过。
 - [x] 源码复现：干净源码副本由 `4.0-bootstrap-source.ps1` 取得 24 个锁定 tarball、冻结安装并重建 runtime，最终 build ID `b24fc1da…` 与主线一致。
 - [x] 本机验收：lock 24/24；app 45/45；UI 43/43；Action 12/12；主壳 105/105（1156 控件，unknown=0）；写 Action 16/16；交付 UI 23/23；workflow 549/549、546/546；delivery 117/117；capabilities local=153/blocked=17/n/a=37/fail=0；Tauri native 5/5；静态套件全部 EXIT=0。
-- [x] 交付物：最终 runtime `769,290,868` B、安装器 `810,500,508` B、完整离线核心包 `1,580,315,312` B、证据包、SBOM（1206 组件，7 项 license `NOASSERTION` 显式标注）、BOM/SHA256；support 5,251,642,717 B 分为 4 卷并已实际重组回原始 SHA-256。
+- [x] 交付物：最终 runtime `769,290,868` B、安装器 `810,500,508` B、完整离线资产集（安装器、runtime、证据包、SBOM）（1206 组件，7 项 license `NOASSERTION` 显式标注）、BOM/SHA256；support 5,251,642,717 B 分为 4 卷并已实际重组回原始 SHA-256。
 - [ ] 发布阻断保持：Windows 11/Windows 10 22H2 clean VM 完整矩阵、一次性 VM 内物理 CUA 输入测试、用户质量确认；因此发布通道只能标记 pre-release，不宣称 stable。
