@@ -16,7 +16,7 @@ Windows 10 22H2 / Windows 11 x64 单机离线优先企业工作台与代理环�
 | 激活 bundles | 61 |
 | 外部阻断能力 | 17 项，缺少用户凭据或服务时返回明确不可用状态 |
 
-唯一事实源是 [`manifests/runtime-upgrade.lock.json`](manifests/runtime-upgrade.lock.json)。它锁定上游提交、npm integrity、DSH tarball SHA-256、Node/pnpm、runtime 清单、冻结 pnpm 锁和离线依赖；Tauri、构建脚本与验收脚本都读取它，不再维护源码与应用安装态两套版本。
+唯一事实源是 [`manifests/runtime-upgrade.lock.json`](manifests/runtime-upgrade.lock.json)。它锁定上游提交、npm integrity、DSH tarball SHA-256、Node/pnpm、runtime 清单、冻结 pnpm 锁和离线依赖；Tauri、构建脚本与验收脚本都读取它，不再维护源码与应用安装态两套版本。 当前本机安装态为遵守 clean VM 门禁仍保留 DSH `0.3.0-rc.2` 回滚点，dev12 交付物已验证但未切换当前安装。
 
 ## 2. 源码包复现（只需下载源码）
 

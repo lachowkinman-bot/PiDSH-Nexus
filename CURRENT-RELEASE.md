@@ -10,7 +10,7 @@
 
 ## 本轮结果
 
-- 源码、离线 runtime 与安装态统一到唯一 `manifests/runtime-upgrade.lock.json`；Tauri 按锁解析 Node/DSH 并校验版本，移除旧版本路径硬编码。
+- 源码、离线 runtime、Tauri 壳与 dev12 安装器统一到唯一 `manifests/runtime-upgrade.lock.json`；Tauri 按锁解析 Node/DSH 并校验版本，移除旧版本路径硬编码。当前本机安装态按门禁保留 `0.3.0-rc.2` 回滚点，尚未切换。
 - `rc.2 → rc.4` 行为覆盖：CUA 默认启用与授权保留、Windows 输入修复包存在、Bash 省略 `description` 可执行；物理输入测试留待一次性 clean VM。
 - 61 个激活 bundle 冷启动无跳过、无导入/挂起/激活错误；运行能力矩阵 local=153、blocked=17、n/a=37、fail=0。
 - Tauri 实测未认证健康探测为 401；watchdog 不再因存活子进程的 HTTP 短时超时误杀；关闭主窗口后端口和进程树清理完成。

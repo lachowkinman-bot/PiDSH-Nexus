@@ -386,3 +386,4 @@
 - [x] 本机验收：lock 24/24；app 45/45；UI 43/43；Action 12/12；主壳 105/105（1156 控件，unknown=0）；写 Action 16/16；交付 UI 23/23；workflow 549/549、546/546；delivery 117/117；capabilities local=153/blocked=17/n/a=37/fail=0；Tauri native 5/5；静态套件全部 EXIT=0。
 - [x] 交付物：最终 runtime `769,290,868` B、安装器 `810,500,508` B、完整离线资产集（安装器、runtime、证据包、SBOM）（1206 组件，7 项 license `NOASSERTION` 显式标注）、BOM/SHA256；support 5,251,642,717 B 的分卷与重组已在本地验证；因 GitHub 带宽/单资产限制不随 Release 分发，离线运行与源码复现均不依赖该可选包。
 - [ ] 发布阻断保持：Windows 11/Windows 10 22H2 clean VM 完整矩阵、一次性 VM 内物理 CUA 输入测试、用户质量确认；因此发布通道只能标记 pre-release，不宣称 stable。
+- 2026-12-21 | 发布回验 | GitHub 预发布 `v4.0.0-dev12` 已公开，16 个资产 `uploaded`，元数据 digest 与本地校验清单一致；源码/证据 zip 已实际下载回验。当前本机安装态遵守 clean VM 门禁保持 `0.3.0-rc.2` 回滚点，未切换；可选 support 包不进入 GitHub Release。

@@ -13,7 +13,7 @@
 
 ## 唯一事实源
 
-`manifests/runtime-upgrade.lock.json` 锁定候选版本、上游提交、npm 完整性、Node/pnpm、Cordis/Schemastery、runtime 清单、pnpm 锁与离线依赖清单。构建脚本、Tauri 壳和验收脚本均从这里读取版本；不再维护“源码 0.2 / 安装态 0.3”双基线。
+`manifests/runtime-upgrade.lock.json` 锁定候选版本、上游提交、npm 完整性、Node/pnpm、Cordis/Schemastery、runtime 清单、pnpm 锁与离线依赖清单。构建脚本、Tauri 壳、验收脚本和 dev12 安装器均从这里读取版本，不再维护旧的 0.2 源码基线。当前本机安装态按发布门禁保留 `0.3.0-rc.2` 回滚点，clean VM 通过前不切换。
 
 `templates/runtime/runtime-web.pnpm-lock.yaml` 是冻结依赖锁；`manifests/runtime-offline-dependencies.json` 记录锁中所有文件 tarball 的公开来源、SHA-256 与 SHA-512 integrity。`scripts/4.0-bootstrap-source.ps1` 只联网取这些公开锁定依赖，随后完成冻结安装和 runtime 打包。
 
